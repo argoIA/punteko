@@ -2,7 +2,7 @@
 
 > Tablas, campos y RLS. Deriva del apartado "Modelo" de `00-producto.md`.
 > Las tablas propias de Wallet (registros de dispositivos de Apple, etc.) se
-> definen en la spec de los pases.
+> definen en `04-pases-de-wallet.md`.
 
 ## Convenciones
 - Postgres (Supabase), esquema `public`. Nombres en inglés, `snake_case`, tablas en singular.
@@ -67,7 +67,7 @@
 | `program_id`    | uuid        | FK → `program`, not null |
 | `stamp_count`   | int         | not null, default 0, `>= 0`. Sellos actuales |
 | `last_stamp_at` | timestamptz | null. Para el cooldown de R2 |
-| `updated_at`    | timestamptz | not null, default now() |
+| `updated_at`    | timestamptz | not null, default now(). Cambia con cada sello y canje; Apple Wallet lo usa para saber si el pase cambió |
 | | | unique (`customer_id`, `program_id`) → R5 |
 
 ### `stamp`

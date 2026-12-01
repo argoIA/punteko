@@ -1,0 +1,179 @@
+# 04 · Pases de Wallet (Apple y Google)
+
+> Cómo se genera el pase de cada `pass` en Apple Wallet y Google Wallet, cómo
+> se añade desde `/unete/{slug}/p/{pass_id}` y cómo se actualiza en el móvil
+> tras cada sello y canje.
+> Tablas: ver `01-modelo-de-datos.md`. Sellos y canjes: ver `03-reglas-de-negocio.md`.
+
+## Principios
+- La BD es la fuente de verdad. Apple y Google solo renderizan el `pass`:
+  nunca se lee de ellos el número de sellos.
+- El contenido del pase (textos, colores, QR) se calcula con funciones puras
+  en `src/domain/`, probadas con TDD (`it("W2: ...")`). Firmar, llamar a las
+  APIs y enviar pushes vive en `src/lib/wallet/`.
+- Si Apple o Google fallan al actualizar, el sello o el canje ya está
+  guardado y sigue siendo válido: el error se registra y no se reintenta.
+
+## W1 · Contenido común
+Los dos pases muestran lo mismo, calculado a partir de `pass`, `program`,
+`business`, `customer` y el `reward` del programa (en el MVP hay uno; si
+hubiera varios, el más antiguo).
+
+| Dato | Valor |
+|------|-------|
+| Negocio | `business.name` |
+| Título | `program.name` |
+| Logo | `program.logo_url` (PNG público) |
+| Colores | `program.background_color` y `program.foreground_color` |
+| Sellos | `"{stamp_count} / {N}"`, con N = `program.stamps_required` |
+| Premio | `"{N} sellos = {reward.description}"` |
+| Cómo ganar sellos | `program.earn_rule` |
+| Cliente | `customer.name` |
+| QR | `pass.id` (lo que lee el dashboard al escanear) |
+
+Textos solo en español.
+
+## W2 · Apple Wallet
+Un `.pkpass` de estilo `storeCard` por `pass`, generado al vuelo en cada
+petición (no se guarda).
+
+### `pass.json`
+| Campo | Valor |
+|-------|-------|
+| `passTypeIdentifier` / `teamIdentifier` | Variables de entorno |
+| `serialNumber` | `pass.id` |
+| `organizationName` | `business.name` |
+| `description` | `"Tarjeta de sellos de {business.name}"` |
+| `logoText` | `program.name` |
+| `backgroundColor` / `foregroundColor` / `labelColor` | Colores del `program` en `rgb(r, g, b)`; `labelColor` = `foregroundColor` |
+| `headerFields` | `stamps`: "Sellos" = Sellos de W1, con `changeMessage` "Ahora tienes %@ sellos" |
+| `primaryFields` | `reward`: "Premio" = `reward.description` |
+| `secondaryFields` | `customer`: "Cliente" = `customer.name` |
+| `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = URL de la política de privacidad |
+| `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1` |
+| `webServiceURL` | `{APP_URL}/api/wallet/apple` |
+| `authenticationToken` | Ver W3 |
+
+- Imágenes: `icon.png` y `logo.png` son el PNG de `program.logo_url` (el
+  admin lo sube ya con un tamaño adecuado; no se redimensiona).
+- Firma: `manifest.json` con el SHA-1 de cada archivo y `signature` PKCS#7
+  separada, firmada con el certificado del Pass Type ID y el WWDR de Apple.
+- El `changeMessage` hace que el móvil muestre una notificación al recibir
+  un sello o un canje.
+
+### Ruta de descarga
+`GET /api/wallet/apple/{pass_id}` → `.pkpass` con `Content-Type:
+application/vnd.apple.pkpass`. Es el destino del botón "Añadir a Apple
+Wallet". 404 si el `pass` no existe. Pública: el `pass_id` (uuid) es el
+secreto, igual que en `/unete/{slug}/p/{pass_id}`.
+
+## W3 · Apple: servicio web de actualización
+Implementa el PassKit Web Service bajo `{APP_URL}/api/wallet/apple`.
+
+- **Token:** `authenticationToken` = HMAC-SHA256 de `pass.id` con
+  `APPLE_AUTH_TOKEN_SECRET`, en hex. No se guarda: se recalcula y se compara.
+  Toda petición del dispositivo (salvo `log`) lleva `Authorization: ApplePass
+  {token}`; si no coincide con el del `serialNumber` → 401.
+- Si `passTypeIdentifier` no es el nuestro o el `pass` no existe → 404.
+
+| Método y ruta | Qué hace |
+|---------------|----------|
+| `POST /v1/devices/{deviceId}/registrations/{passTypeId}/{serial}` | Guarda (`deviceId`, `pushToken` del body, `pass_id`). 201 si es nuevo, 200 si ya existía (actualiza el `pushToken`) |
+| `DELETE /v1/devices/{deviceId}/registrations/{passTypeId}/{serial}` | Borra el registro. 200 |
+| `GET /v1/devices/{deviceId}/registrations/{passTypeId}?passesUpdatedSince={tag}` | `{ serialNumbers, lastUpdated }` de los pases registrados en ese dispositivo con `updated_at > tag` (sin `tag`: todos). 204 si no hay ninguno. Sin token |
+| `GET /v1/passes/{passTypeId}/{serial}` | El `.pkpass` actual con `Last-Modified` = `pass.updated_at`. 304 si `If-Modified-Since` ≥ `updated_at` |
+| `POST /v1/log` | Escribe los mensajes en el log del servidor. 200 |
+
+`lastUpdated` y `passesUpdatedSince` son `pass.updated_at` en milisegundos
+desde epoch (como texto).
+
+### Tabla `apple_device_registration`
+| Campo                        | Tipo | Notas |
+|------------------------------|------|-------|
+| `id`                         | uuid | PK |
+| `device_library_identifier`  | text | not null |
+| `push_token`                 | text | not null |
+| `pass_id`                    | uuid | FK → `pass`, not null, `on delete cascade` |
+| | | unique (`device_library_identifier`, `pass_id`) |
+
+RLS activado y sin políticas: solo se accede con `service_role` desde estas
+rutas.
+
+### Push
+Tras cada sello o canje se envía un push vacío (`{}`) a cada `push_token`
+registrado para ese `pass`: APNs HTTP/2 (`api.push.apple.com`), `apns-topic` =
+`passTypeIdentifier`, autenticado con el certificado del Pass Type ID. El
+dispositivo pide entonces el pase nuevo con W3. Si APNs responde 410, se
+borra ese registro.
+
+## W4 · Google Wallet
+- `program` → `LoyaltyClass` con id `{GOOGLE_WALLET_ISSUER_ID}.{program.id}`.
+- `pass` → `LoyaltyObject` con id `{GOOGLE_WALLET_ISSUER_ID}.{pass.id}`.
+
+### `LoyaltyClass`
+| Campo | Valor |
+|-------|-------|
+| `issuerName` | `business.name` |
+| `programName` | `program.name` |
+| `programLogo` | `program.logo_url` |
+| `hexBackgroundColor` | `program.background_color` |
+| `reviewStatus` | `UNDER_REVIEW` |
+
+Google no admite color de texto: `foreground_color` no se usa.
+
+### `LoyaltyObject`
+| Campo | Valor |
+|-------|-------|
+| `classId` | Id de la `LoyaltyClass` del `program` |
+| `state` | `ACTIVE` |
+| `accountName` | `customer.name` |
+| `loyaltyPoints` | `label` "Sellos", `balance.string` = Sellos de W1 |
+| `barcode` | `QR_CODE` con `value` = `pass.id` |
+| `textModulesData` | "Premio" = Premio de W1; "Cómo conseguir sellos" = `earn_rule` |
+
+### Añadir a Google Wallet
+`GET /api/wallet/google/{pass_id}` → redirección a
+`https://pay.google.com/gp/v/save/{jwt}`. Es el destino del botón "Guardar en
+Google Wallet". 404 si el `pass` no existe.
+
+- El JWT (`typ: savetowallet`, `aud: google`, `iss` = email de la service
+  account, `origins` = [`APP_URL`]) se firma con RS256 con la clave de la
+  service account y lleva la `LoyaltyClass` y el `LoyaltyObject` completos.
+- Google crea la clase y el objeto si no existen. Si ya existen, conserva
+  los suyos, que están al día por las actualizaciones.
+
+### Actualización
+Tras cada sello o canje se hace `PATCH` del `LoyaltyObject`
+(`loyaltyPoints`) con la API REST de Google Wallet, autenticada con un token
+OAuth de la service account (scope `wallet_object.issuer`). Si responde 404
+(el cliente nunca lo guardó), se ignora. Google refresca el pase en el móvil
+sin push propio.
+
+## W5 · Tras cada sello o canje
+1. Se confirma la transacción de `03`, que además pone `pass.updated_at = now`.
+2. Después: push de Apple (W3) y `PATCH` de Google (W4).
+3. El dashboard muestra el resultado del sello o canje aunque falle el
+   paso 2; ese fallo solo se registra en el log.
+
+## Variables de entorno
+| Variable | Uso |
+|----------|-----|
+| `APP_URL` | URL pública (`webServiceURL`, `origins`) |
+| `APPLE_PASS_TYPE_ID` | `passTypeIdentifier` y `apns-topic` |
+| `APPLE_TEAM_ID` | `teamIdentifier` |
+| `APPLE_PASS_CERT` | Certificado del Pass Type ID (PEM en base64) |
+| `APPLE_PASS_KEY` | Clave privada del certificado (PEM en base64) |
+| `APPLE_WWDR_CERT` | Certificado intermedio WWDR de Apple (PEM en base64) |
+| `APPLE_AUTH_TOKEN_SECRET` | Secreto del HMAC de W3 |
+| `GOOGLE_WALLET_ISSUER_ID` | Prefijo de los ids de clase y objeto |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `iss` del JWT y OAuth |
+| `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` | Firma del JWT y OAuth (PEM) |
+
+## Fuera de alcance
+- Propagar a los pases ya emitidos cambios del `program` (logo, colores,
+  textos): los hace el admin a mano si hace falta.
+- Imagen con los sellos dibujados (strip): el contador es texto.
+- Reintentos o cola si Apple o Google fallan al actualizar.
+- Caducidad del pase, geolocalización (avisos al pasar cerca del local),
+  mensajes promocionales en el pase.
+- Pases para otros wallets (Samsung, etc.).

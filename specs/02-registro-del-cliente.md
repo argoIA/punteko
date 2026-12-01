@@ -3,7 +3,7 @@
 > Paso 2 del flujo principal de `00-producto.md`: el cliente escanea el QR del
 > local, se registra y añade su pase a Wallet.
 > Tablas y acceso: ver `01-modelo-de-datos.md`. R5: ver `03-reglas-de-negocio.md`.
-> Cómo se genera cada pase de Wallet: ver la spec de los pases.
+> Cómo se genera cada pase de Wallet: ver `04-pases-de-wallet.md`.
 
 ## Rutas
 | Ruta                        | Qué muestra |
@@ -64,8 +64,8 @@ trata como un cliente que ya existe (paso 3).
 ## Página `/unete/{slug}/p/{pass_id}`
 - Mensaje de confirmación con el nombre del cliente.
 - Botón "Añadir a Apple Wallet" y botón "Guardar en Google Wallet", siempre los
-  dos (sin detectar el dispositivo). A dónde apunta cada uno lo define la spec
-  de los pases.
+  dos (sin detectar el dispositivo). Apuntan a `/api/wallet/apple/{pass_id}` y
+  `/api/wallet/google/{pass_id}` (ver `04-pases-de-wallet.md`).
 - La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
   añadir el pase, así que solo se muestra al registrarse por primera vez o se
   envía al email del cliente.
