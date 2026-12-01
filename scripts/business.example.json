@@ -1,0 +1,18 @@
+{
+  "ownerEmail": "owner@example.com",
+  "business": {
+    "name": "Café Ejemplo",
+    "slug": "cafe-ejemplo"
+  },
+  "program": {
+    "name": "Café Ejemplo",
+    "stampsRequired": 10,
+    "earnRule": "1 sello por cada café",
+    "logoUrl": "https://example.com/logo.png",
+    "backgroundColor": "#3b2f2f",
+    "foregroundColor": "#ffffff"
+  },
+  "reward": {
+    "description": "Un café gratis"
+  }
+}

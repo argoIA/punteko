@@ -30,7 +30,7 @@ cliente (lead) y un dashboard simple para el negocio.
 - **Admin (yo):** da de alta `account`, `business`, `program` y `reward` por script.
 
 ## Flujo principal
-1. Admin crea la cuenta por script → el dueño recibe el magic link.
+1. Admin crea la cuenta por script (`specs/06`) → el dueño pide su magic link en `/entrar`.
 2. Cliente escanea el QR (`/unete/{slug}`) → formulario (nombre, email, teléfono,
    cumpleaños opcional, consentimiento RGPD, promociones opcional) → se crean `customer` + `pass`
    en el programa por defecto → añade el pase a Wallet.
