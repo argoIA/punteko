@@ -25,15 +25,18 @@
   **60 minutos o más** desde `last_stamp_at`.
 - Si no, se rechaza con `StampCooldownError`, que indica los minutos que
   faltan (redondeados hacia arriba) para que el dashboard los muestre.
+- Un pase completo (`stamp_count >= N`, con N = `program.stamps_required`)
+  no acepta más sellos: se rechaza con `PassFullError` y el dashboard pide
+  canjear primero. Esta comprobación va antes que la del cooldown.
 - Al aceptar: `stamp_count + 1`, `last_stamp_at = now`, se crea un `stamp`.
-- Se puede sellar aunque el pase ya tenga ≥ N sellos (ver R4).
 - Canjear no reinicia ni modifica el cooldown.
 
-| `last_stamp_at` | `now`  | Resultado |
-|-----------------|--------|-----------|
-| null            | 10:00  | Acepta |
-| 10:00           | 10:59  | Rechaza, falta 1 min |
-| 10:00           | 11:00  | Acepta |
+| `stamp_count` | `last_stamp_at` | `now`  | Resultado |
+|---------------|-----------------|--------|-----------|
+| 0             | null            | 10:00  | Acepta |
+| 3             | 10:00           | 10:59  | Rechaza, falta 1 min |
+| 3             | 10:00           | 11:00  | Acepta |
+| N             | 10:00           | 12:00  | Rechaza, pase completo |
 
 ## R3 · Canjear requiere ≥ N sellos
 - N = `program.stamps_required`.
@@ -46,8 +49,7 @@
 ## R4 · El canje registra el premio y deja el pase en 0
 - Al aceptar un canje se crea una `redemption` con su `reward_id` y el pase
   queda con `stamp_count = 0`.
-- Los sellos por encima de N se pierden al canjear: el pase siempre vuelve
-  a 0, no a `stamp_count − N`.
+- Como un pase nunca supera N sellos (R2), al canjear no se pierde ninguno.
 - `last_stamp_at` no cambia.
 - Un canje = un `reward`. Para canjear otro hay que volver a llegar a N.
 
