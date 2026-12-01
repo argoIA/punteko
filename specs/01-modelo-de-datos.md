@@ -1,0 +1,117 @@
+# 01 · Modelo de datos
+
+> Tablas, campos y RLS. Deriva del apartado "Modelo" de `00-producto.md`.
+> Las tablas propias de Wallet (registros de dispositivos de Apple, etc.) se
+> definen en la spec de los pases.
+
+## Convenciones
+- Postgres (Supabase), esquema `public`. Nombres en inglés, `snake_case`, tablas en singular.
+- PK `id uuid default gen_random_uuid()`, salvo `account` (su `id` es el de `auth.users`).
+- Toda tabla tiene `created_at timestamptz not null default now()`.
+- FK con `on delete cascade`: borrar un `customer` borra sus pases, sellos y canjes (derecho de supresión RGPD).
+
+## Tablas
+
+### `account`
+| Campo   | Tipo | Notas |
+|---------|------|-------|
+| `id`    | uuid | PK, FK → `auth.users.id` |
+| `email` | text | not null |
+
+### `business`
+| Campo        | Tipo | Notas |
+|--------------|------|-------|
+| `id`         | uuid | PK |
+| `account_id` | uuid | FK → `account`, not null |
+| `name`       | text | not null |
+| `slug`       | text | not null, unique, `^[a-z0-9]+(-[a-z0-9]+)*$`. URL pública `/c/{slug}` |
+
+### `program`
+| Campo              | Tipo    | Notas |
+|--------------------|---------|-------|
+| `id`               | uuid    | PK |
+| `business_id`      | uuid    | FK → `business`, not null |
+| `name`             | text    | not null. Título de la tarjeta |
+| `stamps_required`  | int     | not null, `> 0`. La N de R3 |
+| `earn_rule`        | text    | not null. Texto de la regla para ganar un sello (R1) |
+| `logo_url`         | text    | not null. PNG |
+| `background_color` | text    | not null, hex `#rrggbb` |
+| `foreground_color` | text    | not null, hex `#rrggbb` |
+| `is_default`       | boolean | not null, default false. Un único `true` por `business` (índice único parcial) |
+
+### `reward`
+| Campo         | Tipo | Notas |
+|---------------|------|-------|
+| `id`          | uuid | PK |
+| `program_id`  | uuid | FK → `program`, not null |
+| `description` | text | not null. P. ej. "Un café gratis" |
+
+### `customer`
+| Campo                 | Tipo        | Notas |
+|-----------------------|-------------|-------|
+| `id`                  | uuid        | PK |
+| `business_id`         | uuid        | FK → `business`, not null |
+| `name`                | text        | not null |
+| `email`               | text        | not null. Se guarda en minúsculas |
+| `phone`               | text        | not null |
+| `birthday`            | date        | null |
+| `consent_accepted_at` | timestamptz | not null. Momento del consentimiento RGPD |
+| | | unique (`business_id`, `email`) |
+
+### `pass`
+| Campo           | Tipo        | Notas |
+|-----------------|-------------|-------|
+| `id`            | uuid        | PK. Es el contenido del QR del pase |
+| `customer_id`   | uuid        | FK → `customer`, not null |
+| `program_id`    | uuid        | FK → `program`, not null |
+| `stamp_count`   | int         | not null, default 0, `>= 0`. Sellos actuales |
+| `last_stamp_at` | timestamptz | null. Para el cooldown de R2 |
+| `updated_at`    | timestamptz | not null, default now() |
+| | | unique (`customer_id`, `program_id`) → R5 |
+
+### `stamp`
+| Campo     | Tipo | Notas |
+|-----------|------|-------|
+| `id`      | uuid | PK |
+| `pass_id` | uuid | FK → `pass`, not null |
+
+### `redemption`
+| Campo       | Tipo | Notas |
+|-------------|------|-------|
+| `id`        | uuid | PK |
+| `pass_id`   | uuid | FK → `pass`, not null |
+| `reward_id` | uuid | FK → `reward`, not null |
+
+`stamp` y `redemption` son un histórico inmutable: no se editan ni se borran
+(salvo por cascada). `pass.stamp_count` y `pass.last_stamp_at` son el estado
+actual; cada sello o canje inserta su evento y actualiza el `pass` en la misma
+transacción.
+
+## Acceso y RLS
+RLS activado en todas las tablas. Tres vías de acceso:
+
+| Quién | Cliente | Qué puede hacer |
+|-------|---------|-----------------|
+| Dueño (sesión de magic link) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
+| Página pública `/c/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
+| Script de admin | `service_role` | Todo |
+
+- El rol `anon` no tiene ninguna política: el navegador del cliente final nunca toca la BD.
+- `service_role` ignora RLS; solo se usa en servidor.
+
+Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
+
+| Tabla        | select | insert | update | delete |
+|--------------|--------|--------|--------|--------|
+| `account`    | `id = auth.uid()` | — | — | — |
+| `business`   | suyo | — | — | — |
+| `program`    | de su `business` | — | — | — |
+| `reward`     | de un `program` suyo | — | — | — |
+| `customer`   | de su `business` | — | — | — |
+| `pass`       | de un `customer` suyo | — | `stamp_count`, `last_stamp_at`, `updated_at` de un pase suyo | — |
+| `stamp`      | de un `pass` suyo | en un `pass` suyo | — | — |
+| `redemption` | de un `pass` suyo | en un `pass` suyo, con `reward` del mismo `program` | — | — |
+
+Las reglas de negocio (R2, R3, R4) no viven en RLS: las aplica el dominio
+(`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada dueño toca
+únicamente los datos de su `business`.
