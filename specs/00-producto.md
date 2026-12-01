@@ -67,7 +67,7 @@ pass       ─1:N─ redemption  (cada una referencia su reward)
 - Puntos por importe, niveles, UI de varios premios
 - Editor de tarjetas, alta self-service de negocios
 - Cuentas de empleados, varios locales
-- Cobros (Stripe), analíticas, integración con TPV
+- Cobros (Stripe), analíticas (el dashboard solo muestra el resumen de hoy), integración con TPV
 
 ## Métrica de éxito
 - Hito 1 (semana del 30 nov – 4 dic): producto funcional en producción y

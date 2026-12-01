@@ -1,7 +1,8 @@
 # 05 · Dashboard del dueño
 
 > Pasos 1, 3 y 4 del flujo principal de `00-producto.md`: el dueño entra con
-> magic link, ve sus clientes y escanea pases para sellar y canjear.
+> magic link, ve la actividad del día y sus clientes, y escanea pases para
+> sellar y canjear.
 > Tablas y acceso: ver `01-modelo-de-datos.md`. Sellos y canjes: ver
 > `03-reglas-de-negocio.md`. Actualización del pase en el móvil: ver W5 en
 > `04-pases-de-wallet.md`.
@@ -20,9 +21,12 @@
 |-----------------------------|-------------|--------|
 | `/entrar`                   | Formulario de email para pedir el magic link | No |
 | `/auth/callback`            | Recibe el magic link, crea la sesión y redirige a `/panel` | No |
-| `/panel`                    | Listado de clientes | Sí |
-| `/panel/escanear`           | Cámara para leer el QR de un pase | Sí |
-| `/panel/pase/{pass_id}`     | Pase de un cliente: sellar y canjear | Sí |
+| `/panel`                    | Pestaña "Hoy": resumen y actividad del día | Sí |
+| `/panel/clientes`           | Pestaña "Clientes": listado de clientes | Sí |
+| `/panel/escanear`           | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
+| `/panel/sellar/{pass_id}`   | Confirmar +1 sello en el pase | Sí |
+| `/panel/canjear/{pass_id}`  | Confirmar el canje del premio | Sí |
+| `/panel/pase/{pass_id}`     | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
 
 - Sin sesión, cualquier ruta de `/panel` redirige a `/entrar`.
 - Con sesión, `/entrar` redirige a `/panel`.
@@ -44,11 +48,39 @@
   "El enlace ha caducado. Pide uno nuevo".
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
-- Botón "Salir" en el `/panel`: cierra la sesión y lleva a `/entrar`.
+- Botón "Salir" en la cabecera del panel: cierra la sesión y lleva a
+  `/entrar`.
 
-## Listado de clientes (`/panel`)
-- Arriba: nombre del `business` y botón principal "Escanear" (a
-  `/panel/escanear`).
+## Panel: cabecera y pestañas
+- Cabecera común a `/panel` y `/panel/clientes`: nombre del `business`,
+  botón principal "Escanear" (a `/panel/escanear`) y "Salir".
+- Debajo, dos pestañas: "Hoy" (`/panel`, la que se abre al entrar) y
+  "Clientes" (`/panel/clientes`).
+
+## Pestaña "Hoy" (`/panel`)
+"Hoy" es desde las 00:00 hasta ahora, en hora de España. Se calcula al
+cargar la página; para ver datos nuevos se recarga.
+
+### Resumen
+Tres cifras grandes:
+
+| Cifra | Cálculo |
+|-------|---------|
+| Sellos de hoy | `stamp` de pases de su `business` con `created_at` de hoy |
+| Canjes de hoy | `redemption` de pases de su `business` con `created_at` de hoy |
+| Clientes nuevos de hoy | `customer` de su `business` con `created_at` de hoy |
+
+### Actividad de hoy
+- Una lista con los sellos y los canjes de hoy, mezclados, del más reciente
+  al más antiguo. Cada fila:
+  - Sello: hora, `customer.name`, "+1 sello" y los sellos `"{stamp_count} / {N}"`
+    actuales de su pase.
+  - Canje: hora, `customer.name` y "Canjeó {reward.description}".
+- Tocar una fila abre `/panel/pase/{pass_id}`.
+- Debajo, los clientes nuevos de hoy (hora de alta y `customer.name`).
+- Si no hay actividad: "Hoy aún no hay sellos ni canjes".
+
+## Pestaña "Clientes" (`/panel/clientes`)
 - Un buscador filtra por nombre, email o teléfono (sin distinguir
   mayúsculas ni acentos).
 - Una fila por `customer` de su `business`, del más reciente al más antiguo:
@@ -68,66 +100,89 @@
   clientes. Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/panel/escanear`)
-- Abre la cámara trasera del móvil y lee QR de forma continua.
+- Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
+  acción antes de escanear porque ve en el Wallet del cliente si la tarjeta
+  está completa.
+- Al elegir, se abre la cámara trasera del móvil en ese modo
+  (`/panel/escanear?accion=sellar` o `?accion=canjear`) y lee QR de forma
+  continua. Un botón permite volver a elegir la acción.
 - Al leer un QR:
-  - Si su contenido es un uuid → se va a `/panel/pase/{uuid}`.
+  - Si su contenido es un uuid → se va a `/panel/sellar/{uuid}` o a
+    `/panel/canjear/{uuid}`, según el modo.
   - Si no → "Este QR no es una tarjeta de {business.name}" y se sigue
     escaneando.
 - Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
-  las tarjetas. Actívala en los ajustes del navegador", y un enlace al
-  listado de clientes como alternativa.
+  las tarjetas. Actívala en los ajustes del navegador", y un enlace a
+  `/panel/clientes` como alternativa.
 
-## Pase de un cliente (`/panel/pase/{pass_id}`)
-- 404 con "Esta tarjeta no es de tu negocio" si el `pass` no existe o no
-  pertenece a un `customer` de su `business` (RLS no lo devuelve).
-- Muestra: `customer.name`, los sellos `"{stamp_count} / {N}"` (con N
-  casillas, marcadas las que tiene), el premio `"{N} sellos = {reward.description}"`
-  y el histórico del pase (sellos y canjes con fecha y hora, del más reciente
-  al más antiguo).
-- El `reward` es el del programa (en el MVP hay uno; si hubiera varios, el
-  más antiguo, como en W1).
-- Dos acciones: "Sellar" y "Canjear premio". Debajo, "Escanear otra
-  tarjeta" (a `/panel/escanear`).
+## Pantallas de un pase
+Las tres rutas de un pase (`/panel/sellar/{pass_id}`,
+`/panel/canjear/{pass_id}` y `/panel/pase/{pass_id}`) dan 404 con "Esta
+tarjeta no es de tu negocio" si el `pass` no existe o no pertenece a un
+`customer` de su `business` (RLS no lo devuelve).
 
-### Sellar
-- Botón principal mientras el pase no está completo.
-- Al pulsarlo se aplica `pass.addStamp(now)` (R2) con `now` = hora del
-  servidor, se guarda y se lanza W5.
-- Mientras se envía, el botón queda desactivado (evita el doble toque).
+El premio es el `reward` del programa (en el MVP hay uno; si hubiera
+varios, el más antiguo, como en W1). Si el negocio quiere dar a elegir, lo
+dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 
-| Resultado | Mensaje |
-|-----------|---------|
-| Aceptado | "Sello añadido: {stamp_count} / {N}" |
-| Aceptado y completa el pase | "¡Tarjeta completa! Ya puede canjear {reward.description}" |
-| `StampCooldownError` | "Ya se selló hace poco. Podrás volver a sellar en {minutos} min" |
-| `PassFullError` | "La tarjeta está completa: canjea el premio antes de sellar" |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" |
+### Sellar (`/panel/sellar/{pass_id}`)
+- Muestra `customer.name` (para comprobar que es la tarjeta correcta), los
+  sellos `"{stamp_count} / {N}"` y lo que va a pasar: "+1 sello".
+- Siempre es 1 sello, sin selector de cantidad: R2 no permite más de un
+  sello cada 60 minutos.
+- Botón "Confirmar": aplica `pass.addStamp(now)` (R2) con `now` = hora del
+  servidor, se guarda y se lanza W5. Mientras se envía, el botón queda
+  desactivado (evita el doble toque).
 
-### Canjear
-- Solo activo si `stamp_count >= N`; si no, se muestra desactivado con
-  "Faltan {N - stamp_count} sellos".
-- Pide confirmación porque no se puede deshacer: "¿Canjear
-  {reward.description} para {customer.name}? La tarjeta volverá a 0 sellos".
-- Al confirmar se aplica `pass.redeem(reward)` (R3, R4), se guarda y se
-  lanza W5.
+| Resultado | Mensaje | Acción ofrecida |
+|-----------|---------|-----------------|
+| Aceptado | "Sello añadido: {stamp_count} / {N}" | — |
+| Aceptado y completa el pase | "¡Tarjeta completa! La próxima vez puede canjear {reward.description}" | — |
+| `StampCooldownError` | "Ya se selló hace poco. Podrás volver a sellar en {minutos} min" | — |
+| `PassFullError` | "La tarjeta está completa: canjea el premio antes de sellar" | "Canjear premio" (a `/panel/canjear/{pass_id}`) |
+| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
 
-| Resultado | Mensaje |
-|-----------|---------|
-| Aceptado | "Premio canjeado. La tarjeta vuelve a 0 sellos" |
-| `NotEnoughStampsError` | "Faltan {sellos} sellos para canjear" |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" |
+### Canjear (`/panel/canjear/{pass_id}`)
+- Muestra `customer.name`, los sellos `"{stamp_count} / {N}"` y el premio
+  que se va a canjear: "Canjear {reward.description}. La tarjeta volverá a
+  0 sellos".
+- Botón "Confirmar canje": aplica `pass.redeem(reward)` (R3, R4), se guarda
+  y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
+  aviso. Mientras se envía, el botón queda desactivado.
 
-- Tras cualquier acción, la página muestra el estado actualizado del pase.
-- Si falla la actualización en Apple o Google (W5), el dashboard muestra el
-  resultado igualmente: el sello o el canje ya está guardado.
+| Resultado | Mensaje | Acción ofrecida |
+|-----------|---------|-----------------|
+| Aceptado | "{reward.description} canjeado. La tarjeta vuelve a 0 sellos" | — |
+| `NotEnoughStampsError` | "Faltan {sellos} sellos para canjear" | "Sellar en su lugar" (a `/panel/sellar/{pass_id}`) |
+| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+
+### Tras sellar o canjear
+- La pantalla muestra el resultado y el estado actualizado del pase.
+- Botón principal "Escanear siguiente": vuelve a la cámara en el mismo modo
+  (`/panel/escanear?accion=sellar` o `?accion=canjear`), sin volver a
+  elegir la acción. Enlace secundario "Volver al panel" (a `/panel`).
+- Si falla la actualización en Apple o Google (W5), se muestra el resultado
+  igualmente: el sello o el canje ya está guardado.
+
+### Pase desde el listado (`/panel/pase/{pass_id}`)
+- Es la alternativa cuando el QR no se lee: se llega tocando un cliente en
+  `/panel/clientes` o una fila de la actividad de hoy.
+- Muestra `customer.name`, los sellos `"{stamp_count} / {N}"` (con N
+  casillas, marcadas las que tiene), el premio `"{N} sellos =
+  {reward.description}"` y el histórico del pase (sellos y canjes con fecha
+  y hora, del más reciente al más antiguo).
+- Dos botones: "Sellar" (a `/panel/sellar/{pass_id}`) y "Canjear premio" (a
+  `/panel/canjear/{pass_id}`).
 
 ## Fuera de alcance
 - Cuentas de empleados, varios negocios o programas en la UI.
 - Editar o borrar clientes desde el dashboard (lo hace el admin a mano).
 - Deshacer un sello o un canje.
-- Exportar clientes, estadísticas o gráficas.
+- Exportar clientes, gráficas o estadísticas de otros periodos (solo hay
+  el resumen de hoy).
 - Enviar promociones o notificaciones.
 - Editar el `program` o el `reward`.
 - Login con contraseña u otros proveedores.
 - Escanear sin cámara (introducir el código a mano): la alternativa es
   buscar al cliente en el listado.
+- Sellar más de 1 sello a la vez (lo impide R2).
