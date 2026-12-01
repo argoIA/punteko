@@ -1,7 +1,7 @@
 # 04 · Pases de Wallet (Apple y Google)
 
 > Cómo se genera el pase de cada `pass` en Apple Wallet y Google Wallet, cómo
-> se añade desde `/unete/{slug}/p/{pass_id}` y cómo se actualiza en el móvil
+> se añade desde `/unete/{slug}/pase/{pass_id}` y cómo se actualiza en el móvil
 > tras cada sello y canje.
 > Tablas: ver `01-modelo-de-datos.md`. Sellos y canjes: ver `03-reglas-de-negocio.md`.
 
@@ -65,7 +65,7 @@ petición (no se guarda).
 `GET /api/wallet/apple/{pass_id}` → `.pkpass` con `Content-Type:
 application/vnd.apple.pkpass`. Es el destino del botón "Añadir a Apple
 Wallet". 404 si el `pass` no existe. Pública: el `pass_id` (uuid) es el
-secreto, igual que en `/unete/{slug}/p/{pass_id}`.
+secreto, igual que en `/unete/{slug}/pase/{pass_id}`.
 
 ## W3 · Apple: servicio web de actualización
 Implementa el PassKit Web Service bajo `{APP_URL}/api/wallet/apple`.
