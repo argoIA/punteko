@@ -24,7 +24,7 @@
 | `id`         | uuid | PK |
 | `account_id` | uuid | FK → `account`, not null |
 | `name`       | text | not null |
-| `slug`       | text | not null, unique, `^[a-z0-9]+(-[a-z0-9]+)*$`. URL pública `/c/{slug}` |
+| `slug`       | text | not null, unique, `^[a-z0-9]+(-[a-z0-9]+)*$`. URL pública `/unete/{slug}` |
 
 ### `program`
 | Campo              | Tipo    | Notas |
@@ -56,6 +56,7 @@
 | `phone`               | text        | not null |
 | `birthday`            | date        | null |
 | `consent_accepted_at` | timestamptz | not null. Momento del consentimiento RGPD |
+| `marketing_consent_at` | timestamptz | null. Momento en que aceptó recibir promociones; null si no |
 | | | unique (`business_id`, `email`) |
 
 ### `pass`
@@ -93,7 +94,7 @@ RLS activado en todas las tablas. Tres vías de acceso:
 | Quién | Cliente | Qué puede hacer |
 |-------|---------|-----------------|
 | Dueño (sesión de magic link) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
-| Página pública `/c/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
+| Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 
 - El rol `anon` no tiene ninguna política: el navegador del cliente final nunca toca la BD.

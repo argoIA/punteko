@@ -7,7 +7,7 @@
 | Concepto       | Código        | Definición |
 |----------------|---------------|------------|
 | Cuenta         | `account`     | Perfil del dueño. 1:1 con `auth.users` (Supabase). |
-| Negocio        | `business`    | Un local. Tiene nombre y `slug` (URL pública `/c/{slug}`). |
+| Negocio        | `business`    | Un local. Tiene nombre y `slug` (URL pública `/unete/{slug}`). |
 | Programa       | `program`     | Plantilla de la tarjeta: sellos necesarios, logo, colores, textos. |
 | Premio         | `reward`      | Lo que se obtiene al completar los sellos. Solo texto. |
 | Cliente final  | `customer`    | Lead del negocio. NO hace login (no está en `auth.users`). |
@@ -31,8 +31,8 @@ cliente (lead) y un dashboard simple para el negocio.
 
 ## Flujo principal
 1. Admin crea la cuenta por script → el dueño recibe el magic link.
-2. Cliente escanea el QR (`/c/{slug}`) → formulario (nombre, email, teléfono,
-   cumpleaños opcional, consentimiento RGPD) → se crean `customer` + `pass`
+2. Cliente escanea el QR (`/unete/{slug}`) → formulario (nombre, email, teléfono,
+   cumpleaños opcional, consentimiento RGPD, promociones opcional) → se crean `customer` + `pass`
    en el programa por defecto → añade el pase a Wallet.
 3. Cliente consume → el dueño escanea el pase → se crea un `stamp`.
 4. Pase llega a N sellos → el dueño canjea un `reward` → se crea una

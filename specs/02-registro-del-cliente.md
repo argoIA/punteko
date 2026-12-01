@@ -1,0 +1,89 @@
+# 02 · Registro del cliente
+
+> Paso 2 del flujo principal de `00-producto.md`: el cliente escanea el QR del
+> local, se registra y añade su pase a Wallet.
+> Tablas y acceso: ver `01-modelo-de-datos.md`. R5: ver `03-reglas-de-negocio.md`.
+> Cómo se genera cada pase de Wallet: ver la spec de los pases.
+
+## Rutas
+| Ruta                        | Qué muestra |
+|-----------------------------|-------------|
+| `/unete/{slug}`             | Tarjeta del programa + formulario de registro |
+| `/unete/{slug}/p/{pass_id}` | Confirmación + botones de añadir a Apple Wallet y Google Wallet |
+
+- Son públicas y sin login. Todo el acceso a BD es en servidor con
+  `service_role` (el navegador nunca toca la BD).
+- 404 si el `slug` no existe o el `business` no tiene `program` por defecto
+  (`is_default = true`).
+- 404 en `/unete/{slug}/p/{pass_id}` si el `pass` no existe o no pertenece a un
+  `customer` de ese `business`.
+
+## Página `/unete/{slug}`
+Muestra, del `program` por defecto: logo, colores, `name`, `earn_rule`,
+`stamps_required` y la `description` del `reward` (p. ej. "10 sellos = Un café
+gratis"). Debajo, el formulario.
+
+### Formulario
+| Campo        | Obligatorio | Validación y normalización |
+|--------------|-------------|----------------------------|
+| Nombre       | Sí | Sin espacios sobrantes; 1–100 caracteres |
+| Email        | Sí | Sin espacios y en minúsculas; formato de email |
+| Teléfono     | Sí | Se quitan espacios, guiones y paréntesis; `+` opcional al inicio y 9–15 dígitos |
+| Cumpleaños   | No | Fecha (día, mes y año) anterior a hoy |
+| Consentimiento RGPD | Sí | Checkbox sin marcar por defecto, con enlace a la política de privacidad |
+| Promociones | No | Checkbox sin marcar por defecto: "Quiero recibir promociones de {business.name}" |
+
+- La validación se hace en servidor (la del navegador es solo ayuda).
+- Si algo falla, se vuelve a mostrar el formulario con los valores
+  introducidos y un error junto a cada campo.
+- Textos solo en español.
+
+## Al enviar
+1. Se busca el `customer` por (`business_id`, `email` normalizado).
+2. Si no existe: se crea el `customer` con `consent_accepted_at = now`,
+   `marketing_consent_at = now` si marcó promociones (si no, null), y su `pass`
+   en el `program` por defecto (`stamp_count = 0`). Redirección a
+   `/unete/{slug}/p/{pass_id}`.
+3. Si ya existe: no se modifican sus datos ni sus consentimientos. Se reutiliza
+   su `pass` del `program` por defecto o se crea si no tiene (R5). No se le
+   redirige a su pase: se le envía por email el enlace a
+   `/unete/{slug}/p/{pass_id}` y se muestra "Ya tenías una tarjeta: te la hemos
+   enviado a {email}". Así, saber el email de otra persona no da acceso a su
+   pase.
+
+Crear `customer` + `pass` es una sola transacción. Si dos envíos con el mismo
+email llegan a la vez, el `unique` de la BD evita duplicados y el segundo se
+trata como un cliente que ya existe (paso 3).
+
+### Email "Tu tarjeta de {business.name}"
+- Se envía con Resend desde el dominio de Punteko.
+- Contenido: saludo con el nombre del `customer` y un botón al enlace de su pase.
+- Si el envío falla, se muestra un error y se puede reintentar; no se
+  revela el pase en pantalla.
+
+## Página `/unete/{slug}/p/{pass_id}`
+- Mensaje de confirmación con el nombre del cliente.
+- Botón "Añadir a Apple Wallet" y botón "Guardar en Google Wallet", siempre los
+  dos (sin detectar el dispositivo). A dónde apunta cada uno lo define la spec
+  de los pases.
+- La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
+  añadir el pase, así que solo se muestra al registrarse por primera vez o se
+  envía al email del cliente.
+
+## RGPD
+- Responsable del tratamiento: el `business`. Encargado: Punteko.
+- Finalidades: gestionar la tarjeta de sellos (obligatoria) y, solo si el
+  cliente marca la casilla, enviarle promociones (LSSI). Son dos
+  consentimientos separados.
+- La lista de clientes a los que se pueden enviar promociones son los que
+  tienen `marketing_consent_at` no null.
+- La política de privacidad es una página pública enlazada desde el formulario.
+- Derechos de acceso, rectificación y supresión: por email al contacto de la
+  política; el admin los ejecuta a mano (borrar el `customer` borra en
+  cascada su pase, sellos y canjes).
+
+## Fuera de alcance
+- Verificar el email del cliente.
+- Que el cliente edite o borre sus datos desde la web.
+- Captcha y límites de envíos.
+- Otros idiomas.
