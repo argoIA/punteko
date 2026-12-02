@@ -1,3 +1,5 @@
+import type { Reward } from "./reward";
+
 const STAMP_COOLDOWN_MS = 60 * 60 * 1000;
 const MS_PER_MINUTE = 60 * 1000;
 
@@ -18,8 +20,26 @@ export class PassFullError extends Error {
   }
 }
 
+export class NotEnoughStampsError extends Error {
+  readonly stampsMissing: number;
+
+  constructor(stampsMissing: number) {
+    super(`Not enough stamps to redeem: ${stampsMissing} missing`);
+    this.name = "NotEnoughStampsError";
+    this.stampsMissing = stampsMissing;
+  }
+}
+
+export class RewardNotInProgramError extends Error {
+  constructor() {
+    super("Reward does not belong to the pass program");
+    this.name = "RewardNotInProgramError";
+  }
+}
+
 type PassProps = {
   id: string;
+  programId: string;
   stampCount: number;
   lastStampAt: Date | null;
   stampsRequired: number;
@@ -27,12 +47,14 @@ type PassProps = {
 
 export class Pass {
   readonly id: string;
+  readonly programId: string;
   readonly stampsRequired: number;
   #stampCount: number;
   #lastStampAt: Date | null;
 
-  constructor({ id, stampCount, lastStampAt, stampsRequired }: PassProps) {
+  constructor({ id, programId, stampCount, lastStampAt, stampsRequired }: PassProps) {
     this.id = id;
+    this.programId = programId;
     this.stampsRequired = stampsRequired;
     this.#stampCount = stampCount;
     this.#lastStampAt = lastStampAt;
@@ -58,6 +80,18 @@ export class Pass {
 
     this.#stampCount += 1;
     this.#lastStampAt = now;
+  }
+
+  redeem(reward: Reward): void {
+    if (reward.programId !== this.programId) {
+      throw new RewardNotInProgramError();
+    }
+
+    if (!this.#isFull()) {
+      throw new NotEnoughStampsError(this.stampsRequired - this.#stampCount);
+    }
+
+    this.#stampCount = 0;
   }
 
   #isFull(): boolean {

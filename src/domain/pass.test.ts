@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { Pass, PassFullError, StampCooldownError } from "./pass";
+import {
+  NotEnoughStampsError,
+  Pass,
+  PassFullError,
+  RewardNotInProgramError,
+  StampCooldownError,
+} from "./pass";
+import type { Reward } from "./reward";
 
 const STAMPS_REQUIRED = 8;
+const PROGRAM_ID = "program-1";
+
+const reward: Reward = { id: "reward-1", programId: PROGRAM_ID };
 
 function at(time: string): Date {
   return new Date(`2026-12-01T${time}Z`);
@@ -10,6 +20,7 @@ function at(time: string): Date {
 function buildPass(stampCount: number, lastStampAt: Date | null): Pass {
   return new Pass({
     id: "pass-1",
+    programId: PROGRAM_ID,
     stampCount,
     lastStampAt,
     stampsRequired: STAMPS_REQUIRED,
@@ -99,5 +110,73 @@ describe("Pass.addStamp", () => {
 
     expect(pass.stampCount).toBe(3);
     expect(pass.lastStampAt).toEqual(lastStampAt);
+  });
+});
+
+describe("Pass.redeem", () => {
+  it("R3: accepts a redemption with exactly N stamps", () => {
+    const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));
+
+    pass.redeem(reward);
+
+    expect(pass.stampCount).toBe(0);
+  });
+
+  it("R3: rejects a redemption below N stamps with the missing count", () => {
+    const pass = buildPass(5, at("10:00:00"));
+
+    const error = captureError(() => pass.redeem(reward));
+
+    expect(error).toBeInstanceOf(NotEnoughStampsError);
+    expect((error as NotEnoughStampsError).stampsMissing).toBe(3);
+  });
+
+  it("R3: rejects a reward from another program", () => {
+    const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));
+    const foreignReward: Reward = { id: "reward-2", programId: "program-2" };
+
+    expect(() => pass.redeem(foreignReward)).toThrow(RewardNotInProgramError);
+  });
+
+  it("R3: checks the reward program before the stamp count", () => {
+    const pass = buildPass(3, at("10:00:00"));
+    const foreignReward: Reward = { id: "reward-2", programId: "program-2" };
+
+    expect(() => pass.redeem(foreignReward)).toThrow(RewardNotInProgramError);
+  });
+
+  it("R3: a rejected redemption leaves the pass unchanged", () => {
+    const lastStampAt = at("10:00:00");
+    const pass = buildPass(5, lastStampAt);
+
+    captureError(() => pass.redeem(reward));
+
+    expect(pass.stampCount).toBe(5);
+    expect(pass.lastStampAt).toEqual(lastStampAt);
+  });
+
+  it("R4: redeeming resets stamp_count to 0", () => {
+    const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));
+
+    pass.redeem(reward);
+
+    expect(pass.stampCount).toBe(0);
+  });
+
+  it("R4: redeeming does not change last_stamp_at", () => {
+    const lastStampAt = at("10:00:00");
+    const pass = buildPass(STAMPS_REQUIRED, lastStampAt);
+
+    pass.redeem(reward);
+
+    expect(pass.lastStampAt).toEqual(lastStampAt);
+  });
+
+  it("R4: a second redemption requires reaching N again", () => {
+    const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));
+
+    pass.redeem(reward);
+
+    expect(() => pass.redeem(reward)).toThrow(NotEnoughStampsError);
   });
 });
