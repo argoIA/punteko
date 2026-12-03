@@ -69,9 +69,10 @@ trata como un cliente que ya existe (paso 3).
   de {business.name} está lista."
 - Premio del programa y los sellos que hacen falta para conseguirlo, en texto blanco
   sobre `business.button_color`. Si hay varios premios, el más antiguo.
-- Botón "Añadir a Apple Wallet" y botón "Guardar en Google Wallet", siempre los
-  dos (sin detectar el dispositivo). Apuntan a `/api/wallet/apple/{pass_id}` y
-  `/api/wallet/google/{pass_id}` (ver `04-pases-de-wallet.md`).
+- Botones oficiales de Apple ("Añadir a Cartera de Apple") y Google ("Añadir a Google
+  Wallet"), sin modificar y siempre los dos (sin detectar el dispositivo). Apuntan a
+  `/api/wallet/apple/{pass_id}` y `/api/wallet/google/{pass_id}` (ver
+  `04-pases-de-wallet.md`).
 - La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
   añadir el pase, así que solo se muestra al registrarse por primera vez o se
   envía al email del cliente.

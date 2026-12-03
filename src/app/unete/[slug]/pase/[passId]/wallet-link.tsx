@@ -1,15 +1,15 @@
+import Image, { type StaticImageData } from "next/image";
+
 type WalletLinkProps = {
   href: string;
-  children: string;
+  badge: StaticImageData;
+  label: string;
 };
 
-export function WalletLink({ href, children }: WalletLinkProps) {
+export function WalletLink({ href, badge, label }: WalletLinkProps) {
   return (
-    <a
-      href={href}
-      className="flex h-12 items-center justify-center rounded-full bg-black px-6 text-base font-semibold text-white"
-    >
-      {children}
+    <a href={href} className="w-44">
+      <Image src={badge} alt={label} loading="eager" className="h-auto w-full" />
     </a>
   );
 }

@@ -63,8 +63,8 @@ petición (no se guarda).
 
 ### Ruta de descarga
 `GET /api/wallet/apple/{pass_id}` → `.pkpass` con `Content-Type:
-application/vnd.apple.pkpass`. Es el destino del botón "Añadir a Apple
-Wallet". 404 si el `pass` no existe. Pública: el `pass_id` (uuid) es el
+application/vnd.apple.pkpass`. Es el destino del botón "Añadir a
+Cartera de Apple". 404 si el `pass` no existe. Pública: el `pass_id` (uuid) es el
 secreto, igual que en `/unete/{slug}/pase/{pass_id}`.
 
 ## W3 · Apple: servicio web de actualización
@@ -133,7 +133,7 @@ Google no admite color de texto: `foreground_color` no se usa.
 
 ### Añadir a Google Wallet
 `GET /api/wallet/google/{pass_id}` → redirección a
-`https://pay.google.com/gp/v/save/{jwt}`. Es el destino del botón "Guardar en
+`https://pay.google.com/gp/v/save/{jwt}`. Es el destino del botón "Añadir a
 Google Wallet". 404 si el `pass` no existe.
 
 - El JWT (`typ: savetowallet`, `aud: google`, `iss` = email de la service

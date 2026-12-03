@@ -5,6 +5,8 @@ import { HandIcon } from "@/components/hand-icon";
 import { HighlightFrame } from "@/components/highlight-frame";
 import { RewardSummary } from "@/components/reward-summary";
 import { createAdminClient } from "@/lib/supabase/admin";
+import appleWalletBadge from "./add-to-apple-wallet.svg";
+import googleWalletBadge from "./add-to-google-wallet.svg";
 import { WalletLink } from "./wallet-link";
 
 const INVALID_UUID = "22P02";
@@ -85,9 +87,17 @@ async function PassConfirmation({
           description={program.reward[0].description}
           stampsRequired={program.stamps_required}
         />
-        <div className="mt-5 flex flex-col gap-3 border-t border-white/20 pt-5">
-          <WalletLink href={`/api/wallet/apple/${id}`}>Añadir a Apple Wallet</WalletLink>
-          <WalletLink href={`/api/wallet/google/${id}`}>Guardar en Google Wallet</WalletLink>
+        <div className="mt-12 flex flex-wrap justify-center gap-x-2 gap-y-3">
+          <WalletLink
+            href={`/api/wallet/apple/${id}`}
+            badge={appleWalletBadge}
+            label="Añadir a Cartera de Apple"
+          />
+          <WalletLink
+            href={`/api/wallet/google/${id}`}
+            badge={googleWalletBadge}
+            label="Añadir a Google Wallet"
+          />
         </div>
       </HighlightFrame>
     </>
