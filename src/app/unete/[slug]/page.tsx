@@ -46,7 +46,7 @@ async function JoinForm({ params }: Pick<PageProps<"/unete/[slug]">, "params">) 
   return (
     <>
       {logo_url && (
-        <Image src={logo_url} alt={name} width={180} height={180} className="mx-auto mb-8" />
+        <Image src={logo_url} alt={name} width={180} height={180} loading="eager" className="mx-auto mb-8" />
       )}
       <RegistrationForm
         slug={slug}
