@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { HandIcon } from "@/components/hand-icon";
+import { Handwriting } from "@/components/handwriting/handwriting";
 import { HighlightFrame } from "@/components/highlight-frame";
 import { RewardSummary } from "@/components/reward-summary";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -76,10 +76,9 @@ async function PassConfirmation({
         />
       )}
       <h1 className="text-center text-2xl font-semibold text-balance text-neutral-900">
-        <HandIcon className="mr-1.5 inline-block size-7 origin-[55%_88%] animate-wave align-[-0.2em] motion-reduce:animate-none" />
-        ¡Hola, {firstName}!
+        <Handwriting text={`hola ${firstName}`} />
       </h1>
-      <p className="mt-1 mb-6 text-center text-base text-neutral-600">
+      <p className="mt-4 mb-6 text-center text-base text-neutral-600">
         Tu tarjeta de {customer.business.name} está lista.
       </p>
       <HighlightFrame color={customer.business.button_color}>

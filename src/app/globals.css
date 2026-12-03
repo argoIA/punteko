@@ -15,11 +15,18 @@
 
 @theme {
   --animate-wave: wave 1.8s ease-in-out 0.5s;
+  --animate-write: write 1s linear backwards;
 
   @keyframes wave {
     0%, 100% { transform: rotate(0); }
     15%, 45%, 75% { transform: rotate(14deg); }
     30%, 60% { transform: rotate(-10deg); }
+  }
+
+  @keyframes write {
+    0% { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+    1% { opacity: 1; }
+    100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
   }
 }
 

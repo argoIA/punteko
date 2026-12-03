@@ -65,8 +65,9 @@ trata como un cliente que ya existe (paso 3).
 
 ## Página `/unete/{slug}/pase/{pass_id}`
 - Logo del `program` (si tiene), centrado.
-- Saludo con la primera palabra de `customer.name` ("¡Hola, Lucía!") y "Tu tarjeta
-  de {business.name} está lista."
+- Saludo con la primera palabra de `customer.name` ("hola Lucía"), que se escribe solo
+  como a mano. Si el nombre tiene letras que no se pueden dibujar, sale en texto normal.
+- "Tu tarjeta de {business.name} está lista."
 - Premio del programa y los sellos que hacen falta para conseguirlo, en texto blanco
   sobre `business.button_color`. Si hay varios premios, el más antiguo.
 - Botones oficiales de Apple ("Añadir a Cartera de Apple") y Google ("Añadir a Google
