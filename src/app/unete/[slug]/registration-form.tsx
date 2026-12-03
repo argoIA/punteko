@@ -85,7 +85,10 @@ export function RegistrationForm({ slug, businessName, buttonColor }: Registrati
       </div>
 
       {state.notice && (
-        <p role="status" className="rounded-lg bg-neutral-100 px-4 py-3 text-sm text-neutral-700">
+        <p
+          role="alert"
+          className="rounded-md border border-red-300/60 bg-linear-to-b from-red-500/5 to-red-500/15 px-4 py-3 text-sm font-medium text-balance text-red-900 shadow-sm inset-shadow-sm inset-shadow-white"
+        >
           {state.notice}
         </p>
       )}
