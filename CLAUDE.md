@@ -22,7 +22,7 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 1. Orden: spec → plan → código.
    - La spec (qué y por qué) vive en `/specs`. Si la tarea cambia un comportamiento que no está en ninguna spec, para y pregúntame antes de seguir.
    - El plan (cómo: archivos, pasos, tests) es por tarea y no se guarda. Propónmelo y espera mi OK antes de escribir código.
-2. Una tarea = un cambio pequeño = un commit. Mensajes de commit en inglés con Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`), p. ej. `feat: add stamp cooldown`.
+2. Una tarea = un cambio pequeño = un commit. Mensajes de commit en inglés con Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`), p. ej. `feat: add stamp cooldown`. Haz los commits en la rama actual; no crees ramas nuevas a menos que te lo pida.
 3. TDD para la lógica de dominio (sellos, cooldown, canjes, generación del pase). Tests en inglés; cada test referencia su regla: `it("R2: rejects a second stamp within 60 min")`. No hace falta TDD para la UI.
 4. Lógica de dominio en `src/domain/`, sin dependencias de Next ni de Supabase.
 5. Gestor de paquetes: pnpm (nunca npm ni yarn). No añadas dependencias sin preguntarme.
