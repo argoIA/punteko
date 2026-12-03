@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
     "typecheck": "next typegen && tsc --noEmit",
-    "admin:create-business": "node --env-file-if-exists=.env.local scripts/create-business.mts"
+    "admin:create-business": "node --env-file-if-exists=.env.local scripts/create-business.mts",
+    "admin:create-stamp-images": "node scripts/create-stamp-images.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

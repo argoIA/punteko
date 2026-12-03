@@ -1,4 +1,4 @@
-import { rewardProgressText, stampsText, type WalletCard } from "./wallet-card";
+import { rewardProgressText, stampImageUrl, stampsText, type WalletCard } from "./wallet-card";
 
 export function buildLoyaltyClass(card: WalletCard, issuerId: string) {
   return {
@@ -24,6 +24,8 @@ export function buildLoyaltyClass(card: WalletCard, issuerId: string) {
 }
 
 export function buildLoyaltyObject(card: WalletCard, issuerId: string) {
+  const heroImageUrl = stampImageUrl(card);
+
   return {
     id: `${issuerId}.${card.passId}`,
     classId: loyaltyClassId(card, issuerId),
@@ -31,6 +33,7 @@ export function buildLoyaltyObject(card: WalletCard, issuerId: string) {
     accountName: card.customerName,
     loyaltyPoints: { label: "Sellos", balance: { string: stampsText(card) } },
     barcode: { type: "QR_CODE", value: card.passId, alternateText: card.customerName },
+    heroImage: heroImageUrl ? { sourceUri: { uri: heroImageUrl } } : undefined,
     textModulesData: [
       { id: "reward", header: rewardProgressText(card), body: card.rewardDescription },
       { id: "earn_rule", header: "Cómo conseguir sellos", body: card.earnRule },

@@ -64,4 +64,16 @@ describe("buildLoyaltyObject", () => {
       { id: "earn_rule", header: "Cómo conseguir sellos", body: "1 sello por cada café" },
     ]);
   });
+
+  it("W4: shows the drawn stamps as the hero image", () => {
+    expect(loyaltyObject.heroImage).toEqual({
+      sourceUri: { uri: "https://example.com/stamps/stamps-3.png" },
+    });
+  });
+
+  it("W4: has no hero image when the program has no stamp images", () => {
+    const card = { ...walletCard, stampImagesUrl: null };
+
+    expect(buildLoyaltyObject(card, ISSUER_ID).heroImage).toBeUndefined();
+  });
 });

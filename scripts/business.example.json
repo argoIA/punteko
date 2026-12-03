@@ -12,6 +12,7 @@
     "stampsRequired": 10,
     "earnRule": "1 sello por cada café",
     "logoUrl": "https://example.com/logo.png",
+    "stampImagesUrl": "https://example.com/stamps",
     "backgroundColor": "#3b2f2f",
     "foregroundColor": "#ffffff"
   },

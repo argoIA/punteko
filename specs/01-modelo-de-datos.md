@@ -38,6 +38,7 @@
 | `stamps_required`  | int     | not null, `> 0`. La N de R3 |
 | `earn_rule`        | text    | not null. Texto de la regla para ganar un sello (R1) |
 | `logo_url`         | text    | not null. PNG |
+| `stamp_images_url` | text    | null. Carpeta pública con las imágenes de los sellos (`04`, W1); null si la tarjeta solo muestra texto |
 | `background_color` | text    | not null, hex `#rrggbb` |
 | `foreground_color` | text    | not null, hex `#rrggbb` |
 | `is_default`       | boolean | not null, default false. Un único `true` por `business` (índice único parcial) |

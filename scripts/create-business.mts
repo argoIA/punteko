@@ -15,6 +15,7 @@ type BusinessInput = {
     stampsRequired: number;
     earnRule: string;
     logoUrl: string;
+    stampImagesUrl?: string;
     backgroundColor: string;
     foregroundColor: string;
   };
@@ -81,6 +82,7 @@ try {
     stamps_required: input.program.stampsRequired,
     earn_rule: input.program.earnRule,
     logo_url: input.program.logoUrl,
+    stamp_images_url: input.program.stampImagesUrl,
     background_color: input.program.backgroundColor,
     foreground_color: input.program.foregroundColor,
     is_default: true,

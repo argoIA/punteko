@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rewardProgressText, rewardText, stampsText } from "./wallet-card";
+import { rewardProgressText, rewardText, stampImageUrl, stampsText } from "./wallet-card";
 import { walletCard } from "./wallet-card.fixture";
 
 describe("wallet card texts", () => {
@@ -21,5 +21,15 @@ describe("wallet card texts", () => {
 
   it("W1: says the reward is earned when the pass is full", () => {
     expect(rewardProgressText({ ...walletCard, stampCount: 10 })).toBe("Ya es tuyo");
+  });
+});
+
+describe("stampImageUrl", () => {
+  it("W1: points to the image with the current stamps", () => {
+    expect(stampImageUrl(walletCard)).toBe("https://example.com/stamps/stamps-3.png");
+  });
+
+  it("W1: is null when the program has no stamp images", () => {
+    expect(stampImageUrl({ ...walletCard, stampImagesUrl: null })).toBeNull();
   });
 });

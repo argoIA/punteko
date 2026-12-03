@@ -5,6 +5,7 @@ export type WalletCard = {
   businessSlug: string;
   programName: string;
   logoUrl: string;
+  stampImagesUrl: string | null;
   backgroundColor: string;
   foregroundColor: string;
   stampCount: number;
@@ -29,4 +30,8 @@ export function rewardProgressText({ stampCount, stampsRequired }: WalletCard): 
 
 export function rewardText({ stampsRequired, rewardDescription }: WalletCard): string {
   return `${stampsRequired} sellos = ${rewardDescription}`;
+}
+
+export function stampImageUrl({ stampImagesUrl, stampCount }: WalletCard): string | null {
+  return stampImagesUrl && `${stampImagesUrl}/stamps-${stampCount}.png`;
 }

@@ -7,6 +7,7 @@ export const walletCard: WalletCard = {
   businessSlug: "cafe-ejemplo",
   programName: "Tarjeta de café",
   logoUrl: "https://example.com/logo.png",
+  stampImagesUrl: "https://example.com/stamps",
   backgroundColor: "#3b2f2f",
   foregroundColor: "#ffffff",
   stampCount: 3,

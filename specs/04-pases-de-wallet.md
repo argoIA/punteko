@@ -24,6 +24,7 @@ hubiera varios, el más antiguo).
 | Negocio | `business.name` |
 | Título | `program.name` (solo en Google: en Apple basta con el logo) |
 | Logo | `program.logo_url` (PNG público) |
+| Sellos dibujados | `{program.stamp_images_url}/stamps-{stamp_count}.png`. Sin `stamp_images_url`, la tarjeta solo muestra texto |
 | Colores | `program.background_color` y `program.foreground_color` |
 | Sellos | `"{stamp_count} / {N}"`, con N = `program.stamps_required` |
 | Premio | `"{N} sellos = {reward.description}"` |
@@ -55,6 +56,8 @@ petición (no se guarda).
 
 - Imágenes: `icon.png` y `logo.png` son el PNG de `program.logo_url` (el
   admin lo sube ya con un tamaño adecuado; no se redimensiona).
+  `strip.png` son los Sellos dibujados de W1, si los hay. Cada imagen se
+  incluye también como `@2x` y `@3x` para que se vea nítida.
 - Firma: `manifest.json` con el SHA-1 de cada archivo y `signature` PKCS#7
   separada, firmada con el certificado del Pass Type ID y el WWDR de Apple.
 - El `changeMessage` hace que el móvil muestre una notificación al recibir
@@ -129,6 +132,7 @@ Google no admite color de texto: `foreground_color` no se usa.
 | `accountName` | `customer.name` |
 | `loyaltyPoints` | `label` "Sellos", `balance.string` = Sellos de W1 |
 | `barcode` | `QR_CODE` con `value` = `pass.id` y `alternateText` = `customer.name` |
+| `heroImage` | Sellos dibujados de W1, si los hay. Google los coloca debajo del QR |
 | `textModulesData` | Progreso del premio de W1 = `reward.description`; "Cómo conseguir sellos" = `earn_rule` |
 
 ### Añadir a Google Wallet
@@ -171,7 +175,6 @@ sin push propio.
 ## Fuera de alcance
 - Propagar a los pases ya emitidos cambios del `program` (logo, colores,
   textos): los hace el admin a mano si hace falta.
-- Imagen con los sellos dibujados (strip): el contador es texto.
 - Reintentos o cola si Apple o Google fallan al actualizar.
 - Caducidad del pase, geolocalización (avisos al pasar cerca del local),
   mensajes promocionales en el pase.

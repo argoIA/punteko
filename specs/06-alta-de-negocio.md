@@ -27,12 +27,21 @@ pnpm admin:create-business ruta/al/negocio.json
 | `program.stampsRequired`   | `program.stamps_required` |
 | `program.earnRule`         | `program.earn_rule` |
 | `program.logoUrl`          | `program.logo_url` |
+| `program.stampImagesUrl`   | `program.stamp_images_url` (opcional) |
 | `program.backgroundColor`  | `program.background_color` |
 | `program.foregroundColor`  | `program.foreground_color` |
 | `reward.description`       | `reward.description` |
 
-- El logo (PNG) se sube antes a mano (Supabase Storage o `public/`); el JSON
-  lleva su URL.
+- El logo (PNG) y las imágenes de los sellos se suben antes a mano a
+  Cloudinary, en una carpeta por negocio; el JSON lleva sus URLs.
+
+## Imágenes de los sellos
+```
+pnpm admin:create-stamp-images vacio.svg sellado.svg 6 carpeta/de/salida
+```
+- A partir de dos dibujos cuadrados (el sello vacío y el sellado) genera
+  `stamps-0.png` … `stamps-{N}.png`, de 1125×432 px y fondo transparente.
+- En Cloudinary deben conservar su nombre exacto, sin sufijo aleatorio.
 
 ## Qué hace
 1. Crea el usuario en `auth.users` con el email ya confirmado.
