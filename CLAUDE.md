@@ -30,11 +30,13 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 7. Nunca escribas comentarios en el código, bajo ningún concepto. El código debe explicarse solo con buenos nombres.
 8. KISS: la solución más simple que funcione. Nada de abstracciones, capas ni generalizaciones que la tarea no necesite.
 9. Tell, don't ask: dile al objeto qué hacer en vez de pedirle su estado y decidir fuera. Las reglas de negocio viven en la entidad que tiene los datos (p. ej. `pass.addStamp(now)`, no `if (pass.lastStampAt …) pass.stamps++`).
+10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella. Los componentes de UI reutilizables van en `src/components/`; los de una sola ruta, junto a su `page.tsx`.
 
 ## Estructura
 ```
 specs/        specs del producto (fuente de verdad)
 src/app/      rutas Next.js
+src/components/  componentes de UI reutilizables
 src/domain/   reglas de negocio puras (testeadas)
 src/lib/      clientes: supabase, wallet, email
 supabase/     migraciones
