@@ -46,18 +46,18 @@ con texto blanco sobre `business.button_color` (debe ser un color oscuro).
    `marketing_consent_at = now` si marcó promociones (si no, null), y su `pass`
    en el `program` por defecto (`stamp_count = 0`). Redirección a
    `/unete/{slug}/pase/{pass_id}`.
-3. Si ya existe: no se modifican sus datos ni sus consentimientos. Se reutiliza
-   su `pass` del `program` por defecto o se crea si no tiene (R5). No se le
-   redirige a su pase: se le envía por email el enlace a
-   `/unete/{slug}/pase/{pass_id}` y se muestra "Ya tenías una tarjeta: te la hemos
-   enviado a {email}". Así, saber el email de otra persona no da acceso a su
-   pase.
+3. Si ya existe: no se modifican sus datos, sus consentimientos ni su `pass` (R5),
+   y no se le redirige a él. Se muestra "No hemos podido completar el registro
+   con este email. Pregunta en el local." Así, saber el email de otra persona no
+   da acceso a su pase y el mensaje no dice que tenga una tarjeta.
 
 Crear `customer` + `pass` es una sola transacción. Si dos envíos con el mismo
 email llegan a la vez, el `unique` de la BD evita duplicados y el segundo se
 trata como un cliente que ya existe (paso 3).
 
-### Email "Tu tarjeta de {business.name}"
+### Email "Tu tarjeta de {business.name}" (extra, sin construir)
+- Para un cliente que ha perdido su tarjeta: lo envía el dueño desde el
+  dashboard. Nunca se envía solo al registrarse.
 - Se envía con Resend desde el dominio de Punteko.
 - Contenido: saludo con el nombre del `customer` y un botón al enlace de su pase.
 - Si el envío falla, se muestra un error y se puede reintentar; no se

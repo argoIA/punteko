@@ -49,9 +49,9 @@ async function JoinForm({ params }: Pick<PageProps<"/unete/[slug]">, "params">) 
         <Image src={logo_url} alt={name} width={180} height={180} className="mx-auto mb-8" />
       )}
       <RegistrationForm
+        slug={slug}
         businessName={business.name}
         buttonColor={business.button_color}
-        privacyPolicyUrl={`/unete/${slug}/privacidad`}
       />
     </>
   );

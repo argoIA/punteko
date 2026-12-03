@@ -19,17 +19,16 @@ const initialState: RegistrationFormState = {
 };
 
 type RegistrationFormProps = {
+  slug: string;
   businessName: string;
   buttonColor: string;
-  privacyPolicyUrl: string;
 };
 
-export function RegistrationForm({
-  businessName,
-  buttonColor,
-  privacyPolicyUrl,
-}: RegistrationFormProps) {
-  const [state, formAction, isPending] = useActionState(register, initialState);
+export function RegistrationForm({ slug, businessName, buttonColor }: RegistrationFormProps) {
+  const [state, formAction, isPending] = useActionState(
+    register.bind(null, slug),
+    initialState,
+  );
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
@@ -72,7 +71,7 @@ export function RegistrationForm({
           error={state.errors.acceptsPrivacyPolicy}
         >
           He leído y acepto la{" "}
-          <a href={privacyPolicyUrl} target="_blank" className="underline">
+          <a href={`/unete/${slug}/privacidad`} target="_blank" className="underline">
             política de privacidad
           </a>
         </CheckboxField>

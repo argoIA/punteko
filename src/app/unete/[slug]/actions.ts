@@ -1,6 +1,10 @@
 "use server";
 
+import { notFound, redirect } from "next/navigation";
 import { parseRegistration, type RegistrationErrors, type RegistrationInput } from "@/domain/registration";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+const UNIQUE_VIOLATION = "23505";
 
 export type RegistrationFormState = {
   values: RegistrationInput;
@@ -9,6 +13,7 @@ export type RegistrationFormState = {
 };
 
 export async function register(
+  slug: string,
   _previousState: RegistrationFormState,
   formData: FormData,
 ): Promise<RegistrationFormState> {
@@ -26,7 +31,27 @@ export async function register(
     return { values: result.values, errors: result.errors, notice: null };
   }
 
-  return { values: input, errors: {}, notice: "Registro aún no disponible" };
+  const { name, email, acceptsMarketing } = result.registration;
+  const { data: passId, error } = await createAdminClient().rpc("register_customer", {
+    business_slug: slug,
+    customer_name: name,
+    customer_email: email,
+    accepts_marketing: acceptsMarketing,
+  });
+
+  if (error?.code === UNIQUE_VIOLATION) {
+    return { values: input, errors: {}, notice: "No hemos podido completar el registro con este email. Pregunta en el local." };
+  }
+
+  if (error) {
+    throw error;
+  }
+
+  if (!passId) {
+    notFound();
+  }
+
+  redirect(`/unete/${slug}/pase/${passId}`);
 }
 
 function textField(formData: FormData, name: string): string {
