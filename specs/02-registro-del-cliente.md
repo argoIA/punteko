@@ -20,7 +20,8 @@
 
 ## Página `/unete/{slug}`
 Muestra el logo del `program` por defecto (si tiene) y, debajo, el formulario,
-sin tarjeta del programa ni título. El botón de envío dice "Unirme".
+sin tarjeta del programa ni título. El botón de envío dice "Unirme",
+con texto blanco sobre `business.button_color` (debe ser un color oscuro).
 
 ### Formulario
 | Campo        | Obligatorio | Validación y normalización |

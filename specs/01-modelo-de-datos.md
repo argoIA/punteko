@@ -25,6 +25,7 @@
 | `account_id` | uuid | FK → `account`, not null |
 | `name`       | text | not null |
 | `slug`       | text | not null, unique, `^[a-z0-9]+(-[a-z0-9]+)*$`. URL pública `/unete/{slug}` |
+| `button_color` | text | not null, hex `#rrggbb`, default `#171717`. Fondo del botón de `/unete/{slug}`; no afecta a la tarjeta |
 
 ### `program`
 | Campo              | Tipo    | Notas |

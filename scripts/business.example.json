@@ -2,7 +2,8 @@
   "ownerEmail": "owner@example.com",
   "business": {
     "name": "Café Ejemplo",
-    "slug": "cafe-ejemplo"
+    "slug": "cafe-ejemplo",
+    "buttonColor": "#3b2f2f"
   },
   "program": {
     "name": "Café Ejemplo",

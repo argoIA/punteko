@@ -20,6 +20,7 @@ pnpm admin:create-business ruta/al/negocio.json
 | `ownerEmail`               | `auth.users.email` y `account.email` (se guarda en minúsculas) |
 | `business.name`            | `business.name` |
 | `business.slug`            | `business.slug` |
+| `business.buttonColor`     | `business.button_color` (opcional; por defecto `#171717`) |
 | `program.name`             | `program.name` |
 | `program.stampsRequired`   | `program.stamps_required` |
 | `program.earnRule`         | `program.earn_rule` |

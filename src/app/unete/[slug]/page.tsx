@@ -1,16 +1,22 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { RegistrationForm } from "./registration-form";
-import Image from "next/image";
 
-async function ensureJoinableBusiness(slug: string) {
+type JoinProgram = {
+  name: string;
+  logo_url: string;
+  business: { button_color: string };
+};
+
+async function findJoinProgram(slug: string) {
   const { data, error } = await createAdminClient()
     .from("program")
-    .select("id, name, business!inner(slug), logo_url")
+    .select("name, logo_url, business!inner(button_color)")
     .eq("business.slug", slug)
     .eq("is_default", true)
-    .maybeSingle();
+    .maybeSingle<JoinProgram>();
 
   if (error) {
     throw error;
@@ -20,7 +26,7 @@ async function ensureJoinableBusiness(slug: string) {
     notFound();
   }
 
-  return data
+  return data;
 }
 
 export default function JoinPage({ params }: PageProps<"/unete/[slug]">) {
@@ -35,16 +41,14 @@ export default function JoinPage({ params }: PageProps<"/unete/[slug]">) {
 
 async function JoinForm({ params }: Pick<PageProps<"/unete/[slug]">, "params">) {
   const { slug } = await params;
-  const {name, logo_url = ""} = await ensureJoinableBusiness(slug);
+  const { name, logo_url, business } = await findJoinProgram(slug);
 
   return (
-    <div>
-      {logo_url ? (
-      <Image src={logo_url} alt={name} width={400} height={400}/>
-      ) : null}
-
-      <RegistrationForm />
-    </div>
-
-  )
+    <>
+      {logo_url && (
+        <Image src={logo_url} alt={name} width={180} height={180} className="mx-auto mb-8" />
+      )}
+      <RegistrationForm buttonColor={business.button_color} />
+    </>
+  );
 }

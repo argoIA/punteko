@@ -15,11 +15,15 @@ const initialState: RegistrationFormState = {
   notice: null,
 };
 
-export function RegistrationForm() {
+type RegistrationFormProps = {
+  buttonColor: string;
+};
+
+export function RegistrationForm({ buttonColor }: RegistrationFormProps) {
   const [state, formAction, isPending] = useActionState(register, initialState);
 
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form action={formAction} className="flex flex-col gap-4">
       <Field
         label="Nombre"
         name="firstName"
@@ -60,7 +64,8 @@ export function RegistrationForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="flex h-11 items-center justify-center rounded-full bg-neutral-900 px-6 text-base font-semibold text-white"
+        style={{ backgroundColor: buttonColor }}
+        className="flex h-10 items-center justify-center rounded-full px-6 text-sm font-semibold tracking-wider text-white uppercase"
       >
         {isPending ? (
           <>
