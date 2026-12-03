@@ -25,7 +25,7 @@ async function findBusiness(slug: string) {
 
 export default function PrivacyPage({ params }: PageProps<"/unete/[slug]/privacidad">) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col px-5 py-8">
+    <main className="mx-auto flex w-full max-w-xl flex-col px-5 py-12">
       <Suspense>
         <BusinessPrivacyPolicy params={params} />
       </Suspense>
