@@ -6,6 +6,7 @@ const INVALID_UUID = "22P02";
 type PassRow = {
   id: string;
   stamp_count: number;
+  updated_at: string;
   customer: { name: string };
   program: {
     id: string;
@@ -24,7 +25,7 @@ export async function findWalletCard(passId: string): Promise<WalletCard | null>
   const { data, error } = await createAdminClient()
     .from("pass")
     .select(
-      `id, stamp_count, customer(name),
+      `id, stamp_count, updated_at, customer(name),
       program(id, name, stamps_required, earn_rule, logo_url, background_color, foreground_color, business(name, slug), reward(description))`,
     )
     .eq("id", passId)
@@ -39,7 +40,7 @@ export async function findWalletCard(passId: string): Promise<WalletCard | null>
   return data && toWalletCard(data);
 }
 
-function toWalletCard({ id, stamp_count, customer, program }: PassRow): WalletCard {
+function toWalletCard({ id, stamp_count, updated_at, customer, program }: PassRow): WalletCard {
   return {
     passId: id,
     programId: program.id,
@@ -54,5 +55,6 @@ function toWalletCard({ id, stamp_count, customer, program }: PassRow): WalletCa
     rewardDescription: program.reward[0].description,
     earnRule: program.earn_rule,
     customerName: customer.name,
+    updatedAt: new Date(updated_at),
   };
 }

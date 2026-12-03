@@ -12,6 +12,7 @@ export type WalletCard = {
   rewardDescription: string;
   earnRule: string;
   customerName: string;
+  updatedAt: Date;
 };
 
 export function stampsText({ stampCount, stampsRequired }: WalletCard): string {

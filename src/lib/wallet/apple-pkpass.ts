@@ -8,7 +8,10 @@ export async function applePkpassResponse(card: WalletCard): Promise<Response> {
   const pkpass = await signPkpass(card);
 
   return new Response(new Uint8Array(pkpass), {
-    headers: { "Content-Type": "application/vnd.apple.pkpass" },
+    headers: {
+      "Content-Type": "application/vnd.apple.pkpass",
+      "Last-Modified": card.updatedAt.toUTCString(),
+    },
   });
 }
 
