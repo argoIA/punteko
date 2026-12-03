@@ -19,6 +19,14 @@ export function stampsText({ stampCount, stampsRequired }: WalletCard): string {
   return `${stampCount} / ${stampsRequired}`;
 }
 
+export function rewardProgressText({ stampCount, stampsRequired }: WalletCard): string {
+  const missingStamps = stampsRequired - stampCount;
+  if (missingStamps <= 0) {
+    return "Ya es tuyo";
+  }
+  return missingStamps === 1 ? "Te falta 1 sello para" : `Te faltan ${missingStamps} sellos para`;
+}
+
 export function rewardText({ stampsRequired, rewardDescription }: WalletCard): string {
   return `${stampsRequired} sellos = ${rewardDescription}`;
 }

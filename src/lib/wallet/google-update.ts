@@ -15,14 +15,14 @@ export async function updateGooglePass(passId: string): Promise<void> {
     return;
   }
 
-  const { id, loyaltyPoints } = buildLoyaltyObject(card, requireEnv("GOOGLE_WALLET_ISSUER_ID"));
-  const response = await fetch(`${LOYALTY_OBJECT_URL}/${id}`, {
+  const loyaltyObject = buildLoyaltyObject(card, requireEnv("GOOGLE_WALLET_ISSUER_ID"));
+  const response = await fetch(`${LOYALTY_OBJECT_URL}/${loyaltyObject.id}`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${await requestAccessToken()}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ loyaltyPoints }),
+    body: JSON.stringify(loyaltyObject),
   });
 
   if (!response.ok && response.status !== HTTP_NOT_FOUND) {

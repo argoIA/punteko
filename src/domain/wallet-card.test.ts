@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rewardText, stampsText } from "./wallet-card";
+import { rewardProgressText, rewardText, stampsText } from "./wallet-card";
 import { walletCard } from "./wallet-card.fixture";
 
 describe("wallet card texts", () => {
@@ -9,5 +9,17 @@ describe("wallet card texts", () => {
 
   it("W1: shows how many stamps the reward takes", () => {
     expect(rewardText(walletCard)).toBe("10 sellos = Un café gratis");
+  });
+
+  it("W1: shows how many stamps are left for the reward", () => {
+    expect(rewardProgressText(walletCard)).toBe("Te faltan 7 sellos para");
+  });
+
+  it("W1: uses the singular when only one stamp is left", () => {
+    expect(rewardProgressText({ ...walletCard, stampCount: 9 })).toBe("Te falta 1 sello para");
+  });
+
+  it("W1: says the reward is earned when the pass is full", () => {
+    expect(rewardProgressText({ ...walletCard, stampCount: 10 })).toBe("Ya es tuyo");
   });
 });

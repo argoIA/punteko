@@ -1,4 +1,4 @@
-import { rewardText, stampsText, type WalletCard } from "./wallet-card";
+import { rewardProgressText, stampsText, type WalletCard } from "./wallet-card";
 
 export function buildLoyaltyClass(card: WalletCard, issuerId: string) {
   return {
@@ -8,6 +8,18 @@ export function buildLoyaltyClass(card: WalletCard, issuerId: string) {
     programLogo: { sourceUri: { uri: card.logoUrl } },
     hexBackgroundColor: card.backgroundColor,
     reviewStatus: "UNDER_REVIEW",
+    classTemplateInfo: {
+      cardTemplateOverride: {
+        cardRowTemplateInfos: [
+          {
+            twoItems: {
+              startItem: cardItem("object.textModulesData['reward']"),
+              endItem: cardItem("object.loyaltyPoints.balance"),
+            },
+          },
+        ],
+      },
+    },
   };
 }
 
@@ -18,12 +30,16 @@ export function buildLoyaltyObject(card: WalletCard, issuerId: string) {
     state: "ACTIVE",
     accountName: card.customerName,
     loyaltyPoints: { label: "Sellos", balance: { string: stampsText(card) } },
-    barcode: { type: "QR_CODE", value: card.passId },
+    barcode: { type: "QR_CODE", value: card.passId, alternateText: card.customerName },
     textModulesData: [
-      { id: "reward", header: "Premio", body: rewardText(card) },
+      { id: "reward", header: rewardProgressText(card), body: card.rewardDescription },
       { id: "earn_rule", header: "Cómo conseguir sellos", body: card.earnRule },
     ],
   };
+}
+
+function cardItem(fieldPath: string) {
+  return { firstValue: { fields: [{ fieldPath }] } };
 }
 
 function loyaltyClassId(card: WalletCard, issuerId: string): string {

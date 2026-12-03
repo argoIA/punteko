@@ -22,11 +22,12 @@ hubiera varios, el más antiguo).
 | Dato | Valor |
 |------|-------|
 | Negocio | `business.name` |
-| Título | `program.name` |
+| Título | `program.name` (solo en Google: en Apple basta con el logo) |
 | Logo | `program.logo_url` (PNG público) |
 | Colores | `program.background_color` y `program.foreground_color` |
 | Sellos | `"{stamp_count} / {N}"`, con N = `program.stamps_required` |
 | Premio | `"{N} sellos = {reward.description}"` |
+| Progreso del premio | `"Te faltan {N - stamp_count} sellos para"`, `"Te falta 1 sello para"` si falta uno y `"Ya es tuyo"` si está completo |
 | Cómo ganar sellos | `program.earn_rule` |
 | Cliente | `customer.name` |
 | QR | `pass.id` (lo que lee el dashboard al escanear) |
@@ -44,13 +45,11 @@ petición (no se guarda).
 | `serialNumber` | `pass.id` |
 | `organizationName` | `business.name` |
 | `description` | `"Tarjeta de sellos de {business.name}"` |
-| `logoText` | `program.name` |
 | `backgroundColor` / `foregroundColor` / `labelColor` | Colores del `program` en `rgb(r, g, b)`; `labelColor` = `foregroundColor` |
 | `headerFields` | `stamps`: "Sellos" = Sellos de W1, con `changeMessage` "Ahora tienes %@ sellos" |
-| `primaryFields` | `reward`: "Premio" = `reward.description` |
-| `secondaryFields` | `customer`: "Cliente" = `customer.name` |
+| `secondaryFields` | `reward`: Progreso del premio de W1 = `reward.description` |
 | `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = `{APP_URL}/unete/{slug}/privacidad` |
-| `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1` |
+| `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1`, `altText` = `customer.name` |
 | `webServiceURL` | `{APP_URL}/api/wallet/apple` |
 | `authenticationToken` | Ver W3 |
 
@@ -118,6 +117,7 @@ borra ese registro.
 | `programLogo` | `program.logo_url` |
 | `hexBackgroundColor` | `program.background_color` |
 | `reviewStatus` | `UNDER_REVIEW` |
+| `classTemplateInfo` | Una fila en el frontal: el premio a la izquierda y los sellos a la derecha |
 
 Google no admite color de texto: `foreground_color` no se usa.
 
@@ -128,8 +128,8 @@ Google no admite color de texto: `foreground_color` no se usa.
 | `state` | `ACTIVE` |
 | `accountName` | `customer.name` |
 | `loyaltyPoints` | `label` "Sellos", `balance.string` = Sellos de W1 |
-| `barcode` | `QR_CODE` con `value` = `pass.id` |
-| `textModulesData` | "Premio" = Premio de W1; "Cómo conseguir sellos" = `earn_rule` |
+| `barcode` | `QR_CODE` con `value` = `pass.id` y `alternateText` = `customer.name` |
+| `textModulesData` | Progreso del premio de W1 = `reward.description`; "Cómo conseguir sellos" = `earn_rule` |
 
 ### Añadir a Google Wallet
 `GET /api/wallet/google/{pass_id}` → redirección a
@@ -143,8 +143,7 @@ Google Wallet". 404 si el `pass` no existe.
   los suyos, que están al día por las actualizaciones.
 
 ### Actualización
-Tras cada sello o canje se hace `PATCH` del `LoyaltyObject`
-(`loyaltyPoints`) con la API REST de Google Wallet, autenticada con un token
+Tras cada sello o canje se hace `PATCH` del `LoyaltyObject` completo con la API REST de Google Wallet, autenticada con un token
 OAuth de la service account (scope `wallet_object.issuer`). Si responde 404
 (el cliente nunca lo guardó), se ignora. Google refresca el pase en el móvil
 sin push propio.

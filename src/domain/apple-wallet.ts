@@ -1,4 +1,4 @@
-import { rewardText, stampsText, type WalletCard } from "./wallet-card";
+import { rewardProgressText, rewardText, stampsText, type WalletCard } from "./wallet-card";
 
 export type AppleWalletSettings = {
   passTypeIdentifier: string;
@@ -17,7 +17,6 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
     serialNumber: card.passId,
     organizationName: card.businessName,
     description: `Tarjeta de sellos de ${card.businessName}`,
-    logoText: card.programName,
     backgroundColor: toRgb(card.backgroundColor),
     foregroundColor: toRgb(card.foregroundColor),
     labelColor: toRgb(card.foregroundColor),
@@ -30,8 +29,9 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
           changeMessage: "Ahora tienes %@ sellos",
         },
       ],
-      primaryFields: [{ key: "reward", label: "Premio", value: card.rewardDescription }],
-      secondaryFields: [{ key: "customer", label: "Cliente", value: card.customerName }],
+      secondaryFields: [
+        { key: "reward", label: rewardProgressText(card), value: card.rewardDescription },
+      ],
       backFields: [
         { key: "earnRule", label: "Cómo conseguir sellos", value: card.earnRule },
         { key: "rewardRule", label: "Premio", value: rewardText(card) },
@@ -43,7 +43,12 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
       ],
     },
     barcodes: [
-      { format: "PKBarcodeFormatQR", message: card.passId, messageEncoding: "iso-8859-1" },
+      {
+        format: "PKBarcodeFormatQR",
+        message: card.passId,
+        messageEncoding: "iso-8859-1",
+        altText: card.customerName,
+      },
     ],
   };
 }

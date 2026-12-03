@@ -18,7 +18,6 @@ describe("buildPassJson", () => {
       serialNumber: "pass-1",
       organizationName: "Café Ejemplo",
       description: "Tarjeta de sellos de Café Ejemplo",
-      logoText: "Tarjeta de café",
     });
   });
 
@@ -36,12 +35,9 @@ describe("buildPassJson", () => {
     ]);
   });
 
-  it("W2: shows the reward and the customer", () => {
-    expect(passJson.storeCard.primaryFields).toEqual([
-      { key: "reward", label: "Premio", value: "Un café gratis" },
-    ]);
+  it("W2: shows the reward as the goal", () => {
     expect(passJson.storeCard.secondaryFields).toEqual([
-      { key: "customer", label: "Cliente", value: "Lucía Pérez García" },
+      { key: "reward", label: "Te faltan 7 sellos para", value: "Un café gratis" },
     ]);
   });
 
@@ -57,9 +53,14 @@ describe("buildPassJson", () => {
     ]);
   });
 
-  it("W2: has a QR with the pass id", () => {
+  it("W2: has a QR with the pass id and the customer name below", () => {
     expect(passJson.barcodes).toEqual([
-      { format: "PKBarcodeFormatQR", message: "pass-1", messageEncoding: "iso-8859-1" },
+      {
+        format: "PKBarcodeFormatQR",
+        message: "pass-1",
+        messageEncoding: "iso-8859-1",
+        altText: "Lucía Pérez García",
+      },
     ]);
   });
 

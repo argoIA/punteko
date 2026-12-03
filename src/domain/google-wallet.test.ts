@@ -13,7 +13,23 @@ describe("buildLoyaltyClass", () => {
       programLogo: { sourceUri: { uri: "https://example.com/logo.png" } },
       hexBackgroundColor: "#3b2f2f",
       reviewStatus: "UNDER_REVIEW",
+      classTemplateInfo: expect.any(Object),
     });
+  });
+
+  it("W4: shows the reward and the stamps on the front of the card", () => {
+    const { classTemplateInfo } = buildLoyaltyClass(walletCard, ISSUER_ID);
+
+    expect(classTemplateInfo.cardTemplateOverride.cardRowTemplateInfos).toEqual([
+      {
+        twoItems: {
+          startItem: {
+            firstValue: { fields: [{ fieldPath: "object.textModulesData['reward']" }] },
+          },
+          endItem: { firstValue: { fields: [{ fieldPath: "object.loyaltyPoints.balance" }] } },
+        },
+      },
+    ]);
   });
 });
 
@@ -34,13 +50,17 @@ describe("buildLoyaltyObject", () => {
     expect(loyaltyObject.loyaltyPoints).toEqual({ label: "Sellos", balance: { string: "3 / 10" } });
   });
 
-  it("W4: has a QR with the pass id", () => {
-    expect(loyaltyObject.barcode).toEqual({ type: "QR_CODE", value: "pass-1" });
+  it("W4: has a QR with the pass id and the customer name below", () => {
+    expect(loyaltyObject.barcode).toEqual({
+      type: "QR_CODE",
+      value: "pass-1",
+      alternateText: "Lucía Pérez García",
+    });
   });
 
-  it("W4: explains the reward and how to earn stamps", () => {
+  it("W4: shows the reward as the goal and explains how to earn stamps", () => {
     expect(loyaltyObject.textModulesData).toEqual([
-      { id: "reward", header: "Premio", body: "10 sellos = Un café gratis" },
+      { id: "reward", header: "Te faltan 7 sellos para", body: "Un café gratis" },
       { id: "earn_rule", header: "Cómo conseguir sellos", body: "1 sello por cada café" },
     ]);
   });
