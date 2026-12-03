@@ -63,25 +63,27 @@ export function RegistrationForm({
         defaultValue={state.values.email}
         error={state.errors.email}
       />
-      <CheckboxField
-        name="acceptsPrivacyPolicy"
-        required
-        checkedColor={buttonColor}
-        defaultChecked={state.values.acceptsPrivacyPolicy}
-        error={state.errors.acceptsPrivacyPolicy}
-      >
-        He leído y acepto la{" "}
-        <a href={privacyPolicyUrl} target="_blank" className="underline">
-          política de privacidad
-        </a>
-      </CheckboxField>
-      <CheckboxField
-        name="acceptsMarketing"
-        checkedColor={buttonColor}
-        defaultChecked={state.values.acceptsMarketing}
-      >
-        Quiero recibir promociones de {businessName}
-      </CheckboxField>
+      <div className="my-4 flex flex-col gap-1">
+        <CheckboxField
+          name="acceptsPrivacyPolicy"
+          required
+          checkedColor={buttonColor}
+          defaultChecked={state.values.acceptsPrivacyPolicy}
+          error={state.errors.acceptsPrivacyPolicy}
+        >
+          He leído y acepto la{" "}
+          <a href={privacyPolicyUrl} target="_blank" className="underline">
+            política de privacidad
+          </a>
+        </CheckboxField>
+        <CheckboxField
+          name="acceptsMarketing"
+          checkedColor={buttonColor}
+          defaultChecked={state.values.acceptsMarketing}
+        >
+          Quiero recibir promociones de {businessName}
+        </CheckboxField>
+      </div>
 
       {state.notice && (
         <p role="status" className="rounded-lg bg-neutral-100 px-4 py-3 text-sm text-neutral-700">

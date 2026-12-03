@@ -18,8 +18,8 @@ export function CheckboxField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="flex cursor-pointer items-start gap-3 py-1 text-sm text-neutral-800">
-        <span className="relative size-6 shrink-0">
+      <label className="flex cursor-pointer items-start gap-2.5 py-1 text-sm text-neutral-600">
+        <span className="relative mt-0.5 size-4 shrink-0">
           <input
             type="checkbox"
             name={name}
@@ -27,7 +27,7 @@ export function CheckboxField({
             aria-invalid={error !== undefined}
             aria-describedby={error ? errorId : undefined}
             style={{ color: checkedColor }}
-            className="peer size-6 cursor-pointer appearance-none rounded-md border border-neutral-400 bg-white transition-colors checked:border-current checked:bg-current aria-invalid:border-red-600"
+            className="peer block size-4 cursor-pointer appearance-none rounded-sm border border-neutral-400 bg-white transition-colors checked:border-current checked:bg-current aria-invalid:border-red-600"
             {...inputProps}
           />
           <svg
@@ -39,13 +39,13 @@ export function CheckboxField({
             <path
               d="m7 12.5 3.5 3.5L17 9"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </span>
-        <span className="pt-0.5">
+        <span>
           {children}
           {required && (
             <span className="ml-0.5 text-red-600" aria-hidden="true">
