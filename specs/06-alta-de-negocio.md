@@ -41,7 +41,8 @@ pnpm admin:create-stamp-images vacio.svg sellado.svg 6 carpeta/de/salida
 ```
 - A partir de dos dibujos cuadrados (el sello vacío y el sellado) genera
   `stamps-0.png` … `stamps-{N}.png`, de 1125×432 px y fondo transparente.
-- En Cloudinary deben conservar su nombre exacto, sin sufijo aleatorio.
+- En Cloudinary, el Public ID de cada imagen debe ser
+  `punteko/clients/{slug}/stamps-{n}`, sin sufijo aleatorio.
 
 ## Qué hace
 1. Crea el usuario en `auth.users` con el email ya confirmado.
