@@ -10,7 +10,7 @@ pnpm admin:create-business ruta/al/negocio.json
 ```
 - Se ejecuta en local con Node (TypeScript sin compilar) y el cliente
   `service_role` de Supabase.
-- Variables: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y
+- Variables: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` y
   `APP_URL`, leídas de `.env.local` si existe o del entorno.
 - Ejemplo de entrada: `scripts/business.example.json`.
 

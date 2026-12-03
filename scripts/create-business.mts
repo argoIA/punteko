@@ -37,7 +37,7 @@ const input = JSON.parse(readFileSync(inputPath, "utf8")) as BusinessInput;
 const appUrl = requireEnv("APP_URL");
 const supabase = createClient(
   requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
-  requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
+  requireEnv("SUPABASE_SECRET_KEY"),
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 

@@ -8,7 +8,7 @@
 ## Rutas
 | Ruta                           | Qué muestra |
 |--------------------------------|-------------|
-| `/unete/{slug}`                | Tarjeta del programa + formulario de registro |
+| `/unete/{slug}`                | Formulario de registro |
 | `/unete/{slug}/pase/{pass_id}` | Confirmación + botones de añadir a Apple Wallet y Google Wallet |
 
 - Son públicas y sin login. Todo el acceso a BD es en servidor con
@@ -19,20 +19,20 @@
   `customer` de ese `business`.
 
 ## Página `/unete/{slug}`
-Muestra, del `program` por defecto: logo, colores, `name`, `earn_rule`,
-`stamps_required` y la `description` del `reward` (p. ej. "10 sellos = Un café
-gratis"). Debajo, el formulario.
+Muestra solo el formulario, sin tarjeta del programa ni título. El botón de
+envío dice "Unirme".
 
 ### Formulario
 | Campo        | Obligatorio | Validación y normalización |
 |--------------|-------------|----------------------------|
-| Nombre       | Sí | Sin espacios sobrantes; 1–100 caracteres |
+| Nombre       | Sí | Sin espacios sobrantes; 1–50 caracteres |
+| Apellido(s)  | Sí | Sin espacios sobrantes; 1–50 caracteres |
 | Email        | Sí | Sin espacios y en minúsculas; formato de email |
-| Teléfono     | Sí | Se quitan espacios, guiones y paréntesis; `+` opcional al inicio y 9–15 dígitos |
-| Cumpleaños   | No | Fecha (día, mes y año) anterior a hoy |
 | Consentimiento RGPD | Sí | Checkbox sin marcar por defecto, con enlace a la política de privacidad |
 | Promociones | No | Checkbox sin marcar por defecto: "Quiero recibir promociones de {business.name}" |
 
+- Nombre y apellido(s) se guardan juntos en `customer.name`, separados por un espacio
+  (p. ej. "Lucía Pérez García").
 - La validación se hace en servidor (la del navegador es solo ayuda).
 - Si algo falla, se vuelve a mostrar el formulario con los valores
   introducidos y un error junto a cada campo.

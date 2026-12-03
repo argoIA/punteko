@@ -81,14 +81,14 @@ Tres cifras grandes:
 - Si no hay actividad: "Hoy aún no hay sellos ni canjes".
 
 ## Pestaña "Clientes" (`/panel/clientes`)
-- Un buscador filtra por nombre, email o teléfono (sin distinguir
+- Un buscador filtra por nombre o email (sin distinguir
   mayúsculas ni acentos).
 - Una fila por `customer` de su `business`, del más reciente al más antiguo:
 
 | Dato | Valor |
 |------|-------|
 | Cliente | `customer.name` |
-| Contacto | `customer.email` y `customer.phone` |
+| Email | `customer.email` |
 | Sellos | `"{stamp_count} / {N}"` de su `pass` del programa por defecto |
 | Canjes | Número de `redemption` de ese `pass` |
 | Último sello | `pass.last_stamp_at` (o "—") |

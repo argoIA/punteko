@@ -53,8 +53,6 @@
 | `business_id`         | uuid        | FK → `business`, not null |
 | `name`                | text        | not null |
 | `email`               | text        | not null. Se guarda en minúsculas |
-| `phone`               | text        | not null |
-| `birthday`            | date        | null |
 | `consent_accepted_at` | timestamptz | not null. Momento del consentimiento RGPD |
 | `marketing_consent_at` | timestamptz | null. Momento en que aceptó recibir promociones; null si no |
 | | | unique (`business_id`, `email`) |

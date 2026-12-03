@@ -31,8 +31,8 @@ cliente (lead) y un dashboard simple para el negocio.
 
 ## Flujo principal
 1. Admin crea la cuenta por script (`specs/06`) → el dueño pide su magic link en `/entrar`.
-2. Cliente escanea el QR (`/unete/{slug}`) → formulario (nombre, email, teléfono,
-   cumpleaños opcional, consentimiento RGPD, promociones opcional) → se crean `customer` + `pass`
+2. Cliente escanea el QR (`/unete/{slug}`) → formulario (nombre, apellido(s), email,
+   consentimiento RGPD, promociones opcional) → se crean `customer` + `pass`
    en el programa por defecto → añade el pase a Wallet.
 3. Cliente consume → el dueño escanea el pase → se crea un `stamp`.
 4. Pase llega a N sellos → el dueño canjea un `reward` → se crea una
@@ -68,6 +68,8 @@ pass       ─1:N─ redemption  (cada una referencia su reward)
 - Editor de tarjetas, alta self-service de negocios
 - Cuentas de empleados, varios locales
 - Cobros (Stripe), analíticas (el dashboard solo muestra el resumen de hoy), integración con TPV
+- Pedir el cumpleaños o el teléfono del cliente: sin un uso hoy, solo añaden fricción
+  y el RGPD pide recoger solo los datos necesarios
 
 ## Métrica de éxito
 - Hito 1 (semana del 30 nov – 4 dic): producto funcional en producción y
