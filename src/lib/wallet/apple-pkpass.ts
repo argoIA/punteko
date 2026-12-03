@@ -1,7 +1,7 @@
 import { PKPass } from "passkit-generator";
 import { buildPassJson } from "@/domain/apple-wallet";
 import type { WalletCard } from "@/domain/wallet-card";
-import { requireEnv } from "@/lib/env";
+import { requireBase64Env, requireEnv } from "@/lib/env";
 import { appleAuthToken } from "./apple-auth-token";
 
 export async function applePkpassResponse(card: WalletCard): Promise<Response> {
@@ -27,9 +27,9 @@ async function signPkpass(card: WalletCard): Promise<Buffer> {
   return new PKPass(
     { "pass.json": Buffer.from(JSON.stringify(passJson)), "icon.png": logo, "logo.png": logo },
     {
-      wwdr: decodeBase64Env("APPLE_WWDR_CERT"),
-      signerCert: decodeBase64Env("APPLE_PASS_CERT"),
-      signerKey: decodeBase64Env("APPLE_PASS_KEY"),
+      wwdr: requireBase64Env("APPLE_WWDR_CERT"),
+      signerCert: requireBase64Env("APPLE_PASS_CERT"),
+      signerKey: requireBase64Env("APPLE_PASS_KEY"),
     },
   ).getAsBuffer();
 }
@@ -40,8 +40,4 @@ async function downloadLogo(logoUrl: string): Promise<Buffer> {
     throw new Error(`Logo download failed with status ${response.status}`);
   }
   return Buffer.from(await response.arrayBuffer());
-}
-
-function decodeBase64Env(name: string): Buffer {
-  return Buffer.from(requireEnv(name), "base64");
 }

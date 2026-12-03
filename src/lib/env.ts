@@ -5,3 +5,7 @@ export function requireEnv(name: string): string {
   }
   return value;
 }
+
+export function requireBase64Env(name: string): Buffer {
+  return Buffer.from(requireEnv(name), "base64");
+}

@@ -8,6 +8,11 @@ type Registration = {
   passId: string;
 };
 
+type RegisteredDevice = {
+  deviceId: string;
+  pushToken: string;
+};
+
 export async function registerDevice(
   { deviceId, passId }: Registration,
   pushToken: string,
@@ -38,6 +43,16 @@ export async function unregisterDevice({ deviceId, passId }: Registration): Prom
     .delete()
     .match({ device_library_identifier: deviceId, pass_id: passId })
     .throwOnError();
+}
+
+export async function findRegisteredDevices(passId: string): Promise<RegisteredDevice[]> {
+  const { data } = await registrations()
+    .select("deviceId:device_library_identifier, pushToken:push_token")
+    .eq("pass_id", passId)
+    .overrideTypes<RegisteredDevice[], { merge: false }>()
+    .throwOnError();
+
+  return data;
 }
 
 export async function findRegisteredPasses(deviceId: string): Promise<PassVersion[]> {
