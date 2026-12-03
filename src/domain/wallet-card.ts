@@ -2,9 +2,11 @@ export type WalletCard = {
   passId: string;
   programId: string;
   businessName: string;
+  businessSlug: string;
   programName: string;
   logoUrl: string;
   backgroundColor: string;
+  foregroundColor: string;
   stampCount: number;
   stampsRequired: number;
   rewardDescription: string;

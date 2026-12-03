@@ -14,7 +14,8 @@ type PassRow = {
     earn_rule: string;
     logo_url: string;
     background_color: string;
-    business: { name: string };
+    foreground_color: string;
+    business: { name: string; slug: string };
     reward: [{ description: string }];
   };
 };
@@ -24,7 +25,7 @@ export async function findWalletCard(passId: string): Promise<WalletCard | null>
     .from("pass")
     .select(
       `id, stamp_count, customer(name),
-      program(id, name, stamps_required, earn_rule, logo_url, background_color, business(name), reward(description))`,
+      program(id, name, stamps_required, earn_rule, logo_url, background_color, foreground_color, business(name, slug), reward(description))`,
     )
     .eq("id", passId)
     .order("created_at", { referencedTable: "program.reward" })
@@ -43,9 +44,11 @@ function toWalletCard({ id, stamp_count, customer, program }: PassRow): WalletCa
     passId: id,
     programId: program.id,
     businessName: program.business.name,
+    businessSlug: program.business.slug,
     programName: program.name,
     logoUrl: program.logo_url,
     backgroundColor: program.background_color,
+    foregroundColor: program.foreground_color,
     stampCount: stamp_count,
     stampsRequired: program.stamps_required,
     rewardDescription: program.reward[0].description,
