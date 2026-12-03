@@ -1,0 +1,21 @@
+export type WalletCard = {
+  passId: string;
+  programId: string;
+  businessName: string;
+  programName: string;
+  logoUrl: string;
+  backgroundColor: string;
+  stampCount: number;
+  stampsRequired: number;
+  rewardDescription: string;
+  earnRule: string;
+  customerName: string;
+};
+
+export function stampsText({ stampCount, stampsRequired }: WalletCard): string {
+  return `${stampCount} / ${stampsRequired}`;
+}
+
+export function rewardText({ stampsRequired, rewardDescription }: WalletCard): string {
+  return `${stampsRequired} sellos = ${rewardDescription}`;
+}

@@ -1,0 +1,55 @@
+import type { WalletCard } from "@/domain/wallet-card";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+const INVALID_UUID = "22P02";
+
+type PassRow = {
+  id: string;
+  stamp_count: number;
+  customer: { name: string };
+  program: {
+    id: string;
+    name: string;
+    stamps_required: number;
+    earn_rule: string;
+    logo_url: string;
+    background_color: string;
+    business: { name: string };
+    reward: [{ description: string }];
+  };
+};
+
+export async function findWalletCard(passId: string): Promise<WalletCard | null> {
+  const { data, error } = await createAdminClient()
+    .from("pass")
+    .select(
+      `id, stamp_count, customer(name),
+      program(id, name, stamps_required, earn_rule, logo_url, background_color, business(name), reward(description))`,
+    )
+    .eq("id", passId)
+    .order("created_at", { referencedTable: "program.reward" })
+    .limit(1, { referencedTable: "program.reward" })
+    .maybeSingle<PassRow>();
+
+  if (error && error.code !== INVALID_UUID) {
+    throw error;
+  }
+
+  return data && toWalletCard(data);
+}
+
+function toWalletCard({ id, stamp_count, customer, program }: PassRow): WalletCard {
+  return {
+    passId: id,
+    programId: program.id,
+    businessName: program.business.name,
+    programName: program.name,
+    logoUrl: program.logo_url,
+    backgroundColor: program.background_color,
+    stampCount: stamp_count,
+    stampsRequired: program.stamps_required,
+    rewardDescription: program.reward[0].description,
+    earnRule: program.earn_rule,
+    customerName: customer.name,
+  };
+}
