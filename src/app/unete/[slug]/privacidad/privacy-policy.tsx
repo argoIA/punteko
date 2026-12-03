@@ -23,9 +23,8 @@ export function PrivacyPolicy({
     <article className="flex flex-col gap-6 text-base text-neutral-700">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold text-neutral-900">Política de privacidad</h1>
-        <p className="text-sm">
-          Tarjeta de sellos de {businessName}. Última actualización: 3 de diciembre de 2026.
-        </p>
+        <p className="text-sm">Tarjeta de sellos de {businessName}</p>
+        <p className="text-sm">Última actualización: 3 de diciembre de 2026</p>
       </header>
 
       <PolicySection title="Quién es responsable de tus datos">
