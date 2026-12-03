@@ -64,7 +64,11 @@ trata como un cliente que ya existe (paso 3).
   revela el pase en pantalla.
 
 ## Página `/unete/{slug}/pase/{pass_id}`
-- Mensaje de confirmación con el nombre del cliente.
+- Logo del `program` (si tiene), centrado.
+- Saludo con la primera palabra de `customer.name` ("¡Hola, Lucía!") y "Tu tarjeta
+  de {business.name} está lista."
+- Premio del programa y los sellos que hacen falta para conseguirlo, en texto blanco
+  sobre `business.button_color`. Si hay varios premios, el más antiguo.
 - Botón "Añadir a Apple Wallet" y botón "Guardar en Google Wallet", siempre los
   dos (sin detectar el dispositivo). Apuntan a `/api/wallet/apple/{pass_id}` y
   `/api/wallet/google/{pass_id}` (ver `04-pases-de-wallet.md`).

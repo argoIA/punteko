@@ -13,6 +13,16 @@
   --text-base--letter-spacing: -0.011em;
 }
 
+@theme {
+  --animate-wave: wave 1.8s ease-in-out 0.5s;
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(0); }
+    15%, 45%, 75% { transform: rotate(14deg); }
+    30%, 60% { transform: rotate(-10deg); }
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
