@@ -2,11 +2,14 @@ export type RegistrationInput = {
   firstName: string;
   lastName: string;
   email: string;
+  acceptsPrivacyPolicy: boolean;
+  acceptsMarketing: boolean;
 };
 
 export type Registration = {
   name: string;
   email: string;
+  acceptsMarketing: boolean;
 };
 
 export type RegistrationErrors = Partial<Record<keyof RegistrationInput, string>>;
@@ -24,12 +27,14 @@ export function parseRegistration(input: RegistrationInput): RegistrationResult 
   const registration: Registration = {
     name: `${firstName} ${lastName}`,
     email: input.email.replace(/\s/g, "").toLowerCase(),
+    acceptsMarketing: input.acceptsMarketing,
   };
 
   const errors: RegistrationErrors = {
     firstName: firstNameError(firstName),
     lastName: lastNameError(lastName),
     email: emailError(registration.email),
+    acceptsPrivacyPolicy: privacyPolicyError(input.acceptsPrivacyPolicy),
   };
 
   const fieldErrors = Object.fromEntries(
@@ -75,4 +80,8 @@ function emailError(email: string): string | undefined {
     return "Este email no es válido";
   }
   return undefined;
+}
+
+function privacyPolicyError(acceptsPrivacyPolicy: boolean): string | undefined {
+  return acceptsPrivacyPolicy ? undefined : "Acepta la política de privacidad para unirte";
 }

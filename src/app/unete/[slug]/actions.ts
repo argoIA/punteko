@@ -16,6 +16,8 @@ export async function register(
     firstName: textField(formData, "firstName"),
     lastName: textField(formData, "lastName"),
     email: textField(formData, "email"),
+    acceptsPrivacyPolicy: formData.has("acceptsPrivacyPolicy"),
+    acceptsMarketing: formData.has("acceptsMarketing"),
   };
 
   const result = parseRegistration(input);

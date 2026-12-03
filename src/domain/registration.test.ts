@@ -5,6 +5,8 @@ const validInput: RegistrationInput = {
   firstName: "Lucía",
   lastName: "Pérez García",
   email: "lucia@example.com",
+  acceptsPrivacyPolicy: true,
+  acceptsMarketing: false,
 };
 
 function parse(overrides: Partial<RegistrationInput>) {
@@ -32,6 +34,7 @@ describe("parseRegistration", () => {
     expect(registrationOf({})).toEqual({
       name: "Lucía Pérez García",
       email: "lucia@example.com",
+      acceptsMarketing: false,
     });
   });
 
@@ -80,11 +83,24 @@ describe("parseRegistration", () => {
     expect(errorsOf({ email: "lucia@example" }).email).toBe("Este email no es válido");
   });
 
+  it("Consentimiento RGPD: is required", () => {
+    expect(errorsOf({ acceptsPrivacyPolicy: false }).acceptsPrivacyPolicy).toBe(
+      "Acepta la política de privacidad para unirte",
+    );
+  });
+
+  it("Promociones: is optional and kept when accepted", () => {
+    expect(registrationOf({ acceptsMarketing: false }).acceptsMarketing).toBe(false);
+    expect(registrationOf({ acceptsMarketing: true }).acceptsMarketing).toBe(true);
+  });
+
   it("returns an error for every invalid field and the values as typed", () => {
     const input = {
       firstName: "",
       lastName: "",
       email: "nope",
+      acceptsPrivacyPolicy: false,
+      acceptsMarketing: true,
     };
 
     const result = parseRegistration(input);
@@ -96,6 +112,7 @@ describe("parseRegistration", () => {
         firstName: "Escribe tu nombre",
         lastName: "Escribe tu apellido o apellidos",
         email: "Este email no es válido",
+        acceptsPrivacyPolicy: "Acepta la política de privacidad para unirte",
       },
     });
   });

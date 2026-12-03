@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { CheckboxField } from "@/components/checkbox-field";
 import { Field } from "@/components/field";
 import { Spinner } from "@/components/spinner";
 import { register, type RegistrationFormState } from "./actions";
@@ -10,16 +11,24 @@ const initialState: RegistrationFormState = {
     firstName: "",
     lastName: "",
     email: "",
+    acceptsPrivacyPolicy: false,
+    acceptsMarketing: false,
   },
   errors: {},
   notice: null,
 };
 
 type RegistrationFormProps = {
+  businessName: string;
   buttonColor: string;
+  privacyPolicyUrl: string;
 };
 
-export function RegistrationForm({ buttonColor }: RegistrationFormProps) {
+export function RegistrationForm({
+  businessName,
+  buttonColor,
+  privacyPolicyUrl,
+}: RegistrationFormProps) {
   const [state, formAction, isPending] = useActionState(register, initialState);
 
   return (
@@ -54,6 +63,25 @@ export function RegistrationForm({ buttonColor }: RegistrationFormProps) {
         defaultValue={state.values.email}
         error={state.errors.email}
       />
+      <CheckboxField
+        name="acceptsPrivacyPolicy"
+        required
+        checkedColor={buttonColor}
+        defaultChecked={state.values.acceptsPrivacyPolicy}
+        error={state.errors.acceptsPrivacyPolicy}
+      >
+        He leído y acepto la{" "}
+        <a href={privacyPolicyUrl} target="_blank" className="underline">
+          política de privacidad
+        </a>
+      </CheckboxField>
+      <CheckboxField
+        name="acceptsMarketing"
+        checkedColor={buttonColor}
+        defaultChecked={state.values.acceptsMarketing}
+      >
+        Quiero recibir promociones de {businessName}
+      </CheckboxField>
 
       {state.notice && (
         <p role="status" className="rounded-lg bg-neutral-100 px-4 py-3 text-sm text-neutral-700">
