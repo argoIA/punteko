@@ -62,7 +62,7 @@ export function RegistrationForm({ slug, businessName, buttonColor }: Registrati
         defaultValue={state.values.email}
         error={state.errors.email}
       />
-      <div className="my-4 flex flex-col gap-1">
+      <div className="flex flex-col">
         <CheckboxField
           name="acceptsPrivacyPolicy"
           required
@@ -97,7 +97,7 @@ export function RegistrationForm({ slug, businessName, buttonColor }: Registrati
         type="submit"
         disabled={isPending}
         style={{ backgroundColor: buttonColor }}
-        className="flex h-10 items-center justify-center rounded-full px-6 text-sm font-semibold tracking-wider text-white uppercase"
+        className="flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold tracking-wider text-white uppercase"
       >
         {isPending ? (
           <>

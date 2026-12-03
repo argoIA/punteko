@@ -17,8 +17,8 @@ export function CheckboxField({
   const errorId = `${name}-error`;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="flex cursor-pointer items-start gap-2.5 py-1 text-sm text-neutral-600">
+    <div className="flex flex-col">
+      <label className="flex cursor-pointer items-start gap-2.5 py-3 text-sm text-neutral-600">
         <span className="relative mt-0.5 size-4 shrink-0">
           <input
             type="checkbox"
