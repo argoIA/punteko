@@ -2,11 +2,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { RegistrationForm } from "./registration-form";
+import Image from "next/image";
 
 async function ensureJoinableBusiness(slug: string) {
   const { data, error } = await createAdminClient()
     .from("program")
-    .select("id, business!inner(slug)")
+    .select("id, name, business!inner(slug), logo_url")
     .eq("business.slug", slug)
     .eq("is_default", true)
     .maybeSingle();
@@ -18,6 +19,8 @@ async function ensureJoinableBusiness(slug: string) {
   if (!data) {
     notFound();
   }
+
+  return data
 }
 
 export default function JoinPage({ params }: PageProps<"/unete/[slug]">) {
@@ -32,7 +35,16 @@ export default function JoinPage({ params }: PageProps<"/unete/[slug]">) {
 
 async function JoinForm({ params }: Pick<PageProps<"/unete/[slug]">, "params">) {
   const { slug } = await params;
-  await ensureJoinableBusiness(slug);
+  const {name, logo_url = ""} = await ensureJoinableBusiness(slug);
 
-  return <RegistrationForm />;
+  return (
+    <div>
+      {logo_url ? (
+      <Image src={logo_url} alt={name} width={400} height={400}/>
+      ) : null}
+
+      <RegistrationForm />
+    </div>
+
+  )
 }

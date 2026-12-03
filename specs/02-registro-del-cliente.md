@@ -8,7 +8,7 @@
 ## Rutas
 | Ruta                           | Qué muestra |
 |--------------------------------|-------------|
-| `/unete/{slug}`                | Formulario de registro |
+| `/unete/{slug}`                | Logo + formulario de registro |
 | `/unete/{slug}/pase/{pass_id}` | Confirmación + botones de añadir a Apple Wallet y Google Wallet |
 
 - Son públicas y sin login. Todo el acceso a BD es en servidor con
@@ -19,8 +19,8 @@
   `customer` de ese `business`.
 
 ## Página `/unete/{slug}`
-Muestra solo el formulario, sin tarjeta del programa ni título. El botón de
-envío dice "Unirme".
+Muestra el logo del `program` por defecto (si tiene) y, debajo, el formulario,
+sin tarjeta del programa ni título. El botón de envío dice "Unirme".
 
 ### Formulario
 | Campo        | Obligatorio | Validación y normalización |
