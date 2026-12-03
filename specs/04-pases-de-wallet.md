@@ -49,7 +49,7 @@ petición (no se guarda).
 | `headerFields` | `stamps`: "Sellos" = Sellos de W1, con `changeMessage` "Ahora tienes %@ sellos" |
 | `primaryFields` | `reward`: "Premio" = `reward.description` |
 | `secondaryFields` | `customer`: "Cliente" = `customer.name` |
-| `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = URL de la política de privacidad |
+| `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = `{APP_URL}/unete/{slug}/privacidad` |
 | `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1` |
 | `webServiceURL` | `{APP_URL}/api/wallet/apple` |
 | `authenticationToken` | Ver W3 |

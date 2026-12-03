@@ -3,7 +3,9 @@
   "business": {
     "name": "Café Ejemplo",
     "slug": "cafe-ejemplo",
-    "buttonColor": "#3b2f2f"
+    "buttonColor": "#3b2f2f",
+    "legalName": "Café Ejemplo S.L.",
+    "legalAddress": "Calle Ejemplo 1, 41001 Sevilla"
   },
   "program": {
     "name": "Café Ejemplo",

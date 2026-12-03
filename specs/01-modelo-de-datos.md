@@ -26,6 +26,8 @@
 | `name`       | text | not null |
 | `slug`       | text | not null, unique, `^[a-z0-9]+(-[a-z0-9]+)*$`. URL pública `/unete/{slug}` |
 | `button_color` | text | not null, hex `#rrggbb`, default `#171717`. Fondo del botón de `/unete/{slug}`; no afecta a la tarjeta |
+| `legal_name` | text | null. Nombre o razón social del responsable en la política de privacidad |
+| `legal_address` | text | null. Dirección del responsable en la política de privacidad |
 
 ### `program`
 | Campo              | Tipo    | Notas |

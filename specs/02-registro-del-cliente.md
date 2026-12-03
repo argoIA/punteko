@@ -9,6 +9,7 @@
 | Ruta                           | Qué muestra |
 |--------------------------------|-------------|
 | `/unete/{slug}`                | Logo + formulario de registro |
+| `/unete/{slug}/privacidad`     | Política de privacidad del `business` |
 | `/unete/{slug}/pase/{pass_id}` | Confirmación + botones de añadir a Apple Wallet y Google Wallet |
 
 - Son públicas y sin login. Todo el acceso a BD es en servidor con
@@ -78,7 +79,12 @@ trata como un cliente que ya existe (paso 3).
   consentimientos separados.
 - La lista de clientes a los que se pueden enviar promociones son los que
   tienen `marketing_consent_at` no null.
-- La política de privacidad es una página pública enlazada desde el formulario.
+- La política de privacidad es una página pública por `business`
+  (`/unete/{slug}/privacidad`), enlazada desde el formulario en una pestaña nueva.
+- Muestra `legal_name` y `legal_address` del `business` y el email de contacto de
+  Punteko (`PRIVACY_EMAIL`). Si falta alguno, da 404: nunca se publica incompleta.
+- Los datos se conservan hasta que el cliente pida su supresión o el `business`
+  deje de usar Punteko.
 - Derechos de acceso, rectificación y supresión: por email al contacto de la
   política; el admin los ejecuta a mano (borrar el `customer` borra en
   cascada su pase, sellos y canjes).

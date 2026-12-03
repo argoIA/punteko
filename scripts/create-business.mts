@@ -3,7 +3,13 @@ import { createClient } from "@supabase/supabase-js";
 
 type BusinessInput = {
   ownerEmail: string;
-  business: { name: string; slug: string; buttonColor?: string };
+  business: {
+    name: string;
+    slug: string;
+    buttonColor?: string;
+    legalName: string;
+    legalAddress: string;
+  };
   program: {
     name: string;
     stampsRequired: number;
@@ -66,6 +72,8 @@ try {
     name: input.business.name,
     slug: input.business.slug,
     button_color: input.business.buttonColor,
+    legal_name: input.business.legalName,
+    legal_address: input.business.legalAddress,
   });
   const programId = await insertRow("program", {
     business_id: businessId,

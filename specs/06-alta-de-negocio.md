@@ -21,6 +21,8 @@ pnpm admin:create-business ruta/al/negocio.json
 | `business.name`            | `business.name` |
 | `business.slug`            | `business.slug` |
 | `business.buttonColor`     | `business.button_color` (opcional; por defecto `#171717`) |
+| `business.legalName`       | `business.legal_name` |
+| `business.legalAddress`    | `business.legal_address` |
 | `program.name`             | `program.name` |
 | `program.stampsRequired`   | `program.stamps_required` |
 | `program.earnRule`         | `program.earn_rule` |
