@@ -36,3 +36,7 @@ body {
   color: var(--foreground);
   letter-spacing: -0.011em;
 }
+
+body:has(> .bg-ivory) {
+  background: var(--color-ivory);
+}
