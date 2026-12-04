@@ -35,7 +35,7 @@
 
 ## Login (`/entrar`)
 1. Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
-   código".
+   código por email".
 2. Un campo para el código de 6 dígitos y el botón "Entrar". Con el código
    correcto se crea la sesión (cookies) y se redirige a `/panel`.
 

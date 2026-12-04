@@ -24,7 +24,7 @@ export function EmailForm({ onCodeSent }: EmailFormProps) {
         required
         error={undefined}
       />
-      <SubmitButton label="Enviarme el código" pendingLabel="Enviando el código…" isPending={isPending} />
+      <SubmitButton label="Enviarme el código por email" pendingLabel="Enviando el código…" isPending={isPending} />
     </form>
   );
 }
