@@ -56,7 +56,7 @@
   `/entrar`.
 
 ## Panel: cabecera y pestañas
-- Cabecera común a `/panel` y `/panel/clientes`: nombre del `business`,
+- Cabecera común a `/panel` y `/panel/clientes`: logo de Punteko, nombre del `business`,
   botón principal "Escanear" (a `/panel/escanear`) y "Salir".
 - Debajo, dos pestañas: "Hoy" (`/panel`, la que se abre al entrar) y
   "Clientes" (`/panel/clientes`).
