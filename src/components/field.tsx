@@ -25,7 +25,7 @@ export function Field({ label, name, error, required, ...inputProps }: FieldProp
         required={required}
         aria-invalid={error !== undefined}
         aria-describedby={error ? errorId : undefined}
-        className="h-11 w-full rounded-sm border border-neutral-400 bg-white px-3 text-base text-neutral-900 outline-hidden transition duration-150 placeholder:text-neutral-500 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 aria-invalid:border-red-600 aria-invalid:ring-red-600 motion-reduce:transition-none"
+        className="h-11 w-full rounded-sm border border-neutral-400 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-500 aria-invalid:border-red-600"
         {...inputProps}
       />
       {error && (

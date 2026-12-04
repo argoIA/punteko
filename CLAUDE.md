@@ -31,6 +31,7 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 8. KISS: la solución más simple que funcione. Nada de abstracciones, capas ni generalizaciones que la tarea no necesite.
 9. Tell, don't ask: dile al objeto qué hacer en vez de pedirle su estado y decidir fuera. Las reglas de negocio viven en la entidad que tiene los datos (p. ej. `pass.addStamp(now)`, no `if (pass.lastStampAt …) pass.stamps++`).
 10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella. Los componentes de UI reutilizables van en `src/components/`; los de una sola ruta, junto a su `page.tsx`.
+11. Nunca cambies los estilos de focus por defecto del navegador (nada de `outline-*`, `focus:*` ni `focus-visible:*` para rediseñarlo).
 
 ## Estructura
 ```
