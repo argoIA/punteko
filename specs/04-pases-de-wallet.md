@@ -158,8 +158,11 @@ Google Wallet". 404 si el `pass` no existe.
 ### Actualización
 Tras cada sello o canje se hace `PATCH` del `LoyaltyObject` completo con la API REST de Google Wallet, autenticada con un token
 OAuth de la service account (scope `wallet_object.issuer`). Si responde 404
-(el cliente nunca lo guardó), se ignora. Google refresca el pase en el móvil
-sin push propio.
+(el cliente nunca lo guardó), se ignora. Google refresca el pase en el móvil.
+
+El `PATCH` lleva `notifyPreference: NOTIFY_ON_UPDATE` para que Google avise al
+cliente cuando cambian sus sellos. El texto del aviso lo decide Google, con un
+máximo de 3 avisos por pase cada 24 horas.
 
 ## W5 · Tras cada sello o canje
 1. Se confirma la transacción de `03`, que además pone `pass.updated_at = now`.

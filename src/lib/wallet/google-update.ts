@@ -1,4 +1,4 @@
-import { buildLoyaltyObject } from "@/domain/google-wallet";
+import { buildLoyaltyObjectUpdate } from "@/domain/google-wallet";
 import { requireEnv } from "@/lib/env";
 import { findWalletCard } from "./find-wallet-card";
 import { signGoogleJwt } from "./google-jwt";
@@ -15,7 +15,7 @@ export async function updateGooglePass(passId: string): Promise<void> {
     return;
   }
 
-  const loyaltyObject = buildLoyaltyObject(card, requireEnv("GOOGLE_WALLET_ISSUER_ID"));
+  const loyaltyObject = buildLoyaltyObjectUpdate(card, requireEnv("GOOGLE_WALLET_ISSUER_ID"));
   const response = await fetch(`${LOYALTY_OBJECT_URL}/${loyaltyObject.id}`, {
     method: "PATCH",
     headers: {

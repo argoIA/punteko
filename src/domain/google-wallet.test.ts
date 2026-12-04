@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLoyaltyClass, buildLoyaltyObject } from "./google-wallet";
+import { buildLoyaltyClass, buildLoyaltyObject, buildLoyaltyObjectUpdate } from "./google-wallet";
 import { walletCard } from "./wallet-card.fixture";
 
 const ISSUER_ID = "3388000000000000000";
@@ -75,5 +75,14 @@ describe("buildLoyaltyObject", () => {
     const card = { ...walletCard, stampImagesUrl: null };
 
     expect(buildLoyaltyObject(card, ISSUER_ID).heroImage).toBeUndefined();
+  });
+});
+
+describe("buildLoyaltyObjectUpdate", () => {
+  it("W4: asks Google to notify the customer when the stamps change", () => {
+    expect(buildLoyaltyObjectUpdate(walletCard, ISSUER_ID)).toEqual({
+      ...buildLoyaltyObject(walletCard, ISSUER_ID),
+      notifyPreference: "NOTIFY_ON_UPDATE",
+    });
   });
 });

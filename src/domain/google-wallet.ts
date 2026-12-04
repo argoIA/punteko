@@ -41,6 +41,10 @@ export function buildLoyaltyObject(card: WalletCard, issuerId: string) {
   };
 }
 
+export function buildLoyaltyObjectUpdate(card: WalletCard, issuerId: string) {
+  return { ...buildLoyaltyObject(card, issuerId), notifyPreference: "NOTIFY_ON_UPDATE" };
+}
+
 function cardItem(fieldPath: string) {
   return { firstValue: { fields: [{ fieldPath }] } };
 }
