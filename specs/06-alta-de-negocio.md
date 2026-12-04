@@ -58,7 +58,7 @@ pnpm admin:create-stamp-images vacio.svg sellado.svg 6 carpeta/de/salida
   minúsculas: fallan por las restricciones de la BD y no se crea nada.
 - Si todo va bien, imprime los ids creados y la URL `{APP_URL}/unete/{slug}`.
 
-## Magic link
+## Código de acceso
 - El script no envía ningún email. El dueño entra en `/entrar` y pide su
-  enlace (el enlace caduca, así que mandarlo al crear la cuenta no sirve si
-  el onboarding es otro día).
+  código (caduca, así que mandarlo al crear la cuenta no sirve si el
+  onboarding es otro día).

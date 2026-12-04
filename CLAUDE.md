@@ -10,7 +10,7 @@ Sistema de fidelidad con tarjetas de sellos en Apple Wallet y Google Wallet para
 - Usa los nombres del glosario de `00-producto.md`. Specs en español; código en inglés.
 
 ## Stack
-Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Supabase (Postgres + Auth) · Resend (SMTP del magic link) · Vitest · Vercel
+Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Supabase (Postgres + Auth) · Resend (SMTP del código de acceso) · Vitest · Vercel
 
 ## Comandos
 - `pnpm dev`: desarrollo

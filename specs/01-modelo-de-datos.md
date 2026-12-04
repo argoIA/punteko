@@ -95,7 +95,7 @@ RLS activado en todas las tablas. Tres vías de acceso:
 
 | Quién | Cliente | Qué puede hacer |
 |-------|---------|-----------------|
-| Dueño (sesión de magic link) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
+| Dueño (con sesión) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
 | Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 

@@ -1,3 +1,5 @@
+import { normalizeEmail } from "./email";
+
 export type RegistrationInput = {
   firstName: string;
   lastName: string;
@@ -26,7 +28,7 @@ export function parseRegistration(input: RegistrationInput): RegistrationResult 
   const lastName = withoutExtraSpaces(input.lastName);
   const registration: Registration = {
     name: `${firstName} ${lastName}`,
-    email: input.email.replace(/\s/g, "").toLowerCase(),
+    email: normalizeEmail(input.email),
     acceptsMarketing: input.acceptsMarketing,
   };
 

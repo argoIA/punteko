@@ -24,13 +24,13 @@ Tarjeta de sellos digital en Apple Wallet y Google Wallet, con registro del
 cliente (lead) y un dashboard simple para el negocio.
 
 ## Actores
-- **Dueño:** login por magic link. Ve clientes, sellos y canjes. Escanea pases
+- **Dueño:** login con un código por email. Ve clientes, sellos y canjes. Escanea pases
   para sellar y canjear. Una sola cuenta por negocio, sin empleados.
 - **Cliente final:** se registra desde el QR del local y guarda el pase en Wallet.
 - **Admin (yo):** da de alta `account`, `business`, `program` y `reward` por script.
 
 ## Flujo principal
-1. Admin crea la cuenta por script (`specs/06`) → el dueño pide su magic link en `/entrar`.
+1. Admin crea la cuenta por script (`specs/06`) → el dueño pide su código en `/entrar`.
 2. Cliente escanea el QR (`/unete/{slug}`) → formulario (nombre, apellido(s), email,
    consentimiento RGPD, promociones opcional) → se crean `customer` + `pass`
    en el programa por defecto → añade el pase a Wallet.
@@ -78,4 +78,4 @@ pass       ─1:N─ redemption  (cada una referencia su reward)
 
 ## Stack
 Next.js (última) · TypeScript · Tailwind · Supabase (BD + Auth) ·
-Resend (SMTP del magic link) · Vitest · Vercel
+Resend (SMTP del código de acceso) · Vitest · Vercel

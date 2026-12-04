@@ -1,7 +1,7 @@
 # 05 · Dashboard del dueño
 
 > Pasos 1, 3 y 4 del flujo principal de `00-producto.md`: el dueño entra con
-> magic link, ve la actividad del día y sus clientes, y escanea pases para
+> un código por email, ve la actividad del día y sus clientes, y escanea pases para
 > sellar y canjear.
 > Tablas y acceso: ver `01-modelo-de-datos.md`. Sellos y canjes: ver
 > `03-reglas-de-negocio.md`. Actualización del pase en el móvil: ver W5 en
@@ -19,8 +19,7 @@
 ## Rutas
 | Ruta                        | Qué muestra | Sesión |
 |-----------------------------|-------------|--------|
-| `/entrar`                   | Formulario de email para pedir el magic link | No |
-| `/auth/callback`            | Recibe el magic link, crea la sesión y redirige a `/panel` | No |
+| `/entrar`                   | Formulario de email para pedir el código y formulario para escribirlo | No |
 | `/panel`                    | Pestaña "Hoy": resumen y actividad del día | Sí |
 | `/panel/clientes`           | Pestaña "Clientes": listado de clientes | Sí |
 | `/panel/escanear`           | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
@@ -35,17 +34,22 @@
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
 
 ## Login (`/entrar`)
-- Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
-  enlace".
-- Se pide el magic link a Supabase Auth sin crear usuarios: las cuentas solo
+1. Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
+   código".
+2. Un campo para el código de 6 dígitos y el botón "Entrar". Con el código
+   correcto se crea la sesión (cookies) y se redirige a `/panel`.
+
+- Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script.
-- Siempre se muestra "Si tu email tiene una cuenta, te hemos enviado un
-  enlace para entrar", exista o no la cuenta, para no revelar qué emails
-  están registrados.
-- El email lo envía Supabase Auth con Resend como SMTP.
-- `/auth/callback` canjea el enlace por una sesión (cookies) y redirige a
-  `/panel`. Si el enlace es inválido o ha caducado, vuelve a `/entrar` con
-  "El enlace ha caducado. Pide uno nuevo".
+- En el paso 2 siempre se muestra "Si tu email tiene una cuenta, te hemos
+  enviado un código para entrar", exista o no la cuenta, para no revelar qué
+  emails están registrados.
+- El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
+  muestra "El código no es correcto o ha caducado".
+- "Pedir otro código" vuelve al paso 1.
+- El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
+  `supabase/templates/login-code.html` y el asunto, "{{ .Token }} es tu
+  código de Punteko"; se copian a mano en Supabase.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
 - Botón "Salir" en la cabecera del panel: cierra la sesión y lleva a
