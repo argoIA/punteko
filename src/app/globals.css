@@ -15,6 +15,7 @@
 
 @theme {
   --color-canvas: #fcfcfc;
+  --color-green-9: #30a46c;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
   --animate-write: write 1s linear backwards;
 

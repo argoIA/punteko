@@ -41,5 +41,5 @@ export async function verifyCode(email: string, code: string): Promise<string> {
     return "El código no es correcto o ha caducado";
   }
 
-  redirect("/panel");
+  redirect("/panel/escanear");
 }

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireEnv } from "@/lib/env";
 
 const LOGIN_PATH = "/entrar";
-const PANEL_PATH = "/panel";
+const HOME_PATH = "/panel/escanear";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -28,7 +28,7 @@ export async function proxy(request: NextRequest) {
   const isLoginPage = request.nextUrl.pathname === LOGIN_PATH;
 
   if (data && isLoginPage) {
-    return redirectWithCookies(PANEL_PATH, request, response);
+    return redirectWithCookies(HOME_PATH, request, response);
   }
 
   if (!data && !isLoginPage) {
