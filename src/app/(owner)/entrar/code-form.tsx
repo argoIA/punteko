@@ -1,4 +1,5 @@
 import { useActionState, useEffect, useRef } from "react";
+import { BackIcon } from "@/components/back-icon";
 import { sendCode, verifyCode } from "./actions";
 import { CodeInput } from "./code-input";
 import { SubmitButton } from "./submit-button";
@@ -32,8 +33,8 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
 
   return (
     <form ref={form} action={formAction} className="flex flex-col gap-4">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight text-balance wrap-anywhere">
-        Ingresa el código enviado a {email}
+      <h1 className="mb-2 text-base text-neutral-600 text-balance wrap-anywhere">
+        Ingresa el código enviado a <strong className="font-semibold text-neutral-900">{email}</strong>
       </h1>
       <CodeInput error={state.error} />
       <SubmitButton label="Entrar" pendingLabel="Un momento…" isPending={isPending} />
@@ -52,7 +53,12 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
           </button>
         </p>
         <p role="status">{state.notice}</p>
-        <button type="button" onClick={onChangeEmail} className="py-3 font-medium text-neutral-900 underline">
+        <button
+          type="button"
+          onClick={onChangeEmail}
+          className="flex items-center gap-1 py-3 font-medium text-neutral-900 underline"
+        >
+          <BackIcon className="size-4" />
           Cambiar correo electrónico
         </button>
       </div>
