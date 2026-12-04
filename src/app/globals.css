@@ -14,7 +14,7 @@
 }
 
 @theme {
-  --color-ivory: #faf8f4;
+  --color-canvas: #fcfcfc;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
   --animate-write: write 1s linear backwards;
 
@@ -37,6 +37,6 @@ body {
   letter-spacing: -0.011em;
 }
 
-body:has(> .bg-ivory) {
-  background: var(--color-ivory);
+body:has(> .bg-canvas) {
+  background: var(--color-canvas);
 }
