@@ -47,7 +47,7 @@ petición (no se guarda).
 | `organizationName` | `business.name` |
 | `description` | `"Tarjeta de sellos de {business.name}"` |
 | `backgroundColor` / `foregroundColor` / `labelColor` | Colores del `program` en `rgb(r, g, b)`; `labelColor` = `foregroundColor` |
-| `headerFields` | `stamps`: "Sellos" = Sellos de W1, con `changeMessage` "Ahora tienes %@ sellos" |
+| `headerFields` | `stamps`: "Sellos" = Sellos de W1, con el `changeMessage` de Notificación |
 | `secondaryFields` | `reward`: Progreso del premio de W1 = `reward.description` |
 | `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = `{APP_URL}/unete/{slug}/privacidad` |
 | `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1`, `altText` = `customer.name` |
@@ -60,8 +60,17 @@ petición (no se guarda).
   incluye también como `@2x` y `@3x` para que se vea nítida.
 - Firma: `manifest.json` con el SHA-1 de cada archivo y `signature` PKCS#7
   separada, firmada con el certificado del Pass Type ID y el WWDR de Apple.
-- El `changeMessage` hace que el móvil muestre una notificación al recibir
-  un sello o un canje.
+
+### Notificación
+El `changeMessage` hace que el móvil muestre una notificación al recibir un
+sello o un canje. Apple sustituye `%@` por los Sellos de W1.
+
+| Estado del pase | `changeMessage` |
+|-----------------|-----------------|
+| Faltan varios sellos | "Has sumado un sello (%@). Te faltan {N - stamp_count} para tu premio." |
+| Falta 1 sello | "Has sumado un sello (%@). Te falta 1 para tu premio." |
+| Completo | "Has sumado un sello (%@). ¡Ya tienes tu premio!" |
+| 0 sellos (tras un canje) | "Premio canjeado. Tu tarjeta empieza de nuevo (%@)." |
 
 ### Ruta de descarga
 `GET /api/wallet/apple/{pass_id}` → `.pkpass` con `Content-Type:

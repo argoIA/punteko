@@ -2,12 +2,18 @@ import { describe, expect, it } from "vitest";
 import { buildPassJson } from "./apple-wallet";
 import { walletCard } from "./wallet-card.fixture";
 
-const passJson = buildPassJson(walletCard, {
+const settings = {
   passTypeIdentifier: "pass.com.example",
   teamIdentifier: "TEAM123456",
   authenticationToken: "secret-token",
   appUrl: "https://example.com",
-});
+};
+const passJson = buildPassJson(walletCard, settings);
+
+function changeMessageWith(stampCount: number): string | undefined {
+  const { storeCard } = buildPassJson({ ...walletCard, stampCount }, settings);
+  return storeCard.headerFields[0]?.changeMessage;
+}
 
 describe("buildPassJson", () => {
   it("W2: identifies the pass, the business and the program", () => {
@@ -31,8 +37,25 @@ describe("buildPassJson", () => {
 
   it("W2: shows the stamps and notifies when they change", () => {
     expect(passJson.storeCard.headerFields).toEqual([
-      { key: "stamps", label: "Sellos", value: "3 / 10", changeMessage: "Ahora tienes %@ sellos" },
+      {
+        key: "stamps",
+        label: "Sellos",
+        value: "3 / 10",
+        changeMessage: "Has sumado un sello (%@). Te faltan 7 para tu premio.",
+      },
     ]);
+  });
+
+  it("W2: notifies in singular when only one stamp is left", () => {
+    expect(changeMessageWith(9)).toBe("Has sumado un sello (%@). Te falta 1 para tu premio.");
+  });
+
+  it("W2: notifies that the reward is earned when the pass is full", () => {
+    expect(changeMessageWith(10)).toBe("Has sumado un sello (%@). ¡Ya tienes tu premio!");
+  });
+
+  it("W2: notifies the redemption when the pass is back to zero", () => {
+    expect(changeMessageWith(0)).toBe("Premio canjeado. Tu tarjeta empieza de nuevo (%@).");
   });
 
   it("W2: shows the reward as the goal", () => {

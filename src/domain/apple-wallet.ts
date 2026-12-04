@@ -26,7 +26,7 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
           key: "stamps",
           label: "Sellos",
           value: stampsText(card),
-          changeMessage: "Ahora tienes %@ sellos",
+          changeMessage: changeMessage(card),
         },
       ],
       secondaryFields: [
@@ -51,6 +51,20 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
       },
     ],
   };
+}
+
+function changeMessage({ stampCount, stampsRequired }: WalletCard): string {
+  if (stampCount === 0) {
+    return "Premio canjeado. Tu tarjeta empieza de nuevo (%@).";
+  }
+  return `Has sumado un sello (%@). ${missingStampsMessage(stampsRequired - stampCount)}`;
+}
+
+function missingStampsMessage(missingStamps: number): string {
+  if (missingStamps <= 0) {
+    return "¡Ya tienes tu premio!";
+  }
+  return `${missingStamps === 1 ? "Te falta" : "Te faltan"} ${missingStamps} para tu premio.`;
 }
 
 function toRgb(hexColor: string): string {
