@@ -1,0 +1,14 @@
+{
+  "name": "Punteko",
+  "short_name": "Punteko",
+  "lang": "es",
+  "start_url": "/panel/escanear",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fcfcfc",
+  "theme_color": "#fcfcfc",
+  "icons": [
+    { "src": "/punteko-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/punteko-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
