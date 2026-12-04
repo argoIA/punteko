@@ -1,3 +1,3 @@
 export default function OwnerLayout({ children }: LayoutProps<"/">) {
-  return <div className="flex-1 bg-ivory">{children}</div>;
+  return <div className="flex flex-1 flex-col bg-ivory">{children}</div>;
 }

@@ -13,7 +13,7 @@ export function SubmitButton({ label, icon, pendingLabel, isPending }: SubmitBut
     <button
       type="submit"
       disabled={isPending}
-      className="flex h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 text-sm font-semibold text-white"
+      className="flex h-11 items-center justify-center gap-2 rounded-md bg-neutral-900 px-6 text-sm font-semibold text-white"
     >
       {isPending ? (
         <>
