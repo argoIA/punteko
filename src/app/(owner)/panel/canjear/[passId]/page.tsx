@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { GiftIcon } from "@/components/gift-icon";
 import { Header } from "@/components/header";
 import { PassActionForm } from "@/components/pass-action-form";
+import { PassLoading } from "@/components/pass-loading";
 import { ResetOnVisit } from "@/components/reset-on-visit";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { redeemPass } from "./actions";
@@ -18,7 +19,7 @@ export default function RedeemPage({ params }: RedeemPageProps) {
     <>
       <Header />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-7">
-        <Suspense>
+        <Suspense fallback={<PassLoading />}>
           <RedeemConfirmation params={params} />
         </Suspense>
       </main>
@@ -35,6 +36,7 @@ async function RedeemConfirmation({ params }: Pick<RedeemPageProps, "params">) {
       <PassActionForm
         action={redeemPass.bind(null, passId)}
         confirmLabel="Confirmar canje"
+        pendingLabel="Canjeando tarjeta…"
         cancelLabel="Cancelar canje"
         scanHref="/panel/escanear?accion=canjear"
       >

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { PassActionForm } from "@/components/pass-action-form";
+import { PassLoading } from "@/components/pass-loading";
 import { ResetOnVisit } from "@/components/reset-on-visit";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { stampPass } from "./actions";
@@ -17,7 +18,7 @@ export default function StampPage({ params }: StampPageProps) {
     <>
       <Header />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-7">
-        <Suspense>
+        <Suspense fallback={<PassLoading />}>
           <StampConfirmation params={params} />
         </Suspense>
       </main>
@@ -34,6 +35,7 @@ async function StampConfirmation({ params }: Pick<StampPageProps, "params">) {
       <PassActionForm
         action={stampPass.bind(null, passId)}
         confirmLabel="Confirmar"
+        pendingLabel="Sellando tarjeta…"
         cancelLabel="Cancelar sellado"
         scanHref="/panel/escanear?accion=sellar"
       >

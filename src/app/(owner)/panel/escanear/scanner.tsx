@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { BackIcon } from "@/components/back-icon";
 import { ErrorNotice } from "@/components/error-notice";
+import { PendingNotice } from "@/components/pending-notice";
 import { openScannedPass } from "./actions";
 import { CameraError } from "./camera-error";
 import { SCAN_ACTIONS, type ScanAction } from "./scan-action";
@@ -16,7 +17,7 @@ type ScannerProps = {
 
 export function Scanner({ action }: ScannerProps) {
   const [error, setError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
   const { video, isCameraBlocked } = useQrScanner((content) =>
     startTransition(async () => setError(await openScannedPass(action, content))),
   );
@@ -42,7 +43,11 @@ export function Scanner({ action }: ScannerProps) {
         <ScanFrame />
       </div>
       <div className="relative flex min-h-22 flex-col justify-center text-center text-lg font-medium text-balance">
-        {error ? (
+        {isPending ? (
+          <div className="text-shadow-md">
+            <PendingNotice label="Buscando tarjeta…" />
+          </div>
+        ) : error ? (
           <div className="rounded-xl bg-white/85 text-left backdrop-blur-xl">
             <ErrorNotice title={error} />
           </div>

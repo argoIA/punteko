@@ -123,7 +123,8 @@ Tres cifras grandes:
   (`/panel/escanear?accion=sellar` o `?accion=canjear`) y lee QR de forma
   continua. Arriba se ve la acción elegida y el botón "Cambiar acción", que
   vuelve a los dos botones.
-- Al leer un QR:
+- Al leer un QR se muestra "Buscando tarjeta…" hasta abrir la tarjeta o dar el
+  error:
   - Si su contenido no es un uuid → "Este QR no es una tarjeta de
     {business.name}" y se sigue escaneando.
   - Si el modo es canjear y al pase le faltan sellos → "{customer.name}
@@ -152,8 +153,9 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 - Siempre es 1 sello, sin selector de cantidad: R2 no permite más de un
   sello cada 60 minutos.
 - Botón "Confirmar": aplica `pass.addStamp(now)` (R2) con `now` = hora del
-  servidor, se guarda y se lanza W5. Mientras se envía, el botón queda
-  desactivado (evita el doble toque).
+  servidor, se guarda y se lanza W5. Mientras se envía, se muestra arriba
+  "Sellando tarjeta…", el botón queda desactivado (evita el doble toque) y no
+  se puede cancelar.
 - Debajo, "Cancelar sellado": vuelve a la cámara en modo sellar sin cambiar
   nada.
 
@@ -171,7 +173,8 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
   a 0 sellos".
 - Botón "Confirmar canje": aplica `pass.redeem(reward)` (R3, R4), se guarda
   y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
-  aviso. Mientras se envía, el botón queda desactivado.
+  aviso. Mientras se envía, se muestra arriba "Canjeando tarjeta…", el botón
+  queda desactivado y no se puede cancelar.
 - Debajo, "Cancelar canje": vuelve a la cámara en modo canjear sin cambiar
   nada.
 
