@@ -36,17 +36,20 @@
 ## Login (`/entrar`)
 1. Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
    código por email".
-2. Un campo para el código de 6 dígitos y el botón "Entrar". Con el código
-   correcto se crea la sesión (cookies) y se redirige a `/panel`.
+2. "Ingresa el código enviado a {email}", seis casillas (una por dígito) y el
+   botón "Entrar". Con el código correcto se crea la sesión (cookies) y se
+   redirige a `/panel`.
 
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script.
-- En el paso 2 siempre se muestra "Si tu email tiene una cuenta, te hemos
-  enviado un código para entrar", exista o no la cuenta, para no revelar qué
-  emails están registrados.
+- Si el email no tiene cuenta, el paso 1 muestra "No hay ninguna cuenta con
+  este email" y no se pasa al paso 2.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
   muestra "El código no es correcto o ha caducado".
-- "Pedir otro código" vuelve al paso 1.
+- "Reenviar ahora" envía otro código al mismo email. Supabase exige esperar
+  un minuto entre envíos: si no ha pasado, se muestra "Espera un minuto antes
+  de pedir otro código".
+- "Cambiar correo electrónico" vuelve al paso 1.
 - El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
   `supabase/templates/login-code.html` y el asunto, "{{ .Token }} es tu
   código de Punteko"; se copian a mano en Supabase.

@@ -11,5 +11,5 @@ export function LoginForm() {
     return <EmailForm onCodeSent={setEmail} />;
   }
 
-  return <CodeForm email={email} onRestart={() => setEmail(null)} />;
+  return <CodeForm email={email} onChangeEmail={() => setEmail(null)} />;
 }
