@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
+  --background: #ffffff;
   --foreground: #171717;
 }
 
@@ -14,6 +14,7 @@
 }
 
 @theme {
+  --color-ivory: #faf8f4;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
   --animate-write: write 1s linear backwards;
 
