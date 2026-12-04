@@ -68,8 +68,12 @@ export class Pass {
     return this.#lastStampAt;
   }
 
+  get isFull(): boolean {
+    return this.#stampCount >= this.stampsRequired;
+  }
+
   addStamp(now: Date): void {
-    if (this.#isFull()) {
+    if (this.isFull) {
       throw new PassFullError();
     }
 
@@ -87,15 +91,11 @@ export class Pass {
       throw new RewardNotInProgramError();
     }
 
-    if (!this.#isFull()) {
+    if (!this.isFull) {
       throw new NotEnoughStampsError(this.stampsRequired - this.#stampCount);
     }
 
     this.#stampCount = 0;
-  }
-
-  #isFull(): boolean {
-    return this.#stampCount >= this.stampsRequired;
   }
 
   #cooldownRemainingMs(now: Date): number {

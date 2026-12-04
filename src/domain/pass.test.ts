@@ -113,6 +113,13 @@ describe("Pass.addStamp", () => {
   });
 });
 
+describe("Pass.isFull", () => {
+  it("R3: is full only from N stamps", () => {
+    expect(buildPass(STAMPS_REQUIRED - 1, null).isFull).toBe(false);
+    expect(buildPass(STAMPS_REQUIRED, null).isFull).toBe(true);
+  });
+});
+
 describe("Pass.redeem", () => {
   it("R3: accepts a redemption with exactly N stamps", () => {
     const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));

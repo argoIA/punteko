@@ -1,8 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { requireEnv } from "@/lib/env";
 
 export async function createOwnerClient() {
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient(
