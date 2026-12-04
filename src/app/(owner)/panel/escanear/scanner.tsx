@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { BackIcon } from "@/components/back-icon";
+import { ErrorNotice } from "@/components/error-notice";
 import { openScannedPass } from "./actions";
 import { CameraError } from "./camera-error";
 import { SCAN_ACTIONS, type ScanAction } from "./scan-action";
@@ -42,12 +43,9 @@ export function Scanner({ action }: ScannerProps) {
       </div>
       <div className="relative flex min-h-22 flex-col justify-center text-center text-lg font-medium text-balance">
         {error ? (
-          <p
-            role="alert"
-            className="rounded-xl border border-white/50 bg-red-3/85 px-5 py-4 text-left text-red-12 inset-shadow-sm inset-shadow-white backdrop-blur-xl"
-          >
-            {error}
-          </p>
+          <div className="rounded-xl bg-white/85 text-left backdrop-blur-xl">
+            <ErrorNotice title={error} />
+          </div>
         ) : (
           <p className="text-shadow-md">Apunta la cámara al QR de la tarjeta</p>
         )}
