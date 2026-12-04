@@ -24,7 +24,7 @@
 - Un `pass` acepta un sello si `last_stamp_at` es null o han pasado
   **60 minutos o más** desde `last_stamp_at`.
 - Si no, se rechaza con `StampCooldownError`, que indica los minutos que
-  faltan (redondeados hacia arriba) para que el dashboard los muestre.
+  faltan (redondeados hacia arriba). El dashboard no los muestra.
 - Un pase completo (`stamp_count >= N`, con N = `program.stamps_required`)
   no acepta más sellos: se rechaza con `PassFullError` y el dashboard pide
   canjear primero. Esta comprobación va antes que la del cooldown.
