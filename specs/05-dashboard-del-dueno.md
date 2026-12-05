@@ -68,7 +68,22 @@
   web y la misma cuenta, no una app aparte. La primera vez puede pedir entrar
   de nuevo.
 - Al abrirla desde el icono se ve `/panel/escanear`, sin la barra del navegador.
-- No funciona sin conexión.
+- Nombre "Punteko", icono de Punteko y solo en vertical.
+- Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
+  "Sellar" (`/panel/escanear?accion=sellar`) y "Canjear"
+  (`/panel/escanear?accion=canjear`).
+- El contenido respeta la muesca y la barra de inicio del móvil: nada queda
+  tapado ni se sale de la pantalla.
+- La barra de estado del móvil usa el color de fondo de la app.
+- No funciona sin conexión: no hay service worker ni caché propia.
+- iPhone puede volver a pedir permiso de cámara cada vez que se abre la app;
+  es una limitación de iOS.
+
+### Cámara en la app instalada
+- Mientras la cámara está abierta, la pantalla no se apaga sola.
+- Si el dueño sale de la app (o se bloquea el móvil) con la cámara abierta,
+  la cámara se cierra; al volver, se reabre sola en el mismo modo, sin
+  recargar ni volver a elegir la acción.
 
 ## Panel: cabecera y pestañas
 - Cabecera común a `/panel` y `/panel/clientes`: logo de Punteko, nombre del `business`,
@@ -144,7 +159,7 @@ Cuatro cifras grandes:
   - En los demás casos → se va a `/panel/sellar/{uuid}` o a
     `/panel/canjear/{uuid}`, según el modo.
 - Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
-  las tarjetas. Actívala en los ajustes del navegador", y el botón
+  las tarjetas. Actívala en los ajustes del móvil", y el botón
   "Buscar en clientes" (a `/panel/clientes`) como alternativa.
 
 ## Pantallas de un pase
