@@ -27,7 +27,7 @@ export function Scanner({ action }: ScannerProps) {
   }
 
   return (
-    <main className="fixed inset-0 flex flex-col bg-neutral-900 px-5 pb-7 text-white">
+    <main className="fixed inset-0 flex flex-col bg-neutral-900 pt-[env(safe-area-inset-top)] pr-[calc(1.25rem+env(safe-area-inset-right))] pb-[calc(1.75rem+env(safe-area-inset-bottom))] pl-[calc(1.25rem+env(safe-area-inset-left))] text-white">
       <video ref={video} muted playsInline className="absolute inset-0 size-full object-cover" />
       <div className="relative flex items-center justify-between pt-4">
         <h1 className="text-3xl font-semibold tracking-tight text-shadow-md">{SCAN_ACTIONS[action]}</h1>

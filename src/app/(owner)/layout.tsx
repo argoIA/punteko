@@ -12,5 +12,9 @@ export const viewport: Viewport = {
 };
 
 export default function OwnerLayout({ children }: LayoutProps<"/">) {
-  return <div className="flex flex-1 flex-col bg-canvas">{children}</div>;
+  return (
+    <div className="flex flex-1 flex-col bg-canvas pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+      {children}
+    </div>
+  );
 }
