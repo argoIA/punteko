@@ -74,6 +74,10 @@ trata como un cliente que ya existe (paso 3).
   Wallet"), sin modificar y siempre los dos (sin detectar el dispositivo). Apuntan a
   `/api/wallet/apple/{pass_id}` y `/api/wallet/google/{pass_id}` (ver
   `04-pases-de-wallet.md`).
+- Al tocar uno de los dos botones, ambos se sustituyen por un spinner con
+  "Preparando tu tarjeta…" y se ignoran más toques: el pase tarda unos segundos
+  en abrirse. Los botones vuelven si el cliente regresa a la página (p. ej.,
+  atrás desde Google) o pasados 15 segundos, para poder reintentar.
 - La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
   añadir el pase, así que solo se muestra al registrarse por primera vez o se
   envía al email del cliente.
