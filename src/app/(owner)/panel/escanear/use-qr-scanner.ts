@@ -13,33 +13,50 @@ export function useQrScanner(onRead: (content: string) => void) {
     }
 
     const canvas = new QRCanvas();
-    let lastContent: unknown;
-    let isClosed = false;
-    let close = () => {};
 
-    rearCamera(player).then(
-      (camera) => {
-        const stopReading = frameLoop(async () => {
-          const content = await camera.readFrame(canvas, true);
-          if (!isClosed && typeof content === "string" && content !== lastContent) {
-            lastContent = content;
-            handleRead(content);
+    function openCamera(player: HTMLVideoElement) {
+      let lastContent: unknown;
+      let isClosed = false;
+      let close = () => {};
+
+      rearCamera(player).then(
+        (camera) => {
+          const stopReading = frameLoop(async () => {
+            const content = await camera.readFrame(canvas, true);
+            if (!isClosed && typeof content === "string" && content !== lastContent) {
+              lastContent = content;
+              handleRead(content);
+            }
+          }, player);
+          close = () => {
+            stopReading();
+            camera.stop();
+          };
+          if (isClosed) {
+            close();
           }
-        }, player);
-        close = () => {
-          stopReading();
-          camera.stop();
-        };
-        if (isClosed) {
-          close();
-        }
-      },
-      () => setIsCameraBlocked(!isClosed),
-    );
+        },
+        () => setIsCameraBlocked(!isClosed),
+      );
+
+      return () => {
+        isClosed = true;
+        close();
+      };
+    }
+
+    let closeCamera = openCamera(player);
+
+    const reopenCameraWhenVisible = () => {
+      closeCamera();
+      closeCamera = document.hidden ? () => {} : openCamera(player);
+    };
+
+    document.addEventListener("visibilitychange", reopenCameraWhenVisible);
 
     return () => {
-      isClosed = true;
-      close();
+      document.removeEventListener("visibilitychange", reopenCameraWhenVisible);
+      closeCamera();
     };
   }, []);
 
