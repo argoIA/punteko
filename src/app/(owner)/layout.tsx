@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   manifest: "/punteko.webmanifest",
   appleWebApp: { title: "Punteko" },
   icons: { apple: "/punteko-192.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fcfcfc",
+  viewportFit: "cover",
 };
 
 export default function OwnerLayout({ children }: LayoutProps<"/">) {
