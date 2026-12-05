@@ -70,8 +70,8 @@
 ## Panel: cabecera y pestañas
 - Cabecera común a `/panel` y `/panel/clientes`: logo de Punteko, nombre del `business`,
   botón principal "Escanear" (a `/panel/escanear`) y "Salir".
-- Debajo, dos pestañas: "Hoy" (`/panel`, la que se abre por defecto) y
-  "Clientes" (`/panel/clientes`).
+- Debajo, dos pestañas en forma de píldora (la activa, rellena): "Hoy"
+  (`/panel`, la que se abre por defecto) y "Clientes" (`/panel/clientes`).
 
 ## Pestaña "Hoy" (`/panel`)
 "Hoy" es desde las 00:00 hasta ahora, en hora de España. Se calcula al
@@ -105,10 +105,13 @@ Tres cifras grandes:
 |------|-------|
 | Cliente | `customer.name` |
 | Email | `customer.email` |
+| Promociones | "Sí" si `customer.marketing_consent_at` no es null; si no, "No" |
 | Sellos | `"{stamp_count} / {N}"` de su `pass` del programa por defecto |
-| Canjes | Número de `redemption` de ese `pass` |
-| Último sello | `pass.last_stamp_at` (o "—") |
-| Alta | `customer.created_at` (fecha) |
+| Canjes | Número total de `redemption` de ese `pass` |
+
+- Mientras cargan los clientes se ve un esqueleto con la misma forma y alto
+  de fila que la tabla, para que la página no salte al llegar los datos.
+- En el móvil, el nombre y el email van juntos en la misma celda.
 
 - Tocar una fila abre `/panel/pase/{pass_id}`. Así se puede sellar o canjear
   también sin escanear (p. ej. si el QR no se lee).

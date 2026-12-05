@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
-import { logOut } from "./actions";
+import { logOut } from "../actions";
+import { PanelTabs } from "./panel-tabs";
 
-export const metadata: Metadata = {
-  title: "Panel · Punteko",
-};
-
-export default function PanelPage() {
+export default function TabsLayout({ children }: LayoutProps<"/panel">) {
   return (
     <>
       <Header>
@@ -25,9 +21,8 @@ export default function PanelPage() {
           </Link>
         </div>
       </Header>
-      <main className="mx-auto w-full max-w-md px-5 py-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Panel</h1>
-      </main>
+      <PanelTabs />
+      {children}
     </>
   );
 }
