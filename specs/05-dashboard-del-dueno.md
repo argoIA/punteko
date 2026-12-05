@@ -78,13 +78,17 @@
 cargar la página; para ver datos nuevos se recarga.
 
 ### Resumen
-Tres cifras grandes:
+Cuatro cifras grandes:
 
 | Cifra | Cálculo |
 |-------|---------|
 | Sellos de hoy | `stamp` de pases de su `business` con `created_at` de hoy |
 | Canjes de hoy | `redemption` de pases de su `business` con `created_at` de hoy |
 | Clientes nuevos de hoy | `customer` de su `business` con `created_at` de hoy |
+| Listos para canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) |
+
+- Mientras cargan, las cifras y las listas muestran un esqueleto del mismo
+  tamaño, para que la página no salte al llegar los datos.
 
 ### Actividad de hoy
 - Una lista con los sellos y los canjes de hoy, mezclados, del más reciente
@@ -93,7 +97,8 @@ Tres cifras grandes:
     actuales de su pase.
   - Canje: hora, `customer.name` y "Canjeó {reward.description}".
 - Tocar una fila abre `/panel/pase/{pass_id}`.
-- Debajo, los clientes nuevos de hoy (hora de alta y `customer.name`).
+- Al lado (debajo en el móvil), los clientes nuevos de hoy (hora de alta y
+  `customer.name`). Si no hay: "Hoy aún no hay clientes nuevos".
 - Si no hay actividad: "Hoy aún no hay sellos ni canjes".
 
 ## Pestaña "Clientes" (`/panel/clientes`)
