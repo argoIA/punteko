@@ -11,7 +11,7 @@ export function ActionPicker() {
       <ScanHeader />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-3 px-5 pb-16">
         <h1 className="sr-only">Escanear</h1>
-        <Link href="/panel/escanear?accion=sellar" className={`${ACTION_CLASS} bg-green-9 text-white`}>
+        <Link href="/panel/escanear?accion=sellar" className={`${ACTION_CLASS} border border-neutral-400 bg-white text-neutral-900`}>
           <StampIcon className="size-8" />
           Sellar
         </Link>
