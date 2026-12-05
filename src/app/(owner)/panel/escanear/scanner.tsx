@@ -10,6 +10,7 @@ import { CameraError } from "./camera-error";
 import { SCAN_ACTIONS, type ScanAction } from "./scan-action";
 import { ScanFrame } from "./scan-frame";
 import { useQrScanner } from "./use-qr-scanner";
+import { useWakeLock } from "./use-wake-lock";
 
 type ScannerProps = {
   action: ScanAction;
@@ -21,6 +22,7 @@ export function Scanner({ action }: ScannerProps) {
   const { video, isCameraBlocked } = useQrScanner((content) =>
     startTransition(async () => setError(await openScannedPass(action, content))),
   );
+  useWakeLock(!isCameraBlocked);
 
   if (isCameraBlocked) {
     return <CameraError />;
