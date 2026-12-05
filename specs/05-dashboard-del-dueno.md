@@ -57,8 +57,11 @@
   código de Punteko"; se copian a mano en Supabase.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
-- Botón "Salir" en la cabecera del panel: cierra la sesión y lleva a
-  `/entrar`.
+- Botón "Salir" en la cabecera del panel: abre un diálogo "¿Quieres cerrar
+  la sesión?", el aviso "Tendrás que pedir un código nuevo para volver a
+  entrar", "Cerrar sesión" (rojo) y "Cancelar". Solo al confirmar se
+  cierra la sesión y se va a `/entrar`. "Cancelar", Esc o tocar fuera del
+  diálogo lo cierran sin cambiar nada.
 
 ## App instalable
 - La web se puede añadir a la pantalla de inicio del móvil (PWA). Es la misma

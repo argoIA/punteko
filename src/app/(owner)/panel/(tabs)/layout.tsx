@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Header } from "@/components/header";
-import { logOut } from "../actions";
+import { LogoutButton } from "./logout-button";
 import { PanelTabs } from "./panel-tabs";
 
 export default function TabsLayout({ children }: LayoutProps<"/panel">) {
@@ -8,11 +8,7 @@ export default function TabsLayout({ children }: LayoutProps<"/panel">) {
     <>
       <Header>
         <div className="flex items-center gap-5">
-          <form action={logOut}>
-            <button type="submit" className="h-11 text-sm font-medium underline">
-              Salir
-            </button>
-          </form>
+          <LogoutButton />
           <Link
             href="/panel/escanear"
             className="flex h-11 items-center rounded-md bg-neutral-900 px-5 text-sm font-semibold text-white"
