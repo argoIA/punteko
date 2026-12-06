@@ -15,10 +15,15 @@ export default function Home() {
           {SUPPORT_EMAIL}
         </a>
       </main>
-      <footer className="text-center text-sm text-neutral-500">
-        ¿Tienes un negocio?{" "}
-        <Link href="/entrar" className="font-medium text-neutral-900 underline underline-offset-4">
-          Entrar
+      <footer className="flex flex-col items-center gap-2 text-center text-sm text-neutral-500">
+        <p>
+          ¿Tienes un negocio?{" "}
+          <Link href="/entrar" className="font-medium text-neutral-900 underline underline-offset-4">
+            Entrar
+          </Link>
+        </p>
+        <Link href="/legal" className="underline underline-offset-4">
+          Aviso legal y privacidad
         </Link>
       </footer>
     </div>

@@ -52,6 +52,8 @@
   un minuto entre envíos: si no ha pasado, se muestra "Espera un minuto antes
   de pedir otro código".
 - "Cambiar correo electrónico" vuelve al paso 1.
+- Al pie de la página, discreto, el enlace "Aviso legal y privacidad" a
+  `/legal` (`07-web-publica.md`), en los dos pasos.
 - El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
   `supabase/templates/login-code.html` y el asunto, "{{ .Token }} es tu
   código de Punteko"; se copian a mano en Supabase.

@@ -1,4 +1,4 @@
-import { PolicySection } from "./policy-section";
+import { PolicySection } from "@/components/policy-section";
 
 type PrivacyPolicyProps = {
   businessName: string;
