@@ -10,6 +10,7 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "next typegen && tsc --noEmit",
     "admin:create-business": "node --env-file-if-exists=.env.local scripts/create-business.mts",
+    "admin:create-business:prod": "node --env-file=.env.prod scripts/create-business.mts",
     "admin:create-stamp-images": "node scripts/create-stamp-images.mts"
   },
   "dependencies": {

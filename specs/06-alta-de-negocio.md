@@ -14,6 +14,25 @@ pnpm admin:create-business ruta/al/negocio.json
   `APP_URL`, leídas de `.env.local` si existe o del entorno.
 - Ejemplo de entrada: `scripts/business.example.json`.
 
+### En producción
+```
+pnpm admin:create-business:prod ruta/al/negocio.json
+```
+- Mismo script, contra el Supabase de prod (`punteko_prod`). Vercel no
+  interviene: solo sirve la web.
+- Lee las variables de `.env.prod` (local, fuera de git) y falla si no
+  existe. Solo necesita `NEXT_PUBLIC_SUPABASE_URL` y `SUPABASE_SECRET_KEY`
+  de `punteko_prod` y `APP_URL=https://www.punteko.com`.
+- No se llama `.env.production.local` porque Next.js carga ese archivo en
+  `pnpm build` y `pnpm start`, y el servidor local usaría la BD de prod.
+- Se da de alta primero en staging, se prueba la tarjeta en el móvil y
+  luego se repite en prod con el mismo JSON.
+
+### Skill de onboarding
+`.claude/skills/onboard-business` guía el alta completa con un agente:
+datos, imágenes, Cloudinary, vista previa de la tarjeta en HTML (fuera de
+la BD, en `clients/{slug}/preview.html`), alta en staging y alta en prod.
+
 ## Entrada (JSON)
 | Campo                      | Destino |
 |----------------------------|---------|
