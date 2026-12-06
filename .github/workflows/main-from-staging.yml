@@ -1,0 +1,19 @@
+name: main-from-staging
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  main-from-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only staging can be merged into main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$HEAD_REF" != "staging" ] || [ "$HEAD_REPO" != "${{ github.repository }}" ]; then
+            echo "main only accepts pull requests from staging (got $HEAD_REPO:$HEAD_REF)"
+            exit 1
+          fi
