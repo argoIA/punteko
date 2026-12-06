@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vista previa de la tarjeta</title>
+<style>
+  body { margin: 0; padding: 32px; background: #e9e9ec; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, sans-serif; color: #1c1c1e; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .note { font-size: 13px; color: #555; margin: 0 0 28px; max-width: 760px; line-height: 1.5; }
+  .row { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 40px; }
+  .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #666; margin: 0 0 12px; }
+  .state { font-size: 12px; color: #666; margin: 0 0 8px; }
+  .apple { width: 320px; border-radius: 14px; padding: 12px 0 16px; box-shadow: 0 6px 20px rgba(0,0,0,.18); background: var(--bg); color: var(--fg); }
+  .apple .top { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 14px 10px; height: 50px; }
+  .apple .top img { max-height: 50px; max-width: 160px; object-fit: contain; }
+  .apple .hdr { text-align: right; }
+  .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .apple .hdr .value { font-size: 20px; }
+  .apple .strip { width: 320px; height: 123px; object-fit: cover; display: block; }
+  .apple .sec { padding: 10px 14px 0; }
+  .apple .sec .value { font-size: 17px; margin-top: 2px; }
+  .qr { margin: 18px auto 0; width: 128px; background: #fff; border-radius: 6px; padding: 8px; text-align: center; color: #000; font-size: 11px; }
+  .qr .code { width: 112px; height: 112px; margin: 0 auto 4px; background:
+      repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 12px); opacity: .85; }
+  .google { width: 320px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.18); background: var(--bg); color: var(--fg); }
+  .google .head { display: flex; align-items: center; gap: 10px; padding: 16px 16px 6px; font-size: 14px; }
+  .google .head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #fff; }
+  .google .title { font-size: 22px; padding: 4px 16px 14px; }
+  .google .items { display: flex; justify-content: space-between; padding: 0 16px; gap: 12px; }
+  .google .items .label { text-transform: none; font-weight: 400; font-size: 12px; opacity: .8; letter-spacing: 0; }
+  .google .items .value { font-size: 16px; margin-top: 2px; }
+  .google .items .end { text-align: right; }
+  .google .qr { margin: 18px auto 18px; border-radius: 12px; }
+  .google .hero { width: 320px; height: 123px; object-fit: cover; display: block; }
+  .back { width: 320px; background: #fff; border-radius: 14px; padding: 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .back div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
+  .back .label { color: #888; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p class="note">Vista previa aproximada generada desde el JSON del negocio y las imágenes de Cloudinary, sin tocar la base de datos. Imita la disposición de Apple Wallet y Google Wallet; la tipografía y los márgenes exactos los pone cada Wallet. El QR es un marcador: el real se genera con el id del pase.</p>
+<div id="app"></div>
+<script id="card-data" type="application/json">__CARD_JSON__</script>
+<script>
+  const card = JSON.parse(document.getElementById("card-data").textContent);
+  const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  document.body.style.setProperty("--bg", card.backgroundColor);
+  document.body.style.setProperty("--fg", card.foregroundColor);
+  document.getElementById("title").textContent = `${card.businessName} · ${card.programName}`;
+  const reward = escape(card.rewardDescription);
+  const progress = (n) => {
+    const missing = card.stampsRequired - n;
+    if (missing <= 0) return "Ya es tuyo";
+    return missing === 1 ? "Te falta 1 sello para" : `Te faltan ${missing} sellos para`;
+  };
+  const stampImage = (n, className) => card.stampImagesUrl ? `<img class="${className}" src="${card.stampImagesUrl}/stamps-${n}.png" alt="">` : "";
+  const qr = `<div class="qr"><div class="code"></div>${escape(card.customerName)}</div>`;
+  const apple = (n) => `
+    <div class="apple">
+      <div class="top"><img src="${card.logoUrl}" alt=""><div class="hdr"><div class="label">Sellos</div><div class="value">${n} / ${card.stampsRequired}</div></div></div>
+      ${stampImage(n, "strip")}
+      <div class="sec"><div class="label">${progress(n)}</div><div class="value">${reward}</div></div>
+      ${qr}
+    </div>`;
+  const google = (n) => `
+    <div class="google">
+      <div class="head"><img src="${card.logoUrl}" alt="">${escape(card.businessName)}</div>
+      <div class="title">${escape(card.programName)}</div>
+      <div class="items">
+        <div><div class="label">${progress(n)}</div><div class="value">${reward}</div></div>
+        <div class="end"><div class="label">Sellos</div><div class="value">${n} / ${card.stampsRequired}</div></div>
+      </div>
+      ${qr}
+      ${stampImage(n, "hero")}
+    </div>`;
+  const back = `
+    <div class="back">
+      <div><div class="label">Cómo conseguir sellos</div>${escape(card.earnRule)}</div>
+      <div><div class="label">Premio</div>${card.stampsRequired} sellos = ${reward}</div>
+      <div><div class="label">Privacidad</div>${escape(card.appUrl)}/unete/${escape(card.slug)}/privacidad</div>
+    </div>`;
+  const states = [0, Math.floor(card.stampsRequired / 2), card.stampsRequired];
+  const column = (title, render) => `<div class="col"><h2>${title}</h2>${states.map((n) => `<p class="state">${n} sellos</p>${render(n)}<div style="height:24px"></div>`).join("")}</div>`;
+  document.getElementById("app").innerHTML = `<div class="row">${column("Apple Wallet", apple)}${column("Google Wallet", google)}<div class="col"><h2>Reverso (Apple)</h2>${back}</div></div>`;
+</script>
+</body>
+</html>
