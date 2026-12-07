@@ -77,6 +77,9 @@ sello o un canje. Apple sustituye `%@` por los Sellos de W1.
 application/vnd.apple.pkpass`. Es el destino del botón "Añadir a
 Cartera de Apple". 404 si el `pass` no existe. Pública: el `pass_id` (uuid) es el
 secreto, igual que en `/unete/{slug}/pase/{pass_id}`.
+Se sirve con `Cache-Control: no-store` (cada toque genera el pase de nuevo) y pone la cookie `wallet-pass-ready=1` (60 s, legible desde el
+navegador) para que la página del pase sepa que el `.pkpass` ya llegó (ver
+`02-registro-del-cliente.md`).
 
 ## W3 · Apple: servicio web de actualización
 Implementa el PassKit Web Service bajo `{APP_URL}/api/wallet/apple`.
