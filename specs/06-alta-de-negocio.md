@@ -53,6 +53,10 @@ la BD, en `clients/{slug}/preview.html`), alta en staging y alta en prod.
 
 - El logo (PNG) y las imágenes de los sellos se suben antes a mano a
   Cloudinary, en una carpeta por negocio; el JSON lleva sus URLs.
+- Esas URLs tienen que empezar por `https://res.cloudinary.com/da8ybzkit/`:
+  la BD rechaza cualquier otra, así que el script falla al dar de alta y no
+  cuando el primer cliente pide su pase. El servidor descarga esas imágenes
+  para el `.pkpass`, y así nunca descarga de otro sitio.
 
 ## Imágenes de los sellos
 ```

@@ -37,8 +37,8 @@
 | `name`             | text    | not null. Título de la tarjeta |
 | `stamps_required`  | int     | not null, `> 0`. La N de R3 |
 | `earn_rule`        | text    | not null. Texto de la regla para ganar un sello (R1) |
-| `logo_url`         | text    | not null. PNG |
-| `stamp_images_url` | text    | null. Carpeta pública con las imágenes de los sellos (`04`, W1); null si la tarjeta solo muestra texto |
+| `logo_url`         | text    | not null. PNG. Empieza por `https://res.cloudinary.com/da8ybzkit/` (`check`) |
+| `stamp_images_url` | text    | null. Carpeta pública con las imágenes de los sellos (`04`, W1); null si la tarjeta solo muestra texto. Si no es null, empieza por `https://res.cloudinary.com/da8ybzkit/` (`check`) |
 | `background_color` | text    | not null, hex `#rrggbb` |
 | `foreground_color` | text    | not null, hex `#rrggbb` |
 | `is_default`       | boolean | not null, default false. Un único `true` por `business` (índice único parcial) |
@@ -91,15 +91,19 @@ actual; cada sello o canje inserta su evento y actualiza el `pass` en la misma
 transacción.
 
 ## Acceso y RLS
-RLS activado en todas las tablas. Tres vías de acceso:
+RLS activado en todas las tablas. Cuatro vías de acceso:
 
 | Quién | Cliente | Qué puede hacer |
 |-------|---------|-----------------|
-| Dueño (con sesión) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
+| Dueño (con sesión) | `authenticated` | Solo leer los datos de su `business` |
+| Sellar y canjear desde el panel | servidor con `service_role` | `save_stamp` y `save_redemption`, solo después de leer el pase con la sesión del dueño (RLS confirma que es suyo) y aplicar las reglas del dominio |
 | Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 
-- El rol `anon` no tiene ninguna política: el navegador del cliente final nunca toca la BD.
+- El rol `anon` no tiene ninguna política ni ningún permiso sobre las tablas y
+  secuencias de `public` (tampoco en las que se creen después): el navegador
+  del cliente final nunca toca la BD. Así, aunque una política de RLS fallara,
+  `anon` seguiría sin poder leer ni escribir nada.
 - `service_role` ignora RLS; solo se usa en servidor.
 
 Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
@@ -111,10 +115,16 @@ Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
 | `program`    | de su `business` | — | — | — |
 | `reward`     | de un `program` suyo | — | — | — |
 | `customer`   | de su `business` | — | — | — |
-| `pass`       | de un `customer` suyo | — | `stamp_count`, `last_stamp_at`, `updated_at` de un pase suyo | — |
-| `stamp`      | de un `pass` suyo | en un `pass` suyo | — | — |
-| `redemption` | de un `pass` suyo | en un `pass` suyo, con `reward` del mismo `program` | — | — |
+| `pass`       | de un `customer` suyo | — | — | — |
+| `stamp`      | de un `pass` suyo | — | — | — |
+| `redemption` | de un `pass` suyo | — | — | — |
 
-Las reglas de negocio (R2, R3, R4) no viven en RLS: las aplica el dominio
-(`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada dueño toca
-únicamente los datos de su `business`.
+`authenticated` no tiene permisos de escritura en ninguna tabla de `public`
+(tampoco en las que se creen después) ni puede ejecutar `save_stamp` ni
+`save_redemption`: solo `service_role`. Así, quien robe la sesión de un dueño
+solo puede leer; para sellar o canjear tiene que pasar por el servidor, que
+siempre aplica las reglas.
+
+Las reglas de negocio (R2, R3, R4) no viven en RLS ni en SQL: las aplica el
+dominio (`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada
+dueño ve únicamente los datos de su `business`.

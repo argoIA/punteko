@@ -10,8 +10,11 @@
 ## Principios
 - Pensado para el móvil del dueño, de pie detrás de la barra: botones
   grandes y pocas pantallas.
-- Todo el acceso a BD es en servidor con la sesión del dueño
-  (`authenticated`): RLS garantiza que solo toca los datos de su `business`.
+- Todo el acceso a BD es en servidor. Las lecturas van con la sesión del
+  dueño (`authenticated`): RLS garantiza que solo ve los datos de su
+  `business`. Sellar y canjear guardan con `service_role`, pero solo después
+  de leer el pase con la sesión del dueño y aplicar las reglas del dominio
+  (`01-modelo-de-datos.md`).
 - Las reglas (R2, R3, R4) las aplica el dominio; el dashboard solo muestra
   el resultado y los errores en lenguaje claro.
 - Sellar y canjear es lo que más se hace: la app se abre ahí y el panel
@@ -30,6 +33,10 @@
 | `/panel/pase/{pass_id}`     | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
 
 - Sin sesión, cualquier ruta de `/panel` redirige a `/entrar`.
+- Cada server action del panel (sellar, canjear, escanear) comprueba la sesión
+  antes de tocar la BD y, sin ella, redirige a `/entrar`: las actions son
+  endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
+  barrera.
 - Con sesión, `/entrar` redirige a `/panel/escanear`.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los
@@ -43,7 +50,9 @@
    redirige a `/panel/escanear`.
 
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
-  las crea el admin por script.
+  las crea el admin por script. En Supabase Auth están desactivados los
+  registros ("Allow new users to sign up"), en staging y en prod, para que
+  nadie cree usuarios llamando directamente a la API de Auth.
 - Si el email no tiene cuenta, el paso 1 muestra "No hay ninguna cuenta con
   este email" y no se pasa al paso 2.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se

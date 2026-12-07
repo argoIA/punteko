@@ -1,13 +1,20 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { requireOwnerSession } from "@/lib/auth/require-owner-session";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { createOwnerClient } from "@/lib/supabase/server";
-import type { ScanAction } from "./scan-action";
+import { isScanAction } from "./scan-action";
 
 const UUID_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-export async function openScannedPass(action: ScanAction, qrContent: string): Promise<string> {
+export async function openScannedPass(action: unknown, qrContent: string): Promise<string> {
+  await requireOwnerSession();
+
+  if (!isScanAction(action)) {
+    notFound();
+  }
+
   if (!UUID_PATTERN.test(qrContent)) {
     return `Este QR no es una tarjeta de ${await findBusinessName()}`;
   }

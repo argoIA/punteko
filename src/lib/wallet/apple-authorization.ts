@@ -1,3 +1,4 @@
+import { isAppleAuthorization } from "@/domain/apple-authentication";
 import type { WalletCard } from "@/domain/wallet-card";
 import { requireEnv } from "@/lib/env";
 import { appleAuthToken } from "./apple-auth-token";
@@ -12,13 +13,14 @@ export async function authorizeAppleDevice(
   request: Request,
   { passTypeId, serial }: PassParams,
 ): Promise<WalletCard | Response> {
-  const card = isOurPassType(passTypeId) ? await findWalletCard(serial) : null;
-
-  if (!card) {
+  if (!isOurPassType(passTypeId)) {
     return new Response(null, { status: 404 });
   }
 
-  if (request.headers.get("Authorization") !== `ApplePass ${appleAuthToken(card.passId)}`) {
+  const card = await findWalletCard(serial);
+  const authorization = request.headers.get("Authorization");
+
+  if (!card || !isAppleAuthorization(authorization, appleAuthToken(card.passId))) {
     return new Response(null, { status: 401 });
   }
 

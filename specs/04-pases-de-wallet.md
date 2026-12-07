@@ -84,19 +84,30 @@ Implementa el PassKit Web Service bajo `{APP_URL}/api/wallet/apple`.
 - **Token:** `authenticationToken` = HMAC-SHA256 de `pass.id` con
   `APPLE_AUTH_TOKEN_SECRET`, en hex. No se guarda: se recalcula y se compara.
   Toda petición del dispositivo (salvo `log`) lleva `Authorization: ApplePass
-  {token}`; si no coincide con el del `serialNumber` → 401.
-- Si `passTypeIdentifier` no es el nuestro o el `pass` no existe → 404.
+  {token}`. Se compara en tiempo constante.
+- Si `passTypeIdentifier` no es el nuestro → 404.
+- Si el `pass` no existe o el token no coincide con el del `serialNumber` →
+  401, la misma respuesta en los dos casos para no revelar qué pases existen.
 
 | Método y ruta | Qué hace |
 |---------------|----------|
-| `POST /v1/devices/{deviceId}/registrations/{passTypeId}/{serial}` | Guarda (`deviceId`, `pushToken` del body, `pass_id`). 201 si es nuevo, 200 si ya existía (actualiza el `pushToken`) |
+| `POST /v1/devices/{deviceId}/registrations/{passTypeId}/{serial}` | Guarda (`deviceId`, `pushToken` del body, `pass_id`). 201 si es nuevo, 200 si ya existía (actualiza el `pushToken`). 400 si el registro no es válido (ver abajo) |
 | `DELETE /v1/devices/{deviceId}/registrations/{passTypeId}/{serial}` | Borra el registro. 200 |
 | `GET /v1/devices/{deviceId}/registrations/{passTypeId}?passesUpdatedSince={tag}` | `{ serialNumbers, lastUpdated }` de los pases registrados en ese dispositivo con `updated_at > tag` (sin `tag`: todos). 204 si no hay ninguno. Sin token |
 | `GET /v1/passes/{passTypeId}/{serial}` | El `.pkpass` actual con `Last-Modified` = `pass.updated_at`. 304 si `If-Modified-Since` ≥ `updated_at` |
-| `POST /v1/log` | Escribe los mensajes en el log del servidor. 200 |
+| `POST /v1/log` | Escribe los mensajes en el log del servidor. Solo los textos de `logs`, como mucho 20, cada uno recortado a 500 caracteres y con los saltos de línea cambiados por espacios. Si el body no es válido no escribe nada. Siempre 200 |
 
 `lastUpdated` y `passesUpdatedSince` son `pass.updated_at` en milisegundos
 desde epoch (como texto).
+
+Un registro de dispositivo solo es válido si:
+- el `deviceId` es alfanumérico, de 1 a 64 caracteres;
+- el `pushToken` es hexadecimal, de 64 a 200 caracteres;
+- el pase tiene menos de 5 dispositivos registrados, o este `deviceId` ya es
+  uno de ellos (entonces solo se actualiza su `pushToken`).
+
+Así nadie que conozca el `pass.id` puede llenar la tabla de dispositivos
+falsos ni multiplicar los push de cada sello.
 
 ### Tabla `apple_device_registration`
 | Campo                        | Tipo | Notas |

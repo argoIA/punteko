@@ -79,3 +79,14 @@ pass       ─1:N─ redemption  (cada una referencia su reward)
 ## Stack
 Next.js (última) · TypeScript · Tailwind · Supabase (BD + Auth) ·
 Resend (SMTP del código de acceso) · Vitest · Vercel
+
+## Cabeceras de seguridad
+Todas las rutas responden con:
+
+| Cabecera | Valor | Para qué |
+|----------|-------|----------|
+| `X-Frame-Options` | `DENY` | Nadie puede meter nuestras páginas en un marco (clickjacking) |
+| `Content-Security-Policy` | `frame-ancestors 'none'` | Lo mismo, en navegadores modernos. Sin más directivas por ahora |
+| `X-Content-Type-Options` | `nosniff` | El navegador no adivina el tipo de los archivos |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Al salir a otra web solo se envía el dominio, no la URL con el `pass.id` |
+| `Permissions-Policy` | `camera=(self), microphone=(), geolocation=()` | Cámara solo para el escáner del panel; micrófono y ubicación desactivados |
