@@ -37,8 +37,8 @@
 | `name`             | text    | not null. Título de la tarjeta |
 | `stamps_required`  | int     | not null, `> 0`. La N de R3 |
 | `earn_rule`        | text    | not null. Texto de la regla para ganar un sello (R1) |
-| `logo_url`         | text    | not null. PNG |
-| `stamp_images_url` | text    | null. Carpeta pública con las imágenes de los sellos (`04`, W1); null si la tarjeta solo muestra texto |
+| `logo_url`         | text    | not null. PNG. Empieza por `https://res.cloudinary.com/da8ybzkit/` (`check`) |
+| `stamp_images_url` | text    | null. Carpeta pública con las imágenes de los sellos (`04`, W1); null si la tarjeta solo muestra texto. Si no es null, empieza por `https://res.cloudinary.com/da8ybzkit/` (`check`) |
 | `background_color` | text    | not null, hex `#rrggbb` |
 | `foreground_color` | text    | not null, hex `#rrggbb` |
 | `is_default`       | boolean | not null, default false. Un único `true` por `business` (índice único parcial) |
