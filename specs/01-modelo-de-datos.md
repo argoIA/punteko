@@ -91,11 +91,12 @@ actual; cada sello o canje inserta su evento y actualiza el `pass` en la misma
 transacción.
 
 ## Acceso y RLS
-RLS activado en todas las tablas. Tres vías de acceso:
+RLS activado en todas las tablas. Cuatro vías de acceso:
 
 | Quién | Cliente | Qué puede hacer |
 |-------|---------|-----------------|
-| Dueño (con sesión) | `authenticated` | Leer los datos de su `business`; sellar y canjear |
+| Dueño (con sesión) | `authenticated` | Solo leer los datos de su `business` |
+| Sellar y canjear desde el panel | servidor con `service_role` | `save_stamp` y `save_redemption`, solo después de leer el pase con la sesión del dueño (RLS confirma que es suyo) y aplicar las reglas del dominio |
 | Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 
@@ -114,10 +115,16 @@ Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
 | `program`    | de su `business` | — | — | — |
 | `reward`     | de un `program` suyo | — | — | — |
 | `customer`   | de su `business` | — | — | — |
-| `pass`       | de un `customer` suyo | — | `stamp_count`, `last_stamp_at`, `updated_at` de un pase suyo | — |
-| `stamp`      | de un `pass` suyo | en un `pass` suyo | — | — |
-| `redemption` | de un `pass` suyo | en un `pass` suyo, con `reward` del mismo `program` | — | — |
+| `pass`       | de un `customer` suyo | — | — | — |
+| `stamp`      | de un `pass` suyo | — | — | — |
+| `redemption` | de un `pass` suyo | — | — | — |
 
-Las reglas de negocio (R2, R3, R4) no viven en RLS: las aplica el dominio
-(`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada dueño toca
-únicamente los datos de su `business`.
+`authenticated` no tiene permisos de escritura en ninguna tabla de `public`
+(tampoco en las que se creen después) ni puede ejecutar `save_stamp` ni
+`save_redemption`: solo `service_role`. Así, quien robe la sesión de un dueño
+solo puede leer; para sellar o canjear tiene que pasar por el servidor, que
+siempre aplica las reglas.
+
+Las reglas de negocio (R2, R3, R4) no viven en RLS ni en SQL: las aplica el
+dominio (`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada
+dueño ve únicamente los datos de su `business`.

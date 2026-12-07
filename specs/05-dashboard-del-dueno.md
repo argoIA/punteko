@@ -10,8 +10,11 @@
 ## Principios
 - Pensado para el móvil del dueño, de pie detrás de la barra: botones
   grandes y pocas pantallas.
-- Todo el acceso a BD es en servidor con la sesión del dueño
-  (`authenticated`): RLS garantiza que solo toca los datos de su `business`.
+- Todo el acceso a BD es en servidor. Las lecturas van con la sesión del
+  dueño (`authenticated`): RLS garantiza que solo ve los datos de su
+  `business`. Sellar y canjear guardan con `service_role`, pero solo después
+  de leer el pase con la sesión del dueño y aplicar las reglas del dominio
+  (`01-modelo-de-datos.md`).
 - Las reglas (R2, R3, R4) las aplica el dominio; el dashboard solo muestra
   el resultado y los errores en lenguaje claro.
 - Sellar y canjear es lo que más se hace: la app se abre ahí y el panel
