@@ -3,11 +3,13 @@
 import { after } from "next/server";
 import { changedPassResult, type PassResult } from "@/components/pass-result";
 import { NotEnoughStampsError } from "@/domain/pass";
+import { requireOwnerSession } from "@/lib/auth/require-owner-session";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { createOwnerClient } from "@/lib/supabase/server";
 import { updateWalletPass } from "@/lib/wallet/update-wallet-pass";
 
 export async function redeemPass(passId: string): Promise<PassResult> {
+  await requireOwnerSession();
   const { pass, customerName, reward } = await findOwnerPass(passId);
   const previousStampCount = pass.stampCount;
 

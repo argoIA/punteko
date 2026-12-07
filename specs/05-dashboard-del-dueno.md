@@ -30,6 +30,10 @@
 | `/panel/pase/{pass_id}`     | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
 
 - Sin sesión, cualquier ruta de `/panel` redirige a `/entrar`.
+- Cada server action del panel (sellar, canjear, escanear) comprueba la sesión
+  antes de tocar la BD y, sin ella, redirige a `/entrar`: las actions son
+  endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
+  barrera.
 - Con sesión, `/entrar` redirige a `/panel/escanear`.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los

@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { changedPassResult, type PassResult } from "@/components/pass-result";
 import { PassFullError, StampCooldownError } from "@/domain/pass";
+import { requireOwnerSession } from "@/lib/auth/require-owner-session";
 import { findOwnerPass, type OwnerPass } from "@/lib/passes/find-owner-pass";
 import { createOwnerClient } from "@/lib/supabase/server";
 import { updateWalletPass } from "@/lib/wallet/update-wallet-pass";
@@ -16,6 +17,7 @@ const dateTimeFormat = new Intl.DateTimeFormat("es-ES", {
 });
 
 export async function stampPass(passId: string): Promise<PassResult> {
+  await requireOwnerSession();
   const ownerPass = await findOwnerPass(passId);
   const { pass, customerName } = ownerPass;
   const previousStampCount = pass.stampCount;
