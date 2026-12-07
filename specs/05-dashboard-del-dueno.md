@@ -43,7 +43,9 @@
    redirige a `/panel/escanear`.
 
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
-  las crea el admin por script.
+  las crea el admin por script. En Supabase Auth están desactivados los
+  registros ("Allow new users to sign up"), en staging y en prod, para que
+  nadie cree usuarios llamando directamente a la API de Auth.
 - Si el email no tiene cuenta, el paso 1 muestra "No hay ninguna cuenta con
   este email" y no se pasa al paso 2.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se

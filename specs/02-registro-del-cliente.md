@@ -18,6 +18,8 @@
   (`is_default = true`).
 - 404 en `/unete/{slug}/pase/{pass_id}` si el `pass` no existe o no pertenece a un
   `customer` de ese `business`.
+- Los envíos del formulario (`POST /unete/*`) están limitados por IP con una
+  regla de Vercel Firewall, configurada a mano en el dashboard de Vercel.
 
 ## Página `/unete/{slug}`
 Muestra el logo del `program` por defecto (si tiene) y, debajo, el formulario,
@@ -102,5 +104,5 @@ trata como un cliente que ya existe (paso 3).
 ## Fuera de alcance
 - Verificar el email del cliente.
 - Que el cliente edite o borre sus datos desde la web.
-- Captcha y límites de envíos.
+- Captcha y límites de envíos en la propia app (más allá de la regla de Vercel).
 - Otros idiomas.
