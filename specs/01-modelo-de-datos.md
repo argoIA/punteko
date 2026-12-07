@@ -99,7 +99,10 @@ RLS activado en todas las tablas. Tres vías de acceso:
 | Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 
-- El rol `anon` no tiene ninguna política: el navegador del cliente final nunca toca la BD.
+- El rol `anon` no tiene ninguna política ni ningún permiso sobre las tablas y
+  secuencias de `public` (tampoco en las que se creen después): el navegador
+  del cliente final nunca toca la BD. Así, aunque una política de RLS fallara,
+  `anon` seguiría sin poder leer ni escribir nada.
 - `service_role` ignora RLS; solo se usa en servidor.
 
 Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
