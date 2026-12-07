@@ -84,8 +84,10 @@ Implementa el PassKit Web Service bajo `{APP_URL}/api/wallet/apple`.
 - **Token:** `authenticationToken` = HMAC-SHA256 de `pass.id` con
   `APPLE_AUTH_TOKEN_SECRET`, en hex. No se guarda: se recalcula y se compara.
   Toda petición del dispositivo (salvo `log`) lleva `Authorization: ApplePass
-  {token}`; si no coincide con el del `serialNumber` → 401.
-- Si `passTypeIdentifier` no es el nuestro o el `pass` no existe → 404.
+  {token}`. Se compara en tiempo constante.
+- Si `passTypeIdentifier` no es el nuestro → 404.
+- Si el `pass` no existe o el token no coincide con el del `serialNumber` →
+  401, la misma respuesta en los dos casos para no revelar qué pases existen.
 
 | Método y ruta | Qué hace |
 |---------------|----------|
