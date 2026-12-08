@@ -1,8 +1,13 @@
-import { useActionState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { BackIcon } from "@/components/back-icon";
 import { Button } from "@/components/button";
 import { sendCode, verifyCode } from "./actions";
 import { CodeInput } from "./code-input";
+import { LockIcon, type LockState } from "./lock-icon";
+
+const LOCK_SHAKE_MS = 400;
+const LOCK_OPEN_MS = 300;
 
 type CodeFormState = {
   error?: string;
@@ -14,15 +19,31 @@ type CodeFormProps = {
   onChangeEmail: () => void;
 };
 
+function wait(milliseconds: number) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
+  const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
+  const [lockState, setLockState] = useState<LockState | null>(null);
   const [state, formAction, isPending] = useActionState(
     async (_previousState: CodeFormState, formData: FormData): Promise<CodeFormState> => {
       if (formData.has("resend")) {
         const { error } = await sendCode(email);
         return { notice: error ?? "Te hemos enviado otro código" };
       }
-      return { error: await verifyCode(email, formData.getAll("code").join("")) };
+      const error = await verifyCode(email, formData.getAll("code").join(""));
+      if (error) {
+        setLockState("error");
+        await wait(LOCK_SHAKE_MS);
+        setLockState(null);
+        return { error };
+      }
+      setLockState("open");
+      await wait(LOCK_OPEN_MS);
+      router.replace("/panel/escanear");
+      return {};
     },
     {},
   );
@@ -37,7 +58,12 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
         Ingresa el código enviado a <strong className="font-semibold text-neutral-900">{email}</strong>
       </h1>
       <CodeInput error={state.error} />
-      <Button type="submit" isPending={isPending} pendingLabel="Un momento…">
+      <Button
+        type="submit"
+        isPending={isPending || lockState !== null}
+        pendingLabel="Comprobando el código…"
+        pendingIcon={<LockIcon state={lockState ?? "checking"} />}
+      >
         Entrar
       </Button>
       <div className="flex flex-col items-center text-sm text-neutral-600">

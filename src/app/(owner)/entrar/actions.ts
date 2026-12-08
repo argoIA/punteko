@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { normalizeEmail } from "@/domain/email";
 import { createOwnerClient } from "@/lib/supabase/server";
 
@@ -33,13 +32,11 @@ export async function sendCode(typedEmail: string): Promise<SendCodeResult> {
   return { email };
 }
 
-export async function verifyCode(email: string, code: string): Promise<string> {
+export async function verifyCode(email: string, code: string): Promise<string | undefined> {
   const supabase = await createOwnerClient();
   const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
 
   if (error) {
     return "El código no es correcto o ha caducado";
   }
-
-  redirect("/panel/escanear");
 }
