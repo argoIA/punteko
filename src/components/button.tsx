@@ -34,7 +34,7 @@ export function Button({
     <button
       disabled={disabled || isPending}
       aria-busy={isPending}
-      className={`flex shrink-0 items-center justify-center gap-2 rounded-control font-semibold ${VARIANTS[variant]} ${underline ? "underline underline-offset-3" : ""} ${isPending ? "" : "disabled:opacity-50"} ${className}`}
+      className={`flex shrink-0 items-center justify-center gap-2 rounded-control font-semibold ${VARIANTS[variant]} ${underline ? "underline underline-offset-3" : ""} ${isPending ? "" : "disabled:opacity-50"} ${className} cursor-pointer disabled:cursor-not-allowed`}
       {...buttonProps}
     >
       {isPending ? (
