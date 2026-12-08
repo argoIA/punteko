@@ -51,7 +51,13 @@
   --animate-lock-jiggle: lock-jiggle 0.6s ease-in-out infinite;
   --animate-lock-shake: lock-shake 0.4s ease-in-out;
   --animate-lock-open: lock-open 0.3s ease-out;
+  --animate-digit-drop: digit-drop 0.2s ease-out;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
+
+  @keyframes digit-drop {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
 
   @keyframes lock-jiggle {
     0%, 100% { transform: rotate(0); }

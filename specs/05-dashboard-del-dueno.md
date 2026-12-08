@@ -57,9 +57,16 @@
   este email" y no se pasa al paso 2.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
   muestra "El código no es correcto o ha caducado".
-- "Reenviar ahora" envía otro código al mismo email. Supabase exige esperar
-  un minuto entre envíos: si no ha pasado, se muestra "Espera un minuto antes
-  de pedir otro código".
+- Supabase exige esperar un minuto entre envíos. Por eso, al llegar al paso 2
+  se ve "¿No recibiste un código? Reenviar en 59 s", desactivado, con la
+  cuenta atrás de segundo en segundo (sin cero delante; con movimiento, el
+  último dígito entra cayendo desde arriba). Al llegar a 0 pasa a "Reenviar
+  ahora", que envía otro código al mismo email: mientras se envía muestra
+  "Reenviando…" y, al terminar, vuelve la cuenta atrás desde 59. No se
+  muestra ningún aviso de éxito. Si el envío falla, se muestra el error
+  debajo, en rojo.
+- Si en el paso 1 se pide un código antes de que pase el minuto, se muestra
+  "Espera un minuto antes de pedir otro código".
 - "Cambiar correo electrónico" vuelve al paso 1.
 - Al pie de la página, discreto, el enlace "Aviso legal y privacidad" a
   `/legal` (`07-web-publica.md`), en los dos pasos.

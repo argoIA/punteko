@@ -2,16 +2,16 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { BackIcon } from "@/components/back-icon";
 import { Button } from "@/components/button";
-import { sendCode, verifyCode } from "./actions";
+import { verifyCode } from "./actions";
 import { CodeInput } from "./code-input";
 import { LockIcon, type LockState } from "./lock-icon";
+import { ResendButton } from "./resend-button";
 
 const LOCK_SHAKE_MS = 400;
 const LOCK_OPEN_MS = 300;
 
 type CodeFormState = {
   error?: string;
-  notice?: string;
 };
 
 type CodeFormProps = {
@@ -29,10 +29,6 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
   const [lockState, setLockState] = useState<LockState | null>(null);
   const [state, formAction, isPending] = useActionState(
     async (_previousState: CodeFormState, formData: FormData): Promise<CodeFormState> => {
-      if (formData.has("resend")) {
-        const { error } = await sendCode(email);
-        return { notice: error ?? "Te hemos enviado otro código" };
-      }
       const error = await verifyCode(email, formData.getAll("code").join(""));
       if (error) {
         setLockState("error");
@@ -67,20 +63,7 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
         Entrar
       </Button>
       <div className="flex flex-col items-center text-sm text-neutral-600">
-        <p>
-          ¿No recibiste un código?{" "}
-          <button
-            type="submit"
-            name="resend"
-            value="true"
-            formNoValidate
-            disabled={isPending}
-            className="py-3 font-medium text-neutral-900 underline"
-          >
-            Reenviar ahora
-          </button>
-        </p>
-        <p role="status">{state.notice}</p>
+        <ResendButton email={email} />
         <button
           type="button"
           onClick={onChangeEmail}
