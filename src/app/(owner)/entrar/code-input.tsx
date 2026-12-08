@@ -51,12 +51,12 @@ export function CodeInput({ error }: CodeInputProps) {
             onChange={(event) => writeDigits(event, index)}
             onKeyDown={(event) => eraseBackwards(event, index)}
             onFocus={(event) => event.currentTarget.select()}
-            className="h-14 w-full min-w-0 rounded-sm border border-neutral-400 bg-white text-center text-2xl font-medium text-neutral-900 aria-invalid:border-2 aria-invalid:border-red-600"
+            className="h-15 w-full min-w-0 rounded-field border-2 border-border bg-bg text-center font-mono text-[26px] font-medium text-text valid:border-border-strong aria-invalid:border-danger"
           />
         ))}
       </div>
       {error && (
-        <p id="code-error" role="alert" className="mt-1.5 text-sm text-red-600">
+        <p id="code-error" role="alert" className="mt-1.5 text-sm text-danger-text">
           {error}
         </p>
       )}
