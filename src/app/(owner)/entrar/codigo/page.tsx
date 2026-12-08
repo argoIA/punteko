@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { readLoginCode } from "@/lib/auth/login-code-cookie";
 import { CodeForm } from "../code-form";
@@ -17,6 +18,7 @@ export default function LoginCodePage() {
 }
 
 async function LoginCodeScreen() {
+  await connection();
   const loginCode = await readLoginCode();
 
   if (!loginCode) {
