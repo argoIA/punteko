@@ -1,33 +1,38 @@
+"use client";
+
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/button";
 import { secondsUntilResend } from "@/domain/resend-countdown";
-import { sendCode } from "./actions";
+import { resendCode } from "./actions";
 import { CountdownSeconds } from "./countdown-seconds";
 
 const TICK_MS = 1000;
 
 type ResendButtonProps = {
-  email: string;
+  sentAt: string;
+  renderedAt: string;
 };
 
-export function ResendButton({ email }: ResendButtonProps) {
-  const [sentAt, setSentAt] = useState(() => new Date());
-  const [now, setNow] = useState(() => new Date());
+export function ResendButton({ sentAt: initialSentAt, renderedAt }: ResendButtonProps) {
+  const [sentAt, setSentAt] = useState(() => new Date(initialSentAt));
+  const [now, setNow] = useState(() => new Date(renderedAt));
   const [error, setError] = useState<string>();
   const [isResending, startResending] = useTransition();
   const seconds = secondsUntilResend(sentAt, now);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), TICK_MS);
+    const tick = () => setNow(new Date());
+    tick();
+    const timer = setInterval(tick, TICK_MS);
     return () => clearInterval(timer);
   }, []);
 
   function resend() {
     startResending(async () => {
-      const result = await sendCode(email);
+      const result = await resendCode();
       setError(result.error);
-      if (!result.error) {
-        const resentAt = new Date();
+      if (result.sentAt) {
+        const resentAt = new Date(result.sentAt);
         setSentAt(resentAt);
         setNow(resentAt);
       }

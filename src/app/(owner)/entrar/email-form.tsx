@@ -1,21 +1,13 @@
+"use client";
+
 import { useActionState } from "react";
 import { Button } from "@/components/button";
 import { Field } from "@/components/field";
-import { sendCode, type SendCodeResult } from "./actions";
+import { requestCode, type RequestCodeResult } from "./actions";
 
-type EmailFormProps = {
-  onCodeSent: (email: string) => void;
-};
-
-export function EmailForm({ onCodeSent }: EmailFormProps) {
+export function EmailForm() {
   const [state, formAction, isPending] = useActionState(
-    async (_previousState: SendCodeResult, formData: FormData) => {
-      const result = await sendCode(String(formData.get("email")));
-      if (!result.error) {
-        onCodeSent(result.email);
-      }
-      return result;
-    },
+    (_previousState: RequestCodeResult, formData: FormData) => requestCode(String(formData.get("email"))),
     { email: "" },
   );
 

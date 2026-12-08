@@ -25,7 +25,8 @@ export async function proxy(request: NextRequest) {
   );
 
   const { data } = await supabase.auth.getClaims();
-  const isLoginPage = request.nextUrl.pathname === LOGIN_PATH;
+  const { pathname } = request.nextUrl;
+  const isLoginPage = pathname === LOGIN_PATH || pathname.startsWith(`${LOGIN_PATH}/`);
 
   if (data && isLoginPage) {
     return redirectWithCookies(HOME_PATH, request, response);
@@ -45,5 +46,5 @@ function redirectWithCookies(path: string, request: NextRequest, response: NextR
 }
 
 export const config = {
-  matcher: ["/entrar", "/panel/:path*"],
+  matcher: ["/entrar/:path*", "/panel/:path*"],
 };

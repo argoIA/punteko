@@ -24,7 +24,8 @@
 ## Rutas
 | Ruta                        | Qué muestra | Sesión |
 |-----------------------------|-------------|--------|
-| `/entrar`                   | Formulario de email para pedir el código y formulario para escribirlo | No |
+| `/entrar`                   | Formulario de email para pedir el código | No |
+| `/entrar/codigo`            | Formulario para escribir el código recibido | No |
 | `/panel/escanear`           | Pantalla inicial: elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
 | `/panel`                    | Pestaña "Hoy": resumen y actividad del día | Sí |
 | `/panel/clientes`           | Pestaña "Clientes": listado de clientes | Sí |
@@ -37,24 +38,30 @@
   antes de tocar la BD y, sin ella, redirige a `/entrar`: las actions son
   endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
   barrera.
-- Con sesión, `/entrar` redirige a `/panel/escanear`.
+- Con sesión, `/entrar` y `/entrar/codigo` redirigen a `/panel/escanear`.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
 
-## Login (`/entrar`)
-1. El título "Entra en tu panel", debajo "Te enviaremos un código a tu
-   email.", un campo de email (sin espacios y en minúsculas) y el botón
-   "Enviar código".
-2. El título "Ingresa el código", debajo "Lo enviamos a {email}", seis
-   casillas (una por dígito) y el botón "Entrar". Mientras se comprueba, el
+## Login (`/entrar` y `/entrar/codigo`)
+1. En `/entrar`, el título "Entra en tu panel", debajo "Te enviaremos un
+   código a tu email.", un campo de email (sin espacios y en minúsculas) y
+   el botón "Enviar código".
+2. Al enviarse el código se pasa a `/entrar/codigo`: el título "Ingresa el
+   código", debajo "Lo enviamos a {email}", seis casillas (una por dígito)
+   y el botón "Entrar". Mientras se comprueba, el
    botón muestra un candado que tiembla; si el código es correcto, el candado
    se abre, se crea la sesión (cookies) y se pasa a `/panel/escanear`; si no,
    el candado se sacude y vuelve "Entrar".
 
-- Título de la pestaña: "Entra en tu panel | Punteko" en el paso 1 e
-  "Ingresa el código | Punteko" en el paso 2 (al volver al paso 1 recupera
-  el suyo).
+- Título de la pestaña: "Entra en tu panel | Punteko" en `/entrar` e
+  "Ingresa el código | Punteko" en `/entrar/codigo`.
+- El email y la hora del envío se guardan en una cookie `httpOnly` (ruta
+  `/entrar`, 10 minutos, lo que dura el código); el email nunca va en la URL.
+  Así, al recargar `/entrar/codigo` se sigue en el paso 2 con la cuenta atrás
+  donde iba. Sin esa cookie (caducada o entrando directamente),
+  `/entrar/codigo` redirige a `/entrar`. Comprobar y reenviar el código usan
+  el email de la cookie, no uno enviado por el navegador. Al entrar se borra.
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script. En Supabase Auth están desactivados los
   registros ("Allow new users to sign up"), en staging y en prod, para que
@@ -73,7 +80,7 @@
   debajo, en rojo.
 - Si en el paso 1 se pide un código antes de que pase el minuto, se muestra
   "Espera un minuto antes de pedir otro código".
-- "Cambiar correo electrónico" vuelve al paso 1.
+- "Cambiar correo electrónico" borra la cookie y vuelve a `/entrar`.
 - Al pie de la página, discreto, el enlace "Aviso legal y privacidad" a
   `/legal` (`07-web-publica.md`), en los dos pasos.
 - El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
