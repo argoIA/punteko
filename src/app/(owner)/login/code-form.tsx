@@ -30,8 +30,10 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [lockState, setLockState] = useState<LockState | null>(null);
+  const [isEditing, setEditing] = useState(false);
   const [state, formAction, isPending] = useActionState(
     async (_previousState: CodeFormState, formData: FormData): Promise<CodeFormState> => {
+      setEditing(false);
       const error = await verifyCode(formData.getAll("code").join(""));
       if (error) {
         setLockState("error");
@@ -61,7 +63,7 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
           Lo enviamos a <strong className="font-semibold text-text">{email}</strong>
         </p>
       </div>
-      <CodeInput error={state.error} />
+      <CodeInput error={isEditing ? undefined : state.error} onEdit={() => setEditing(true)} />
       <Button
         type="submit"
         isPending={isPending || lockState !== null}

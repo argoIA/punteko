@@ -4,12 +4,14 @@ const CODE_LENGTH = 6;
 
 type CodeInputProps = {
   error: string | undefined;
+  onEdit: () => void;
 };
 
-export function CodeInput({ error }: CodeInputProps) {
+export function CodeInput({ error, onEdit }: CodeInputProps) {
   const inputs = useRef<HTMLInputElement[]>([]);
 
   function writeDigits(event: ChangeEvent<HTMLInputElement>, index: number) {
+    onEdit();
     const digits = event.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH);
     const start = digits.length === CODE_LENGTH ? 0 : index;
     event.target.value = "";
@@ -25,6 +27,7 @@ export function CodeInput({ error }: CodeInputProps) {
       return;
     }
     event.preventDefault();
+    onEdit();
     previousInput.value = "";
     previousInput.focus();
   }

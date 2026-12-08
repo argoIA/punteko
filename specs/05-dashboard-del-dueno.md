@@ -75,7 +75,8 @@
   este email" y no se pasa al paso 2.
 - Al editar el email, el error del paso 1 desaparece hasta el siguiente envío.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
-  muestra "El código no es correcto o ha caducado".
+  muestra "El código no es correcto o ha caducado". Al editar el código, el
+  error desaparece hasta la siguiente comprobación.
 - Supabase exige esperar un minuto entre envíos. Por eso, al llegar al paso 2
   se ve "¿No recibiste un código? Reenviar en 59 s", desactivado, con la
   cuenta atrás de segundo en segundo (sin cero delante; con movimiento, el
