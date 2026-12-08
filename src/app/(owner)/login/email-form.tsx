@@ -1,13 +1,17 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@/components/button";
 import { Field } from "@/components/field";
 import { requestCode, type RequestCodeResult } from "./actions";
 
 export function EmailForm() {
+  const [isEditing, setEditing] = useState(false);
   const [state, formAction, isPending] = useActionState(
-    (_previousState: RequestCodeResult, formData: FormData) => requestCode(String(formData.get("email"))),
+    (_previousState: RequestCodeResult, formData: FormData) => {
+      setEditing(false);
+      return requestCode(String(formData.get("email")));
+    },
     { email: "" },
   );
 
@@ -27,7 +31,8 @@ export function EmailForm() {
         placeholder="tu@email.com"
         required
         defaultValue={state.email}
-        error={state.error}
+        error={isEditing ? undefined : state.error}
+        onChange={() => setEditing(true)}
       />
       <Button type="submit" isPending={isPending} pendingLabel="Enviando el código…">
         Enviar código

@@ -73,6 +73,7 @@
   nadie cree usuarios llamando directamente a la API de Auth.
 - Si el email no tiene cuenta, el paso 1 muestra "No hay ninguna cuenta con
   este email" y no se pasa al paso 2.
+- Al editar el email, el error del paso 1 desaparece hasta el siguiente envío.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
   muestra "El código no es correcto o ha caducado".
 - Supabase exige esperar un minuto entre envíos. Por eso, al llegar al paso 2
