@@ -50,9 +50,14 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
 
   return (
     <form ref={form} action={formAction} className="flex flex-col gap-4">
-      <h1 className="mb-2 text-base text-neutral-600 text-balance wrap-anywhere">
-        Ingresa el código enviado a <strong className="font-semibold text-neutral-900">{email}</strong>
-      </h1>
+      <div className="mb-4 flex flex-col gap-2">
+        <h1 className="font-display text-[32px] leading-9 font-semibold tracking-display text-balance text-text">
+          Ingresa el código
+        </h1>
+        <p className="text-base text-text-muted wrap-anywhere">
+          Lo enviamos a <strong className="font-semibold text-text">{email}</strong>
+        </p>
+      </div>
       <CodeInput error={state.error} />
       <Button
         type="submit"
@@ -62,16 +67,12 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
       >
         Entrar
       </Button>
-      <div className="flex flex-col items-center text-sm text-neutral-600">
+      <div className="mt-4 flex flex-col items-center gap-1">
         <ResendButton email={email} />
-        <button
-          type="button"
-          onClick={onChangeEmail}
-          className="flex items-center gap-1 py-3 font-medium text-neutral-900 underline"
-        >
+        <Button type="button" variant="ghost" onClick={onChangeEmail} className="pl-2">
           <BackIcon className="size-4" />
           Cambiar correo electrónico
-        </button>
+        </Button>
       </div>
     </form>
   );

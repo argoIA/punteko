@@ -43,11 +43,14 @@
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
 
 ## Login (`/entrar`)
-1. Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
-   código por email".
-2. "Ingresa el código enviado a {email}", seis casillas (una por dígito) y el
-   botón "Entrar". Con el código correcto se crea la sesión (cookies) y se
-   redirige a `/panel/escanear`.
+1. El título "Entra en tu panel", debajo "Te enviaremos un código a tu
+   email.", un campo de email (sin espacios y en minúsculas) y el botón
+   "Enviar código".
+2. El título "Ingresa el código", debajo "Lo enviamos a {email}", seis
+   casillas (una por dígito) y el botón "Entrar". Mientras se comprueba, el
+   botón muestra un candado que tiembla; si el código es correcto, el candado
+   se abre, se crea la sesión (cookies) y se pasa a `/panel/escanear`; si no,
+   el candado se sacude y vuelve "Entrar".
 
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script. En Supabase Auth están desactivados los

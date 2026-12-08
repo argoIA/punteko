@@ -1,6 +1,5 @@
 import { useActionState } from "react";
 import { Button } from "@/components/button";
-import { EmailIcon } from "@/components/email-icon";
 import { Field } from "@/components/field";
 import { sendCode, type SendCodeResult } from "./actions";
 
@@ -22,7 +21,12 @@ export function EmailForm({ onCodeSent }: EmailFormProps) {
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight text-balance">Te damos la bienvenida a Punteko</h1>
+      <div className="mb-4 flex flex-col gap-2">
+        <h1 className="font-display text-[32px] leading-9 font-semibold tracking-display text-balance text-text">
+          Entra en tu panel
+        </h1>
+        <p className="text-base text-text-muted">Te enviaremos un código a tu email.</p>
+      </div>
       <Field
         label="Email"
         name="email"
@@ -34,8 +38,7 @@ export function EmailForm({ onCodeSent }: EmailFormProps) {
         error={state.error}
       />
       <Button type="submit" isPending={isPending} pendingLabel="Enviando el código…">
-        <EmailIcon className="size-5" />
-        Enviarme el código por email
+        Enviar código
       </Button>
     </form>
   );
