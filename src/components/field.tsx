@@ -25,7 +25,7 @@ export function Field({ label, name, error, required, ...inputProps }: FieldProp
         required={required}
         aria-invalid={error !== undefined}
         aria-describedby={error ? errorId : undefined}
-        className="h-13 w-full rounded-field border-2 border-border bg-bg px-3.5 text-base text-text placeholder:text-text-placeholder not-placeholder-shown:border-border-strong aria-invalid:border-danger"
+        className="h-13 w-full rounded-field border-2 border-border bg-bg px-3.5 text-base text-text placeholder:text-text-placeholder aria-invalid:border-danger"
         {...inputProps}
       />
       {error && (
