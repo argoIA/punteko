@@ -22,7 +22,7 @@ export function PassResultActions({ result, scanHref, isPending }: PassResultAct
   return (
     <>
       <BigLink href={scanHref} variant="primary" label="Escanear siguiente" />
-      <BigLink href="/panel" variant="secondary" label="Volver al panel" />
+      <BigLink href="/dashboard" variant="secondary" label="Volver al panel" />
     </>
   );
 }

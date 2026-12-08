@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireEnv } from "@/lib/env";
 
-const LOGIN_PATH = "/entrar";
-const HOME_PATH = "/panel/escanear";
+const LOGIN_PATH = "/login";
+const HOME_PATH = "/dashboard/scan";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -25,7 +25,8 @@ export async function proxy(request: NextRequest) {
   );
 
   const { data } = await supabase.auth.getClaims();
-  const isLoginPage = request.nextUrl.pathname === LOGIN_PATH;
+  const { pathname } = request.nextUrl;
+  const isLoginPage = pathname === LOGIN_PATH || pathname.startsWith(`${LOGIN_PATH}/`);
 
   if (data && isLoginPage) {
     return redirectWithCookies(HOME_PATH, request, response);
@@ -45,5 +46,5 @@ function redirectWithCookies(path: string, request: NextRequest, response: NextR
 }
 
 export const config = {
-  matcher: ["/entrar", "/panel/:path*"],
+  matcher: ["/login/:path*", "/dashboard/:path*"],
 };

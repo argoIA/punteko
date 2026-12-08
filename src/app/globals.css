@@ -9,11 +9,36 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --font-mono: var(--font-jetbrains-mono);
   --text-sm--letter-spacing: -0.006em;
   --text-base--letter-spacing: -0.011em;
 }
 
 @theme {
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-surface-hover: #f4f4f4;
+  --color-surface-active: #e8e8e8;
+  --color-text: #111111;
+  --color-text-muted: #5c5c5c;
+  --color-text-placeholder: #767676;
+  --color-border: #d4d4d4;
+  --color-border-strong: #8a8a8a;
+  --color-primary: #2340d9;
+  --color-primary-hover: #1e39c4;
+  --color-primary-pressed: #1a31ad;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: rgb(255 255 255 / 35%);
+  --color-stamp-empty: #ededed;
+  --color-success-bg: #e6f6eb;
+  --color-success-text: #218358;
+  --color-danger-bg: #feebec;
+  --color-danger: #e5484d;
+  --color-danger-text: #ce2c31;
+  --radius-field: 6px;
+  --radius-control: 10px;
+  --tracking-display: -0.03em;
   --color-canvas: #fcfcfc;
   --color-green-3: #e6f6eb;
   --color-green-9: #30a46c;
@@ -23,7 +48,33 @@
   --color-red-a4: #ff000824;
   --color-red-a6: #f8000442;
   --color-red-12: #641723;
+  --animate-lock-jiggle: lock-jiggle 0.6s ease-in-out infinite;
+  --animate-lock-shake: lock-shake 0.4s ease-in-out;
+  --animate-lock-open: lock-open 0.3s ease-out;
+  --animate-digit-drop: digit-drop 0.2s ease-out;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
+
+  @keyframes digit-drop {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes lock-jiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  @keyframes lock-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+
+  @keyframes lock-open {
+    from { transform: translateY(3px); }
+    to { transform: translateY(0); }
+  }
   --animate-write: write 1s linear backwards;
 
   @keyframes wave {

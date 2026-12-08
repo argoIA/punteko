@@ -11,10 +11,10 @@ export function Field({ label, name, error, required, ...inputProps }: FieldProp
 
   return (
     <div className="flex flex-col">
-      <label htmlFor={name} className="pb-1.5 text-sm font-semibold text-neutral-800">
+      <label htmlFor={name} className="pb-1.5 text-sm font-semibold text-text">
         {label}
         {required && (
-          <span className="ml-0.5 text-red-600" aria-hidden="true">
+          <span className="ml-0.5 text-danger-text" aria-hidden="true">
             *
           </span>
         )}
@@ -25,11 +25,11 @@ export function Field({ label, name, error, required, ...inputProps }: FieldProp
         required={required}
         aria-invalid={error !== undefined}
         aria-describedby={error ? errorId : undefined}
-        className="h-11 w-full rounded-sm border border-neutral-400 bg-white px-3 text-base text-neutral-900 placeholder:text-neutral-500 aria-invalid:border-2 aria-invalid:border-red-600"
+        className="h-13 w-full rounded-field border-2 border-border bg-bg px-3.5 text-base text-text placeholder:text-text-placeholder aria-invalid:border-danger"
         {...inputProps}
       />
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600">
+        <p id={errorId} className="mt-1.5 text-sm text-danger-text">
           {error}
         </p>
       )}

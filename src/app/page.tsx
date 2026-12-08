@@ -18,7 +18,7 @@ export default function Home() {
       <footer className="flex flex-col items-center gap-2 text-center text-sm text-neutral-500">
         <p>
           ¿Tienes un negocio?{" "}
-          <Link href="/entrar" className="font-medium text-neutral-900 underline underline-offset-4">
+          <Link href="/login" className="font-medium text-neutral-900 underline underline-offset-4">
             Entrar
           </Link>
         </p>
