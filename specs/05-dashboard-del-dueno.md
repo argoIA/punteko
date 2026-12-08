@@ -52,6 +52,9 @@
    se abre, se crea la sesión (cookies) y se pasa a `/panel/escanear`; si no,
    el candado se sacude y vuelve "Entrar".
 
+- Título de la pestaña: "Entra en tu panel | Punteko" en el paso 1 e
+  "Ingresa el código | Punteko" en el paso 2 (al volver al paso 1 recupera
+  el suyo).
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script. En Supabase Auth están desactivados los
   registros ("Allow new users to sign up"), en staging y en prod, para que

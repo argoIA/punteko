@@ -9,6 +9,7 @@ import { ResendButton } from "./resend-button";
 
 const LOCK_SHAKE_MS = 400;
 const LOCK_OPEN_MS = 300;
+const CODE_STEP_TITLE = "Ingresa el código | Punteko";
 
 type CodeFormState = {
   error?: string;
@@ -47,6 +48,14 @@ export function CodeForm({ email, onChangeEmail }: CodeFormProps) {
   useEffect(() => {
     form.current?.querySelector("input")?.focus();
   }, [state]);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = CODE_STEP_TITLE;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
 
   return (
     <form ref={form} action={formAction} className="flex flex-col gap-4">
