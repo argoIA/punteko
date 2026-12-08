@@ -81,7 +81,7 @@ function rejectedStamp(error: unknown, { pass, customerName }: OwnerPass): PassR
       title: "Esta tarjeta ya está completa",
       customer: `${customerName} tiene ${pass.stampCount} de ${pass.stampsRequired} sellos`,
       detail: "El siguiente paso es canjear el premio",
-      offer: { label: "Canjear premio", href: `/panel/canjear/${pass.id}` },
+      offer: { label: "Canjear premio", href: `/dashboard/redeem/${pass.id}` },
     };
   }
 

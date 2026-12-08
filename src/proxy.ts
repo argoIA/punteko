@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireEnv } from "@/lib/env";
 
-const LOGIN_PATH = "/entrar";
-const HOME_PATH = "/panel/escanear";
+const LOGIN_PATH = "/login";
+const HOME_PATH = "/dashboard/scan";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -46,5 +46,5 @@ function redirectWithCookies(path: string, request: NextRequest, response: NextR
 }
 
 export const config = {
-  matcher: ["/entrar/:path*", "/panel/:path*"],
+  matcher: ["/login/:path*", "/dashboard/:path*"],
 };

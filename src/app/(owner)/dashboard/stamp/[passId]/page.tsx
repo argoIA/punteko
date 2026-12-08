@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Sellar | Punteko",
 };
 
-type StampPageProps = PageProps<"/panel/sellar/[passId]">;
+type StampPageProps = PageProps<"/dashboard/stamp/[passId]">;
 
 export default function StampPage({ params }: StampPageProps) {
   return (
@@ -37,7 +37,7 @@ async function StampConfirmation({ params }: Pick<StampPageProps, "params">) {
         confirmLabel="Confirmar"
         pendingLabel="Sellando tarjeta…"
         cancelLabel="Cancelar sellado"
-        scanHref="/panel/escanear?accion=sellar"
+        scanHref="/dashboard/scan?action=stamp"
       >
         <h1 className="text-3xl font-semibold tracking-tight">{customerName}</h1>
         <p className="mt-1.5 text-lg text-neutral-600">

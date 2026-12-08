@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Canjear | Punteko",
 };
 
-type RedeemPageProps = PageProps<"/panel/canjear/[passId]">;
+type RedeemPageProps = PageProps<"/dashboard/redeem/[passId]">;
 
 export default function RedeemPage({ params }: RedeemPageProps) {
   return (
@@ -38,7 +38,7 @@ async function RedeemConfirmation({ params }: Pick<RedeemPageProps, "params">) {
         confirmLabel="Confirmar canje"
         pendingLabel="Canjeando tarjeta…"
         cancelLabel="Cancelar canje"
-        scanHref="/panel/escanear?accion=canjear"
+        scanHref="/dashboard/scan?action=redeem"
       >
         <h1 className="text-3xl font-semibold tracking-tight">{customerName}</h1>
         <p className="mt-1.5 text-lg text-neutral-600">

@@ -6,5 +6,5 @@ import { createOwnerClient } from "@/lib/supabase/server";
 export async function logOut() {
   const supabase = await createOwnerClient();
   await supabase.auth.signOut({ scope: "local" });
-  redirect("/entrar");
+  redirect("/login");
 }

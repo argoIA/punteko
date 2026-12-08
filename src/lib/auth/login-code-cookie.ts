@@ -14,7 +14,7 @@ export async function saveLoginCode(email: string, sentAt: Date): Promise<void> 
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/entrar",
+    path: "/login",
     maxAge: COOKIE_MAX_AGE_SECONDS,
   });
 }
@@ -39,5 +39,5 @@ export async function readLoginCode(): Promise<LoginCode | null> {
 
 export async function clearLoginCode(): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.delete({ name: COOKIE_NAME, path: "/entrar" });
+  cookieStore.delete({ name: COOKIE_NAME, path: "/login" });
 }

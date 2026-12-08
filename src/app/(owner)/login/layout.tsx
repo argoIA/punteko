@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/header";
 
-export default function LoginLayout({ children }: LayoutProps<"/entrar">) {
+export default function LoginLayout({ children }: LayoutProps<"/login">) {
   return (
     <>
       <Header />

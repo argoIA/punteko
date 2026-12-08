@@ -34,7 +34,7 @@ export function Scanner({ action }: ScannerProps) {
       <div className="relative flex items-center justify-between pt-4">
         <h1 className="text-3xl font-semibold tracking-tight text-shadow-md">{SCAN_ACTIONS[action]}</h1>
         <Link
-          href="/panel/escanear"
+          href="/dashboard/scan"
           className="flex h-12 items-center gap-1 rounded-lg border border-white/25 bg-black/30 pr-4 pl-2.5 text-sm font-semibold inset-shadow-2xs inset-shadow-white/20 backdrop-blur-xl"
         >
           <BackIcon className="size-5" />

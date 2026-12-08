@@ -41,7 +41,7 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
       }
       setLockState("open");
       await wait(LOCK_OPEN_MS);
-      router.replace("/panel/escanear");
+      router.replace("/dashboard/scan");
       return {};
     },
     {},

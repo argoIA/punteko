@@ -5,8 +5,8 @@ import { normalizeEmail } from "@/domain/email";
 import { clearLoginCode, readLoginCode, saveLoginCode } from "@/lib/auth/login-code-cookie";
 import { createOwnerClient } from "@/lib/supabase/server";
 
-const LOGIN_PATH = "/entrar";
-const CODE_PATH = "/entrar/codigo";
+const LOGIN_PATH = "/login";
+const CODE_PATH = "/login/code";
 
 const SEND_ERRORS: Record<string, string> = {
   otp_disabled: "No hay ninguna cuenta con este email",

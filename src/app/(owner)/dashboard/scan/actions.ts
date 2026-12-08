@@ -19,14 +19,14 @@ export async function openScannedPass(action: unknown, qrContent: string): Promi
     return `Este QR no es una tarjeta de ${await findBusinessName()}`;
   }
 
-  if (action === "canjear") {
+  if (action === "redeem") {
     const { pass, customerName } = await findOwnerPass(qrContent);
     if (!pass.isFull) {
       return `${customerName} todavía no tiene los sellos suficientes para canjear el premio`;
     }
   }
 
-  redirect(`/panel/${action}/${qrContent}`);
+  redirect(`/dashboard/${action}/${qrContent}`);
 }
 
 async function findBusinessName(): Promise<string> {

@@ -12,7 +12,7 @@ export function CameraError() {
         <ErrorNotice title="Necesitamos la cámara para leer las tarjetas">
           Actívala en los ajustes del móvil
         </ErrorNotice>
-        <BigLink href="/panel/clientes" variant="primary" label="Buscar en clientes" />
+        <BigLink href="/dashboard/customers" variant="primary" label="Buscar en clientes" />
       </main>
     </>
   );

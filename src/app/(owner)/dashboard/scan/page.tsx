@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Escanear | Punteko",
 };
 
-type ScanPageProps = Pick<PageProps<"/panel/escanear">, "searchParams">;
+type ScanPageProps = Pick<PageProps<"/dashboard/scan">, "searchParams">;
 
 export default function ScanPage({ searchParams }: ScanPageProps) {
   return (
@@ -20,15 +20,15 @@ export default function ScanPage({ searchParams }: ScanPageProps) {
 }
 
 async function ScanScreen({ searchParams }: ScanPageProps) {
-  const { accion } = await searchParams;
+  const { action } = await searchParams;
 
-  if (!isScanAction(accion)) {
+  if (!isScanAction(action)) {
     return <ActionPicker />;
   }
 
   return (
     <ResetOnVisit>
-      <Scanner action={accion} />
+      <Scanner action={action} />
     </ResetOnVisit>
   );
 }

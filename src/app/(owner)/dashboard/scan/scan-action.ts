@@ -1,6 +1,6 @@
 export const SCAN_ACTIONS = {
-  sellar: "Sellar",
-  canjear: "Canjear",
+  stamp: "Sellar",
+  redeem: "Canjear",
 };
 
 export type ScanAction = keyof typeof SCAN_ACTIONS;

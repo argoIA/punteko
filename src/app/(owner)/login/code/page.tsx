@@ -22,7 +22,7 @@ async function LoginCodeScreen() {
   const loginCode = await readLoginCode();
 
   if (!loginCode) {
-    redirect("/entrar");
+    redirect("/login");
   }
 
   return (

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  { href: "/panel", label: "Hoy" },
-  { href: "/panel/clientes", label: "Clientes" },
+  { href: "/dashboard", label: "Hoy" },
+  { href: "/dashboard/customers", label: "Clientes" },
 ] as const;
 
 export function PanelTabs() {
