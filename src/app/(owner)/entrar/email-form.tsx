@@ -1,8 +1,8 @@
 import { useActionState } from "react";
+import { Button } from "@/components/button";
 import { EmailIcon } from "@/components/email-icon";
 import { Field } from "@/components/field";
 import { sendCode, type SendCodeResult } from "./actions";
-import { SubmitButton } from "./submit-button";
 
 type EmailFormProps = {
   onCodeSent: (email: string) => void;
@@ -33,12 +33,10 @@ export function EmailForm({ onCodeSent }: EmailFormProps) {
         defaultValue={state.email}
         error={state.error}
       />
-      <SubmitButton
-        label="Enviarme el código por email"
-        icon={<EmailIcon className="size-5" />}
-        pendingLabel="Enviando el código…"
-        isPending={isPending}
-      />
+      <Button type="submit" isPending={isPending} pendingLabel="Enviando el código…">
+        <EmailIcon className="size-5" />
+        Enviarme el código por email
+      </Button>
     </form>
   );
 }
