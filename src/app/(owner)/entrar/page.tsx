@@ -4,7 +4,7 @@ import { Header } from "@/components/header";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
-  title: "Entrar · Punteko",
+  title: "Entra en tu panel | Punteko",
 };
 
 export default function LoginPage() {

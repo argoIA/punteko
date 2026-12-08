@@ -6,7 +6,7 @@ import { CustomersTable } from "./customers-table";
 import { CustomersTableSkeleton } from "./customers-table-skeleton";
 
 export const metadata: Metadata = {
-  title: "Clientes · Punteko",
+  title: "Clientes | Punteko",
 };
 
 export default function CustomersPage() {

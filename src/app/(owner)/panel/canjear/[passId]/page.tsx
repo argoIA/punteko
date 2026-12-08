@@ -9,7 +9,7 @@ import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { redeemPass } from "./actions";
 
 export const metadata: Metadata = {
-  title: "Canjear · Punteko",
+  title: "Canjear | Punteko",
 };
 
 type RedeemPageProps = PageProps<"/panel/canjear/[passId]">;

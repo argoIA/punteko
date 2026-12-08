@@ -8,7 +8,7 @@ import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { stampPass } from "./actions";
 
 export const metadata: Metadata = {
-  title: "Sellar · Punteko",
+  title: "Sellar | Punteko",
 };
 
 type StampPageProps = PageProps<"/panel/sellar/[passId]">;

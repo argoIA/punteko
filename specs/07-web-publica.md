@@ -32,7 +32,7 @@ debajo el enlace "Aviso legal y privacidad", que lleva a `/legal`.
 > (`02-registro-del-cliente.md`), donde Punteko solo es encargado.
 
 - Enlazada desde el pie de `/` y de `/entrar`.
-- Título de la pestaña: "Aviso legal y privacidad · Punteko".
+- Título de la pestaña: "Aviso legal y privacidad | Punteko".
 - Misma maqueta que `/unete/{slug}/privacidad`: título, fecha de última
   actualización y secciones.
 - Los datos del titular son fijos en el código: no dependen de la BD ni de

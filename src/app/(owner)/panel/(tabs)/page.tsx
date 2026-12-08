@@ -8,7 +8,7 @@ import { TodaySummaryCards } from "./today-summary-cards";
 import { TodaySummarySkeleton } from "./today-summary-skeleton";
 
 export const metadata: Metadata = {
-  title: "Hoy · Punteko",
+  title: "Hoy | Punteko",
 };
 
 export default function TodayPage() {

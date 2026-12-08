@@ -6,7 +6,7 @@ import { isScanAction } from "./scan-action";
 import { Scanner } from "./scanner";
 
 export const metadata: Metadata = {
-  title: "Escanear · Punteko",
+  title: "Escanear | Punteko",
 };
 
 type ScanPageProps = Pick<PageProps<"/panel/escanear">, "searchParams">;
