@@ -3,7 +3,6 @@
 import { useActionState } from "react";
 import { CheckboxField } from "@/components/checkbox-field";
 import { Field } from "@/components/field";
-import { Spinner } from "@/components/spinner";
 import { register, type RegistrationFormState } from "./actions";
 import { Button } from "@/components/button";
 
@@ -102,7 +101,7 @@ export function RegistrationForm({ slug, businessName, buttonColor }: Registrati
         style={{ backgroundColor: buttonColor }}
       >
         Unirme
-     </Button>
+      </Button>
     </form>
   );
 }
