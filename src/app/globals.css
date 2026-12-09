@@ -61,6 +61,19 @@
   --animate-lock-open: lock-open 0.3s ease-out;
   --animate-digit-drop: digit-drop 0.2s ease-out;
   --animate-wave: wave 1.8s ease-in-out 0.5s;
+  --animate-scan-pulse: scan-pulse 1s ease-in-out infinite;
+  --animate-scan-shake: scan-shake 0.3s ease-in-out;
+
+  @keyframes scan-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.96); }
+  }
+
+  @keyframes scan-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
 
   @keyframes digit-drop {
     from { transform: translateY(-100%); opacity: 0; }

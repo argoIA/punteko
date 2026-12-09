@@ -198,11 +198,21 @@ un detalle debajo:
   "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/dashboard/scan`)
-- Se abre directamente la cámara trasera del móvil, que lee QR de forma
-  continua. No hay que elegir antes entre sellar y canjear: lo decide el pase.
-  Arriba, el título "Escanear" y "Volver al panel" (a `/dashboard`).
-- Al leer un QR se muestra "Buscando tarjeta…" hasta abrir la tarjeta o dar el
-  error. Los errores se muestran y se sigue escaneando:
+- Se abre directamente la cámara trasera del móvil a pantalla completa, que lee
+  QR de forma continua. No hay que elegir antes entre sellar y canjear: lo
+  decide el pase. Arriba a la derecha, al alcance del pulgar, el botón
+  "Salir" (a `/dashboard`).
+- En el centro, un marco de cuatro esquinas indica dónde poner el QR y,
+  debajo, un mensaje en una píldora que siempre dice qué está pasando:
+  - Sin leer nada: esquinas blancas y "Apunta la cámara al QR de la tarjeta".
+  - Al leer un QR: las esquinas laten y se muestra el loader de sellos con
+    "Buscando cliente…".
+  - Tarjeta encontrada: esquinas en verde y el nombre del cliente durante
+    600 ms; después se abre Sellar o Canjear.
+  - Error: esquinas en rojo que vibran una vez y el mensaje del error; a los
+    3 s vuelve al estado inicial. Se sigue escaneando.
+  - Si el sistema pide reducir el movimiento, no hay animaciones.
+- Errores:
   - Si su contenido no es un uuid → "Este QR no es una tarjeta de
     {business.name}".
   - Si el pase no existe o no es de su `business` → "Esta tarjeta no es de tu
@@ -212,9 +222,9 @@ un detalle debajo:
 - Si no hay error, `pass.scannedAction(now)` decide a dónde ir: pase completo
   (`stamp_count >= N`) → `/dashboard/redeem/{uuid}`; si no →
   `/dashboard/stamp/{uuid}`.
-- Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
-  las tarjetas. Actívala en los ajustes del móvil", y el botón
-  "Buscar en clientes" (a `/dashboard/customers`) como alternativa.
+- Si el navegador no da permiso de cámara: el aviso "Necesitamos la cámara
+  para leer las tarjetas" con "Actívala en los ajustes del móvil y vuelve a
+  intentarlo." y el botón "Volver al panel" (a `/dashboard`).
 
 ## Pantallas de un pase
 Las tres rutas de un pase (`/dashboard/stamp/{pass_id}`,
