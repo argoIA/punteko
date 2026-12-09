@@ -1,28 +1,36 @@
-import { BigLink } from "./big-link";
-import { BigSubmitButton } from "./big-submit-button";
+import { Button } from "./button";
+import { ButtonLink } from "./button-link";
 import type { PassResult } from "./pass-result";
+import { SCAN_HREF } from "./scan-href";
 
 type PassResultActionsProps = {
   result: PassResult;
-  scanHref: string;
   isPending: boolean;
 };
 
-export function PassResultActions({ result, scanHref, isPending }: PassResultActionsProps) {
+export function PassResultActions({ result, isPending }: PassResultActionsProps) {
   if (result.canRetry || result.offer) {
     return (
       <>
-        {result.canRetry && <BigSubmitButton label="Reintentar" isPending={isPending} />}
-        {result.offer && <BigLink {...result.offer} variant="primary" />}
-        <BigLink href={scanHref} variant="secondary" label="Escanear siguiente" />
+        {result.canRetry && (
+          <Button type="submit" isPending={isPending} pendingLabel="Reintentando…">
+            Reintentar
+          </Button>
+        )}
+        {result.offer && <ButtonLink href={result.offer.href}>{result.offer.label}</ButtonLink>}
+        <ButtonLink href={SCAN_HREF} variant="secondary">
+          Escanear siguiente
+        </ButtonLink>
       </>
     );
   }
 
   return (
     <>
-      <BigLink href={scanHref} variant="primary" label="Escanear siguiente" />
-      <BigLink href="/dashboard" variant="secondary" label="Volver al panel" />
+      <ButtonLink href={SCAN_HREF}>Escanear siguiente</ButtonLink>
+      <ButtonLink href="/dashboard" variant="secondary">
+        Volver al panel
+      </ButtonLink>
     </>
   );
 }

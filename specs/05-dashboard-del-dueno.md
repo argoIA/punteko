@@ -27,7 +27,7 @@
 | `/login`                      | Formulario de email para pedir el código | No |
 | `/login/code`                 | Formulario para escribir el código recibido | No |
 | `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
-| `/dashboard/scan`             | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
+| `/dashboard/scan`             | Leer el QR del pase con la cámara y abrir Sellar o Canjear | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
@@ -41,9 +41,10 @@
 - Con sesión, `/login` y `/login/code` redirigen a `/dashboard`.
 - Las rutas antiguas en español (`/entrar`, `/entrar/codigo`, `/panel`,
   `/panel/escanear`, `/panel/clientes`, `/panel/sellar/{pass_id}` y
-  `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva,
-  incluidos los atajos `?accion=sellar` y `?accion=canjear`, para no romper la
-  app ya instalada en los móviles de los dueños.
+  `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva
+  (los atajos antiguos `?accion=sellar` y `?accion=canjear` van a
+  `/dashboard/scan`), para no romper la app ya instalada en los móviles de los
+  dueños.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
@@ -109,9 +110,8 @@
   de nuevo.
 - Al abrirla desde el icono se ve `/dashboard`, sin la barra del navegador.
 - Nombre "Punteko", icono de Punteko y solo en vertical.
-- Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
-  "Sellar" (`/dashboard/scan?action=stamp`) y "Canjear"
-  (`/dashboard/scan?action=redeem`).
+- Al mantener pulsado el icono (donde el móvil lo permita) aparece el atajo
+  "Escanear" (`/dashboard/scan`).
 - El contenido respeta la muesca y la barra de inicio del móvil: nada queda
   tapado ni se sale de la pantalla.
 - La barra de estado del móvil usa el color de fondo de la app.
@@ -122,8 +122,7 @@
 ### Cámara en la app instalada
 - Mientras la cámara está abierta, la pantalla no se apaga sola.
 - Si el dueño sale de la app (o se bloquea el móvil) con la cámara abierta,
-  la cámara se cierra; al volver, se reabre sola en el mismo modo, sin
-  recargar ni volver a elegir la acción.
+  la cámara se cierra; al volver, se reabre sola, sin recargar.
 
 ## Panel: cabecera y pestañas
 - Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
@@ -199,25 +198,33 @@ un detalle debajo:
   "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/dashboard/scan`)
-- Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
-  acción antes de escanear porque ve en el Wallet del cliente si la tarjeta
-  está completa. Arriba, "Volver al panel" (a `/dashboard`).
-- Al elegir, se abre la cámara trasera del móvil en ese modo
-  (`/dashboard/scan?action=stamp` o `?action=redeem`) y lee QR de forma
-  continua. Arriba se ve la acción elegida y el botón "Cambiar acción", que
-  vuelve a los dos botones.
-- Al leer un QR se muestra "Buscando tarjeta…" hasta abrir la tarjeta o dar el
-  error:
+- Se abre directamente la cámara trasera del móvil a pantalla completa, que lee
+  QR de forma continua. No hay que elegir antes entre sellar y canjear: lo
+  decide el pase. Arriba a la derecha, al alcance del pulgar, el botón
+  "Salir" (a `/dashboard`).
+- En el centro, un marco de cuatro esquinas indica dónde poner el QR y,
+  debajo, un mensaje en una píldora que siempre dice qué está pasando:
+  - Sin leer nada: esquinas blancas y "Apunta la cámara al QR de la tarjeta".
+  - Al leer un QR: las esquinas laten y se muestra el loader de sellos con
+    "Buscando cliente…".
+  - Tarjeta encontrada: esquinas en verde y el nombre del cliente durante
+    600 ms; después se abre Sellar o Canjear.
+  - Error: esquinas en rojo que vibran una vez y el mensaje del error; a los
+    3 s vuelve al estado inicial. Se sigue escaneando.
+  - Si el sistema pide reducir el movimiento, no hay animaciones.
+- Errores:
   - Si su contenido no es un uuid → "Este QR no es una tarjeta de
-    {business.name}" y se sigue escaneando.
-  - Si el modo es canjear y al pase le faltan sellos → "{customer.name}
-    todavía no tiene los sellos suficientes para canjear el premio" y se
-    sigue escaneando.
-  - En los demás casos → se va a `/dashboard/stamp/{uuid}` o a
-    `/dashboard/redeem/{uuid}`, según el modo.
-- Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
-  las tarjetas. Actívala en los ajustes del móvil", y el botón
-  "Buscar en clientes" (a `/dashboard/customers`) como alternativa.
+    {business.name}".
+  - Si el pase no existe o no es de su `business` → "Esta tarjeta no es de tu
+    negocio".
+  - Si el pase no está completo y tiene un sello de hace menos de 60 min (R2)
+    → "Ya sellaste a {customer.name} hace {minutos} min".
+- Si no hay error, `pass.scannedAction(now)` decide a dónde ir: pase completo
+  (`stamp_count >= N`) → `/dashboard/redeem/{uuid}`; si no →
+  `/dashboard/stamp/{uuid}`.
+- Si el navegador no da permiso de cámara: el aviso "Necesitamos la cámara
+  para leer las tarjetas" con "Actívala en los ajustes del móvil y vuelve a
+  intentarlo." y el botón "Volver al panel" (a `/dashboard`).
 
 ## Pantallas de un pase
 Las tres rutas de un pase (`/dashboard/stamp/{pass_id}`,
@@ -230,48 +237,48 @@ varios, el más antiguo, como en W1). Si el negocio quiere dar a elegir, lo
 dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 
 ### Sellar (`/dashboard/stamp/{pass_id}`)
-- Muestra `customer.name` (para comprobar que es la tarjeta correcta),
-  "Actualmente tiene {stamp_count} de {N} sellos" y, como protagonista,
-  "+1 sello".
+- Arriba, "SELLAR TARJETA" y `customer.name` (para comprobar que es la tarjeta
+  correcta). Debajo, el progreso de sellos: "{stamp_count} de {N} sellos" y N
+  casillas (hasta 5 en una fila; con más, dos filas iguales) con las selladas
+  en azul y la siguiente con borde discontinuo, que es donde caerá el sello.
 - Siempre es 1 sello, sin selector de cantidad: R2 no permite más de un
   sello cada 60 minutos.
-- Botón "Confirmar": aplica `pass.addStamp(now)` (R2) con `now` = hora del
-  servidor, se guarda y se lanza W5. Mientras se envía, se muestra arriba
-  "Sellando tarjeta…", el botón queda desactivado (evita el doble toque) y no
-  se puede cancelar.
-- Debajo, "Cancelar sellado": vuelve a la cámara en modo sellar sin cambiar
-  nada.
+- Botón "Dar 1 sello a {customer.name}": aplica `pass.addStamp(now)` (R2) con
+  `now` = hora del servidor, se guarda y se lanza W5. Mientras se envía, el
+  botón muestra el loader con "Dando sello a {customer.name}…", queda
+  desactivado (evita el doble toque) y "Cancelar" también.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "Sello añadido", `customer.name` y "Ahora tiene {stamp_count} de {N} sellos" | — |
-| Aceptado y completa el pase | "¡Tarjeta completa! La próxima vez puede canjear {reward.description}" | — |
-| `StampCooldownError` | "Ya sellaste esta tarjeta hace poco" y "Último sello: {fecha y hora de `last_stamp_at`}" | — |
-| `PassFullError` | "Esta tarjeta ya está completa. El siguiente paso es canjear el premio" | "Canjear premio" (a `/dashboard/redeem/{pass_id}`) |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Éxito (✓ verde) | "Sello añadido a {customer.name}" y "Ahora tiene {stamp_count} de {N} sellos.", con el progreso y el sello nuevo resaltado | — |
+| Aceptado y completa el pase | Premio (regalo) | "¡Tarjeta completa, {customer.name}!" y "La próxima vez que venga puede canjear {reward.description}.", con el progreso | — |
+| `StampCooldownError` | Error | "Ya sellaste a {customer.name} hace {minutos} min" y "Último sello: {fecha y hora de `last_stamp_at`}." | — |
+| `PassFullError` | Premio | "Esta tarjeta ya está completa" y "{customer.name} tiene {stamp_count} de {N} sellos. El siguiente paso es canjear el premio." | "Canjear premio" (a `/dashboard/redeem/{pass_id}`) |
+| Conflicto de concurrencia | Error | "No se ha podido sellar la tarjeta de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
 ### Canjear (`/dashboard/redeem/{pass_id}`)
-- Muestra `customer.name`, "Tiene {stamp_count} de {N} sellos" y, como
-  protagonista, el premio: `reward.description`. Debajo, "La tarjeta volverá
-  a 0 sellos".
-- Botón "Confirmar canje": aplica `pass.redeem(reward)` (R3, R4), se guarda
-  y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
-  aviso. Mientras se envía, se muestra arriba "Canjeando tarjeta…", el botón
-  queda desactivado y no se puede cancelar.
-- Debajo, "Cancelar canje": vuelve a la cámara en modo canjear sin cambiar
-  nada.
+- Arriba, "CANJEAR PREMIO" y `customer.name`. Como protagonista, el premio:
+  el regalo, "PREMIO" y `reward.description`. Debajo, "Tiene {stamp_count} de
+  {N} sellos. Al canjear, su tarjeta vuelve a 0."
+- Botón "Dar premio a {customer.name}": aplica
+  `pass.redeem(reward)` (R3, R4), se guarda y se lanza W5. Esta pantalla ya es
+  la confirmación: no hay un segundo aviso. Mientras se envía, el botón
+  muestra el loader con "Dando premio a {customer.name}…" y
+  "Cancelar" queda desactivado.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "{reward.description} canjeado", "Premio otorgado a {customer.name}" y "Su tarjeta vuelve a 0 sellos" | — |
-| `NotEnoughStampsError` | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" | — |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Premio | "{reward.description} para {customer.name}" y "Premio canjeado. Su tarjeta vuelve a 0 sellos." | — |
+| `NotEnoughStampsError` | Error | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" y "Tiene {stamp_count} de {N} sellos." | — |
+| Conflicto de concurrencia | Error | "No se ha podido canjear el premio de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
 ### Tras sellar o canjear
-- La pantalla muestra el resultado y el estado actualizado del pase.
-- Botón principal "Escanear siguiente": vuelve a la cámara en el mismo modo
-  (`/dashboard/scan?action=stamp` o `?action=redeem`), sin volver a
-  elegir la acción. Botón secundario "Volver al panel" (a `/dashboard`).
+- La pantalla muestra el resultado con un aviso (icono, título y texto) y,
+  al sellar, el estado actualizado del pase.
+- Botón principal "Escanear siguiente": vuelve a la cámara
+  (`/dashboard/scan`). Botón secundario "Volver al panel" (a `/dashboard`).
 - Si la tabla ofrece una acción, es el botón principal y "Escanear siguiente"
   pasa a ser el secundario.
 - Si falla la actualización en Apple o Google (W5), se muestra el resultado

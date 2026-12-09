@@ -1,18 +1,17 @@
-import { BigLink } from "@/components/big-link";
+import { ButtonLink } from "@/components/button-link";
 import { CameraOffIcon } from "@/components/camera-off-icon";
-import { ErrorNotice } from "@/components/error-notice";
-import { ScanHeader } from "./scan-header";
+import { Header } from "@/components/header";
+import { Notice } from "@/components/notice";
 
 export function CameraError() {
   return (
     <>
-      <ScanHeader />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-5 px-5 pb-16">
-        <CameraOffIcon className="size-14" />
-        <ErrorNotice title="Necesitamos la cámara para leer las tarjetas">
-          Actívala en los ajustes del móvil
-        </ErrorNotice>
-        <BigLink href="/dashboard/customers" variant="primary" label="Buscar en clientes" />
+      <Header />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-8 px-5 pb-24">
+        <Notice variant="danger" icon={<CameraOffIcon />} title="Necesitamos la cámara para leer las tarjetas">
+          Actívala en los ajustes del móvil y vuelve a intentarlo.
+        </Notice>
+        <ButtonLink href="/dashboard">Volver al panel</ButtonLink>
       </main>
     </>
   );

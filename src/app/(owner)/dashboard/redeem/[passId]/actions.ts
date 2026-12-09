@@ -18,10 +18,9 @@ export async function redeemPass(passId: string): Promise<PassResult> {
   } catch (error) {
     if (error instanceof NotEnoughStampsError) {
       return {
-        kind: "error",
+        variant: "danger",
         title: `${customerName} todavía no tiene los sellos suficientes para canjear el premio`,
-        customer: customerName,
-        detail: `Tiene ${pass.stampCount} de ${pass.stampsRequired} sellos`,
+        detail: `Tiene ${pass.stampCount} de ${pass.stampsRequired} sellos.`,
       };
     }
     throw error;
@@ -38,14 +37,13 @@ export async function redeemPass(passId: string): Promise<PassResult> {
     .throwOnError();
 
   if (!isSaved) {
-    return changedPassResult(customerName);
+    return changedPassResult(`No se ha podido canjear el premio de ${customerName}`);
   }
 
   after(() => updateWalletPass(passId));
   return {
-    kind: "done",
-    title: `${reward.description} canjeado`,
-    customer: `Premio otorgado a ${customerName}`,
-    detail: "Su tarjeta vuelve a 0 sellos",
+    variant: "reward",
+    title: `${reward.description} para ${customerName}`,
+    detail: "Premio canjeado. Su tarjeta vuelve a 0 sellos.",
   };
 }

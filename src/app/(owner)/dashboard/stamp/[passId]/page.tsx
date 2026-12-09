@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { PassActionForm } from "@/components/pass-action-form";
+import { PassHeading } from "@/components/pass-heading";
 import { PassLoading } from "@/components/pass-loading";
 import { ResetOnVisit } from "@/components/reset-on-visit";
+import { StampProgress } from "@/components/stamp-progress";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { stampPass } from "./actions";
 
@@ -17,7 +19,7 @@ export default function StampPage({ params }: StampPageProps) {
   return (
     <>
       <Header />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-7">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-8 pb-10">
         <Suspense fallback={<PassLoading />}>
           <StampConfirmation params={params} />
         </Suspense>
@@ -34,16 +36,11 @@ async function StampConfirmation({ params }: Pick<StampPageProps, "params">) {
     <ResetOnVisit>
       <PassActionForm
         action={stampPass.bind(null, passId)}
-        confirmLabel="Confirmar"
-        pendingLabel="Sellando tarjeta…"
-        cancelLabel="Cancelar sellado"
-        scanHref="/dashboard/scan?action=stamp"
+        confirmLabel={`Dar 1 sello a ${customerName}`}
+        pendingLabel={`Dando sello a ${customerName}…`}
       >
-        <h1 className="text-3xl font-semibold tracking-tight">{customerName}</h1>
-        <p className="mt-1.5 text-lg text-neutral-600">
-          Actualmente tiene {pass.stampCount} de {pass.stampsRequired} sellos
-        </p>
-        <p className="mt-10 text-7xl font-semibold tracking-tighter whitespace-nowrap text-green-11">+1 sello</p>
+        <PassHeading eyebrow="Sellar tarjeta" customerName={customerName} />
+        <StampProgress stampCount={pass.stampCount} stampsRequired={pass.stampsRequired} highlight="next" />
       </PassActionForm>
     </ResetOnVisit>
   );
