@@ -237,43 +237,46 @@ varios, el más antiguo, como en W1). Si el negocio quiere dar a elegir, lo
 dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 
 ### Sellar (`/dashboard/stamp/{pass_id}`)
-- Muestra `customer.name` (para comprobar que es la tarjeta correcta),
-  "Actualmente tiene {stamp_count} de {N} sellos" y, como protagonista,
-  "+1 sello".
+- Arriba, "SELLAR TARJETA" y `customer.name` (para comprobar que es la tarjeta
+  correcta). Debajo, el progreso de sellos: "{stamp_count} de {N} sellos" y N
+  casillas (hasta 5 en una fila; con más, dos filas iguales) con las selladas
+  en azul y la siguiente con borde discontinuo, que es donde caerá el sello.
 - Siempre es 1 sello, sin selector de cantidad: R2 no permite más de un
   sello cada 60 minutos.
-- Botón "Confirmar": aplica `pass.addStamp(now)` (R2) con `now` = hora del
-  servidor, se guarda y se lanza W5. Mientras se envía, se muestra arriba
-  "Sellando tarjeta…", el botón queda desactivado (evita el doble toque) y no
-  se puede cancelar.
-- Debajo, "Cancelar sellado": vuelve a la cámara sin cambiar nada.
+- Botón "Dar 1 sello a {customer.name}": aplica `pass.addStamp(now)` (R2) con
+  `now` = hora del servidor, se guarda y se lanza W5. Mientras se envía, el
+  botón muestra el loader con "Dando sello a {customer.name}…", queda
+  desactivado (evita el doble toque) y "Cancelar" también.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "Sello añadido", `customer.name` y "Ahora tiene {stamp_count} de {N} sellos" | — |
-| Aceptado y completa el pase | "¡Tarjeta completa! La próxima vez puede canjear {reward.description}" | — |
-| `StampCooldownError` | "Ya sellaste esta tarjeta hace poco" y "Último sello: {fecha y hora de `last_stamp_at`}" | — |
-| `PassFullError` | "Esta tarjeta ya está completa. El siguiente paso es canjear el premio" | "Canjear premio" (a `/dashboard/redeem/{pass_id}`) |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Éxito (✓ verde) | "Sello añadido a {customer.name}" y "Ahora tiene {stamp_count} de {N} sellos.", con el progreso y el sello nuevo resaltado | — |
+| Aceptado y completa el pase | Premio (regalo) | "¡Tarjeta completa, {customer.name}!" y "La próxima vez que venga puede canjear {reward.description}.", con el progreso | — |
+| `StampCooldownError` | Error | "Ya sellaste a {customer.name} hace {minutos} min" y "Último sello: {fecha y hora de `last_stamp_at`}." | — |
+| `PassFullError` | Premio | "Esta tarjeta ya está completa" y "{customer.name} tiene {stamp_count} de {N} sellos. El siguiente paso es canjear el premio." | "Canjear premio" (a `/dashboard/redeem/{pass_id}`) |
+| Conflicto de concurrencia | Error | "No se ha podido sellar la tarjeta de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
 ### Canjear (`/dashboard/redeem/{pass_id}`)
-- Muestra `customer.name`, "Tiene {stamp_count} de {N} sellos" y, como
-  protagonista, el premio: `reward.description`. Debajo, "La tarjeta volverá
-  a 0 sellos".
-- Botón "Confirmar canje": aplica `pass.redeem(reward)` (R3, R4), se guarda
-  y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
-  aviso. Mientras se envía, se muestra arriba "Canjeando tarjeta…", el botón
-  queda desactivado y no se puede cancelar.
-- Debajo, "Cancelar canje": vuelve a la cámara sin cambiar nada.
+- Arriba, "CANJEAR PREMIO" y `customer.name`. Como protagonista, el premio:
+  el regalo, "PREMIO" y `reward.description`. Debajo, "Tiene {stamp_count} de
+  {N} sellos. Al canjear, su tarjeta vuelve a 0."
+- Botón "Dar premio a {customer.name}": aplica
+  `pass.redeem(reward)` (R3, R4), se guarda y se lanza W5. Esta pantalla ya es
+  la confirmación: no hay un segundo aviso. Mientras se envía, el botón
+  muestra el loader con "Dando premio a {customer.name}…" y
+  "Cancelar" queda desactivado.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "{reward.description} canjeado", "Premio otorgado a {customer.name}" y "Su tarjeta vuelve a 0 sellos" | — |
-| `NotEnoughStampsError` | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" | — |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Premio | "{reward.description} para {customer.name}" y "Premio canjeado. Su tarjeta vuelve a 0 sellos." | — |
+| `NotEnoughStampsError` | Error | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" y "Tiene {stamp_count} de {N} sellos." | — |
+| Conflicto de concurrencia | Error | "No se ha podido canjear el premio de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
 ### Tras sellar o canjear
-- La pantalla muestra el resultado y el estado actualizado del pase.
+- La pantalla muestra el resultado con un aviso (icono, título y texto) y,
+  al sellar, el estado actualizado del pase.
 - Botón principal "Escanear siguiente": vuelve a la cámara
   (`/dashboard/scan`). Botón secundario "Volver al panel" (a `/dashboard`).
 - Si la tabla ofrece una acción, es el botón principal y "Escanear siguiente"

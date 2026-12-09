@@ -40,7 +40,7 @@ export async function stampPass(passId: string): Promise<PassResult> {
     .throwOnError();
 
   if (!isSaved) {
-    return changedPassResult(customerName);
+    return changedPassResult(`No se ha podido sellar la tarjeta de ${customerName}`);
   }
 
   after(() => updateWalletPass(passId));
@@ -48,39 +48,39 @@ export async function stampPass(passId: string): Promise<PassResult> {
 }
 
 function acceptedStamp({ pass, customerName, reward }: OwnerPass): PassResult {
+  const stamps = { count: pass.stampCount, required: pass.stampsRequired };
+
   if (pass.isFull) {
     return {
-      kind: "full",
-      title: "¡Tarjeta completa!",
-      customer: customerName,
-      detail: `La próxima vez puede canjear ${reward.description}`,
+      variant: "reward",
+      title: `¡Tarjeta completa, ${customerName}!`,
+      detail: `La próxima vez que venga puede canjear ${reward.description}.`,
+      stamps,
     };
   }
 
   return {
-    kind: "done",
-    title: "Sello añadido",
-    customer: customerName,
-    detail: `Ahora tiene ${pass.stampCount} de ${pass.stampsRequired} sellos`,
+    variant: "success",
+    title: `Sello añadido a ${customerName}`,
+    detail: `Ahora tiene ${pass.stampCount} de ${pass.stampsRequired} sellos.`,
+    stamps,
   };
 }
 
 function rejectedStamp(error: unknown, { pass, customerName }: OwnerPass): PassResult {
   if (error instanceof StampCooldownError && pass.lastStampAt) {
     return {
-      kind: "error",
-      title: "Ya sellaste esta tarjeta hace poco",
-      customer: customerName,
-      detail: `Último sello: ${dateTimeFormat.format(pass.lastStampAt)}`,
+      variant: "danger",
+      title: `Ya sellaste a ${customerName} hace ${error.minutesSinceLastStamp} min`,
+      detail: `Último sello: ${dateTimeFormat.format(pass.lastStampAt)}.`,
     };
   }
 
   if (error instanceof PassFullError) {
     return {
-      kind: "full",
+      variant: "reward",
       title: "Esta tarjeta ya está completa",
-      customer: `${customerName} tiene ${pass.stampCount} de ${pass.stampsRequired} sellos`,
-      detail: "El siguiente paso es canjear el premio",
+      detail: `${customerName} tiene ${pass.stampCount} de ${pass.stampsRequired} sellos. El siguiente paso es canjear el premio.`,
       offer: { label: "Canjear premio", href: `/dashboard/redeem/${pass.id}` },
     };
   }
