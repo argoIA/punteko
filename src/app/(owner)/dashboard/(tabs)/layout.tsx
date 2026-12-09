@@ -16,7 +16,7 @@ export default function TabsLayout({ children }: LayoutProps<"/dashboard">) {
           </Suspense>
         </div>
       </Header>
-      <div className="mx-auto w-full max-w-280 pb-24 md:pb-0">
+      <div className="mx-auto w-full max-w-280 py-6 pb-24 md:pb-0">
         <PanelTabs />
         {children}
       </div>
