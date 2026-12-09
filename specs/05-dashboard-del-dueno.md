@@ -135,7 +135,7 @@
 - En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
   fijo al hacer scroll, para tenerlo a mano con el pulgar.
 - Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
-- Debajo, dos pestañas en forma de píldora (la activa, rellena): "Hoy"
+- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Hoy"
   (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
 
 ## Pestaña "Hoy" (`/dashboard`)
