@@ -27,7 +27,7 @@
 | `/login`                      | Formulario de email para pedir el código | No |
 | `/login/code`                 | Formulario para escribir el código recibido | No |
 | `/dashboard/scan`             | Pantalla inicial: elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
-| `/dashboard`                  | Pestaña "Hoy": resumen y actividad del día | Sí |
+| `/dashboard`                  | Pestaña "Resumen": resumen y actividad del día | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
@@ -135,10 +135,13 @@
 - En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
   fijo al hacer scroll, para tenerlo a mano con el pulgar.
 - Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
-- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Hoy"
+- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
   (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
 
-## Pestaña "Hoy" (`/dashboard`)
+## Pestaña "Resumen" (`/dashboard`)
+- Título "Resumen de hoy" y, debajo, la fecha de hoy en hora de España
+  (p. ej. "miércoles, 9 de diciembre").
+
 "Hoy" es desde las 00:00 hasta ahora, en hora de España. Se calcula al
 cargar la página; para ver datos nuevos se recarga.
 

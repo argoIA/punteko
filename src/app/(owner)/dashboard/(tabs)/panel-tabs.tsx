@@ -5,7 +5,7 @@ import { Tab } from "@/components/tab";
 import { TabBar } from "@/components/tab-bar";
 
 const tabs = [
-  { href: "/dashboard", label: "Hoy" },
+  { href: "/dashboard", label: "Resumen" },
   { href: "/dashboard/customers", label: "Clientes" },
 ] as const;
 

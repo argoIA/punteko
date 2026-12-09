@@ -4,17 +4,23 @@ import { ListSkeleton } from "./list-skeleton";
 import { NewCustomersList } from "./new-customers-list";
 import { SectionCard } from "./section-card";
 import { TodayActivityList } from "./today-activity-list";
+import { TodayDate } from "./today-date";
 import { TodaySummaryCards } from "./today-summary-cards";
 import { TodaySummarySkeleton } from "./today-summary-skeleton";
 
 export const metadata: Metadata = {
-  title: "Hoy | Punteko",
+  title: "Resumen | Punteko",
 };
 
 export default function TodayPage() {
   return (
     <main className="w-full px-5 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Hoy</h1>
+      <hgroup className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight">Resumen de hoy</h1>
+        <Suspense fallback={<p className="h-5" />}>
+          <TodayDate />
+        </Suspense>
+      </hgroup>
       <Suspense fallback={<TodaySummarySkeleton />}>
         <TodaySummaryCards />
       </Suspense>
