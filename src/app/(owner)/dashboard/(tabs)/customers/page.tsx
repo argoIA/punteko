@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { listCustomers } from "@/lib/customers/list-customers";
-import { createOwnerClient } from "@/lib/supabase/server";
+import { CustomerRow } from "./customer-row";
+import { CustomersEmptyRow } from "./customers-empty-row";
 import { CustomersTable } from "./customers-table";
 import { CustomersTableSkeleton } from "./customers-table-skeleton";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function CustomersPage() {
   return (
     <main className="w-full px-5 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Clientes</h1>
+      <h1 className="font-display text-[32px] leading-9 font-semibold tracking-display text-text">Clientes</h1>
       <Suspense fallback={<CustomersTableSkeleton />}>
         <CustomersList />
       </Suspense>
@@ -23,26 +24,20 @@ export default function CustomersPage() {
 async function CustomersList() {
   const customers = await listCustomers();
 
-  if (customers.length === 0) {
-    return <EmptyCustomers />;
-  }
-
-  return <CustomersTable customers={customers} />;
-}
-
-async function EmptyCustomers() {
-  const supabase = await createOwnerClient();
-  const { data: business } = await supabase
-    .from("business")
-    .select("slug")
-    .limit(1)
-    .single<{ slug: string }>()
-    .throwOnError();
-
   return (
-    <p className="mt-6 text-sm text-neutral-600">
-      Aún no tienes clientes. Comparte el QR de{" "}
-      <span className="font-medium text-neutral-900">/unete/{business.slug}</span>
-    </p>
+    <>
+      <p className="mt-1 text-sm text-text-muted">
+        <span className="font-mono">{customers.length}</span> {customers.length === 1 ? "cliente" : "clientes"}
+      </p>
+      <div className="mt-6">
+        <CustomersTable>
+          {customers.length === 0 ? (
+            <CustomersEmptyRow />
+          ) : (
+            customers.map((customer) => <CustomerRow key={customer.id} customer={customer} />)
+          )}
+        </CustomersTable>
+      </div>
+    </>
   );
 }

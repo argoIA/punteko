@@ -32,7 +32,7 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 9. Tell, don't ask: dile al objeto qué hacer en vez de pedirle su estado y decidir fuera. Las reglas de negocio viven en la entidad que tiene los datos (p. ej. `pass.addStamp(now)`, no `if (pass.lastStampAt …) pass.stamps++`).
 10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella. Los componentes de UI reutilizables van en `src/components/`; los de una sola ruta, junto a su `page.tsx`.
 11. Nunca cambies los estilos de focus por defecto del navegador (nada de `outline-*`, `focus:*` ni `focus-visible:*` para rediseñarlo).
-12. Para los colores especiales (verde de éxito, rojo de error, etc.) usa Radix Colors: https://www.radix-ui.com/colors
+12. Colores: usa siempre los tokens que ya existen en Paper (`--color-success-*`, `--color-danger-*`, `--color-primary`, etc.). No los cambies ni crees colores nuevos sin preguntarme. Radix Colors (https://www.radix-ui.com/colors) solo como referencia si hace falta un color que aún no tenga token.
 
 ## Rediseño (UI/UX)
 - Se trabaja en la rama `redesign`, no en `staging`.

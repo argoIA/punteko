@@ -17,8 +17,8 @@
   (`01-modelo-de-datos.md`).
 - Las reglas (R2, R3, R4) las aplica el dominio; el dashboard solo muestra
   el resultado y los errores en lenguaje claro.
-- Sellar y canjear es lo que más se hace: la app se abre ahí y el panel
-  queda en segundo plano.
+- Sellar y canjear es lo que más se hace: la app se abre en el panel y el
+  botón "Escanear" está siempre a mano.
 - Textos solo en español. Fechas y horas en hora de España (`Europe/Madrid`).
 
 ## Rutas
@@ -26,8 +26,8 @@
 |-------------------------------|-------------|--------|
 | `/login`                      | Formulario de email para pedir el código | No |
 | `/login/code`                 | Formulario para escribir el código recibido | No |
-| `/dashboard/scan`             | Pantalla inicial: elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
-| `/dashboard`                  | Pestaña "Hoy": resumen y actividad del día | Sí |
+| `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
+| `/dashboard/scan`             | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
@@ -38,7 +38,7 @@
   antes de tocar la BD y, sin ella, redirige a `/login`: las actions son
   endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
   barrera.
-- Con sesión, `/login` y `/login/code` redirigen a `/dashboard/scan`.
+- Con sesión, `/login` y `/login/code` redirigen a `/dashboard`.
 - Las rutas antiguas en español (`/entrar`, `/entrar/codigo`, `/panel`,
   `/panel/escanear`, `/panel/clientes`, `/panel/sellar/{pass_id}` y
   `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva,
@@ -56,7 +56,7 @@
    código", debajo "Lo enviamos a {email}", seis casillas (una por dígito)
    y el botón "Entrar". Mientras se comprueba, el
    botón muestra un candado que tiembla; si el código es correcto, el candado
-   se abre, se crea la sesión (cookies) y se pasa a `/dashboard/scan`; si no,
+   se abre, se crea la sesión (cookies) y se pasa a `/dashboard`; si no,
    el candado se sacude y vuelve "Entrar".
 
 - Título de la pestaña: "Entra en tu panel | Punteko" en `/login` e
@@ -95,17 +95,19 @@
   código de Punteko"; se copian a mano en Supabase.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
-- Botón "Salir" en la cabecera del panel: abre un diálogo "¿Quieres cerrar
-  la sesión?", el aviso "Tendrás que pedir un código nuevo para volver a
-  entrar", "Cerrar sesión" (rojo) y "Cancelar". Solo al confirmar se
-  cierra la sesión y se va a `/login`. "Cancelar", Esc o tocar fuera del
-  diálogo lo cierran sin cambiar nada.
+- "Cerrar sesión" (en el menú del avatar de la cabecera) abre un diálogo
+  "¿Quieres cerrar la sesión?", el aviso "Tendrás que pedir un código nuevo
+  para volver a entrar", "Cerrar sesión" (rojo) y "Cancelar" (con el foco al
+  abrirse). Solo al confirmar se cierra la sesión y se va a `/login`; mientras
+  se cierra, "Cerrar sesión" muestra el icono de carga y los dos botones
+  quedan desactivados. "Cancelar", Esc o tocar fuera del diálogo lo cierran
+  sin cambiar nada.
 
 ## App instalable
 - La web se puede añadir a la pantalla de inicio del móvil (PWA). Es la misma
   web y la misma cuenta, no una app aparte. La primera vez puede pedir entrar
   de nuevo.
-- Al abrirla desde el icono se ve `/dashboard/scan`, sin la barra del navegador.
+- Al abrirla desde el icono se ve `/dashboard`, sin la barra del navegador.
 - Nombre "Punteko", icono de Punteko y solo en vertical.
 - Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
   "Sellar" (`/dashboard/scan?action=stamp`) y "Canjear"
@@ -124,60 +126,77 @@
   recargar ni volver a elegir la acción.
 
 ## Panel: cabecera y pestañas
-- Cabecera común a `/dashboard` y `/dashboard/customers`: logo de Punteko, nombre del `business`,
-  botón principal "Escanear" (a `/dashboard/scan`) y "Salir".
-- Debajo, dos pestañas en forma de píldora (la activa, rellena): "Hoy"
+- Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
+  la pantalla: logo de Punteko a la izquierda; a la derecha, pegados al borde,
+  el botón principal "Escanear" (a `/dashboard/scan`) y el avatar del
+  `business` (sus iniciales sobre un degradado azul).
+- Al tocar el avatar se abre un menú con el nombre del `business`, el email
+  del dueño y "Cerrar sesión" (en rojo). Esc o tocar fuera lo cierran.
+- En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
+  fijo al hacer scroll, para tenerlo a mano con el pulgar.
+- Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
+- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
   (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
+- En pantallas grandes (1024 px o más), las pestañas van apiladas en una
+  columna a la izquierda, bajo el logo, para tenerlas pegadas al borde de la
+  pantalla táctil. Al cambiar de pestaña, el fondo blanco de la actual se
+  desliza en vertical hasta la nueva (sin movimiento si el sistema pide
+  reducir el movimiento).
 
-## Pestaña "Hoy" (`/dashboard`)
+## Pestaña "Resumen" (`/dashboard`)
+- Título "Resumen de hoy" y, debajo, la fecha de hoy en hora de España
+  (p. ej. "miércoles, 9 de diciembre").
+
 "Hoy" es desde las 00:00 hasta ahora, en hora de España. Se calcula al
 cargar la página; para ver datos nuevos se recarga.
 
 ### Resumen
-Cuatro cifras grandes:
+Cuatro tarjetas de métrica. Cada una tiene una etiqueta, una cifra grande y
+un detalle debajo:
 
-| Cifra | Cálculo |
-|-------|---------|
-| Sellos de hoy | `stamp` de pases de su `business` con `created_at` de hoy |
-| Canjes de hoy | `redemption` de pases de su `business` con `created_at` de hoy |
-| Clientes nuevos de hoy | `customer` de su `business` con `created_at` de hoy |
-| Listos para canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) |
+| Etiqueta | Cifra | Detalle |
+|----------|-------|---------|
+| Sellos dados | `stamp` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del sello más reciente de hoy |
+| Canjes | `redemption` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del canje más reciente de hoy |
+| Clientes nuevos | `customer` de su `business` con `created_at` de hoy | "Último: HH:MM" del alta más reciente de hoy |
+| Por canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) | "De {total de customer} clientes" |
 
-- Mientras cargan, las cifras y las listas muestran un esqueleto del mismo
+- Si una de las tres primeras no tiene nada hoy: cifra 0 y "Aún ninguno hoy".
+- Mientras cargan, las tarjetas y la tabla muestran un esqueleto del mismo
   tamaño, para que la página no salte al llegar los datos.
 
-### Actividad de hoy
-- Una lista con los sellos y los canjes de hoy, mezclados, del más reciente
-  al más antiguo. Cada fila:
-  - Sello: hora, `customer.name`, "+1 sello" y los sellos `"{stamp_count} / {N}"`
-    actuales de su pase.
-  - Canje: hora, `customer.name` y "Canjeó {reward.description}".
+### Actividad
+- Una tabla con los sellos, los canjes y las altas de hoy, mezclados, del más
+  reciente al más antiguo. Columnas: Hora, Acción y Cliente.
+  - Sello: icono gris, "Sello", `customer.name` y debajo
+    "Tarjeta {stamp_count}/{N}" con los sellos actuales de su pase.
+  - Canje: icono azul, "Canje", `customer.name` y debajo `reward.description`.
+  - Alta: icono verde, "Alta", `customer.name` y debajo `customer.email`.
 - Tocar una fila abre `/dashboard/pass/{pass_id}`.
-- Al lado (debajo en el móvil), los clientes nuevos de hoy (hora de alta y
-  `customer.name`). Si no hay: "Hoy aún no hay clientes nuevos".
-- Si no hay actividad: "Hoy aún no hay sellos ni canjes".
+- Si no hay actividad: "Aún no hay actividad hoy".
 
 ## Pestaña "Clientes" (`/dashboard/customers`)
 - Un buscador filtra por nombre o email (sin distinguir
   mayúsculas ni acentos).
-- Una fila por `customer` de su `business`, del más reciente al más antiguo:
+- Título "Clientes" y, debajo, el número total de clientes ("48 clientes",
+  "1 cliente").
+- Una tabla con una fila por `customer` de su `business`, del más reciente al
+  más antiguo:
 
-| Dato | Valor |
-|------|-------|
-| Cliente | `customer.name` |
-| Email | `customer.email` |
-| Promociones | "Sí" si `customer.marketing_consent_at` no es null; si no, "No" |
-| Sellos | `"{stamp_count} / {N}"` de su `pass` del programa por defecto |
-| Canjes | Número total de `redemption` de ese `pass` |
+| Columna | Valor |
+|---------|-------|
+| Cliente | `customer.name` y, debajo, `customer.email` (en el móvil y en escritorio) |
+| Promociones | Punto verde y "Acepta" si `customer.marketing_consent_at` no es null; si no, punto gris y "No acepta" |
+| Tarjeta | `"{stamp_count}/{N}"` de su `pass` del programa por defecto. Con la tarjeta completa, delante va un círculo azul con el icono de regalo |
+| Premios | Número total de `redemption` de ese `pass` |
 
 - Mientras cargan los clientes se ve un esqueleto con la misma forma y alto
   de fila que la tabla, para que la página no salte al llegar los datos.
-- En el móvil, el nombre y el email van juntos en la misma celda.
 
 - Tocar una fila abre `/dashboard/pass/{pass_id}`. Así se puede sellar o canjear
   también sin escanear (p. ej. si el QR no se lee).
-- Sin paginación: se muestran todos. Si no hay clientes: "Aún no tienes
-  clientes. Comparte el QR de `/unete/{slug}`".
+- Sin paginación: se muestran todos. Si no hay clientes, la tabla muestra
+  "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/dashboard/scan`)
 - Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
