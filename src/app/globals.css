@@ -36,6 +36,10 @@
   --color-danger-bg: #feebec;
   --color-danger: #e5484d;
   --color-danger-text: #ce2c31;
+  --color-danger-solid: #ce2c31;
+  --color-danger-hover: #b9272c;
+  --color-danger-pressed: #a52327;
+  --color-overlay: rgb(0 0 0 / 40%);
   --radius-field: 6px;
   --radius-control: 10px;
   --tracking-display: -0.03em;

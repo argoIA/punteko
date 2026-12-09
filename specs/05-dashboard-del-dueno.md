@@ -95,11 +95,13 @@
   código de Punteko"; se copian a mano en Supabase.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
-- Botón "Salir" en la cabecera del panel: abre un diálogo "¿Quieres cerrar
-  la sesión?", el aviso "Tendrás que pedir un código nuevo para volver a
-  entrar", "Cerrar sesión" (rojo) y "Cancelar". Solo al confirmar se
-  cierra la sesión y se va a `/login`. "Cancelar", Esc o tocar fuera del
-  diálogo lo cierran sin cambiar nada.
+- "Cerrar sesión" (en el menú del avatar de la cabecera) abre un diálogo
+  "¿Quieres cerrar la sesión?", el aviso "Tendrás que pedir un código nuevo
+  para volver a entrar", "Cerrar sesión" (rojo) y "Cancelar" (con el foco al
+  abrirse). Solo al confirmar se cierra la sesión y se va a `/login`; mientras
+  se cierra, "Cerrar sesión" muestra el icono de carga y los dos botones
+  quedan desactivados. "Cancelar", Esc o tocar fuera del diálogo lo cierran
+  sin cambiar nada.
 
 ## App instalable
 - La web se puede añadir a la pantalla de inicio del móvil (PWA). Es la misma
@@ -124,8 +126,15 @@
   recargar ni volver a elegir la acción.
 
 ## Panel: cabecera y pestañas
-- Cabecera común a `/dashboard` y `/dashboard/customers`: logo de Punteko, nombre del `business`,
-  botón principal "Escanear" (a `/dashboard/scan`) y "Salir".
+- Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
+  la pantalla: logo de Punteko a la izquierda; a la derecha, pegados al borde,
+  el botón principal "Escanear" (a `/dashboard/scan`) y el avatar del
+  `business` (sus iniciales sobre un degradado azul).
+- Al tocar el avatar se abre un menú con el nombre del `business`, el email
+  del dueño y "Cerrar sesión" (en rojo). Esc o tocar fuera lo cierran.
+- En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
+  fijo al hacer scroll, para tenerlo a mano con el pulgar.
+- Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
 - Debajo, dos pestañas en forma de píldora (la activa, rellena): "Hoy"
   (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
 

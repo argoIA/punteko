@@ -7,7 +7,11 @@ const VARIANTS = {
   secondary:
     "h-13 w-full px-6 text-base border-2 border-border-strong bg-bg text-text enabled:hover:bg-surface-hover enabled:active:bg-surface-active",
   ghost: "h-11 px-3 text-sm text-text enabled:hover:bg-surface-hover enabled:active:bg-surface-active",
+  danger:
+    "h-13 w-full px-6 text-base bg-danger-solid text-on-primary enabled:hover:bg-danger-hover enabled:active:bg-danger-pressed",
 };
+
+const ON_COLOR_VARIANTS = new Set<keyof typeof VARIANTS>(["primary", "danger"]);
 
 type ButtonProps = ComponentProps<"button"> & {
   variant?: keyof typeof VARIANTS;
@@ -28,7 +32,7 @@ export function Button({
   children,
   ...buttonProps
 }: ButtonProps) {
-  const pendingContent = pendingIcon ?? <StampLoader tone={variant === "primary" ? "onPrimary" : "default"} />;
+  const pendingContent = pendingIcon ?? <StampLoader tone={ON_COLOR_VARIANTS.has(variant) ? "onPrimary" : "default"} />;
 
   return (
     <button
