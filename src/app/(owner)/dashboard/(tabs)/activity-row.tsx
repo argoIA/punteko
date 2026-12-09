@@ -17,7 +17,7 @@ export function ActivityRow({ entry }: ActivityRowProps) {
       <td className={tableCellClass}>
         <ActivityKind kind={entry.kind} />
       </td>
-      <td className={`${tableCellClass} w-full max-w-0`}>
+      <td className={tableCellClass}>
         <p className="truncate font-medium text-text">{entry.customerName}</p>
         <p className="truncate text-text-muted">
           <ActivityDetail entry={entry} />

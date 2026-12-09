@@ -14,7 +14,7 @@ type TableProps = {
 export function Table({ caption, columns, children }: TableProps) {
   return (
     <div className="overflow-hidden rounded-control border border-surface bg-bg">
-      <table className="w-full text-left text-sm">
+      <table className="w-full table-fixed text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-surface">
           <tr>

@@ -1,35 +1,36 @@
-import { CustomersTableFrame } from "./customers-table-frame";
+import { tableCellClass } from "@/components/table-cell-class";
+import { CustomersTable } from "./customers-table";
 
 const SKELETON_ROWS = 6;
-const placeholderClass = "rounded bg-neutral-100 text-transparent";
+const barClass = "block animate-pulse rounded-field bg-surface";
 
 export function CustomersTableSkeleton() {
   return (
-    <CustomersTableFrame>
-      {Array.from({ length: SKELETON_ROWS }, (_, row) => (
-        <tr key={row} aria-hidden="true" className="animate-pulse">
-          <td className="w-full max-w-0 px-3 py-3 md:w-auto md:max-w-48 md:px-4">
-            <p className="truncate font-medium">
-              <span className={placeholderClass}>Nombre Apellido</span>
-            </p>
-            <p className="truncate md:hidden">
-              <span className={placeholderClass}>nombre@correo.es</span>
-            </p>
-          </td>
-          <td className="hidden px-3 py-3 md:px-4 md:table-cell">
-            <span className={placeholderClass}>nombre.apellido@correo.es</span>
-          </td>
-          <td className="px-3 py-3 md:px-4">
-            <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${placeholderClass}`}>No</span>
-          </td>
-          <td className="px-3 py-3 md:px-4 text-right whitespace-nowrap tabular-nums">
-            <span className={placeholderClass}>0 / 0</span>
-          </td>
-          <td className="px-3 py-3 md:px-4 text-right tabular-nums">
-            <span className={placeholderClass}>0</span>
-          </td>
-        </tr>
-      ))}
-    </CustomersTableFrame>
+    <>
+      <p aria-hidden="true" className="mt-1 h-5" />
+      <div className="mt-6">
+        <CustomersTable>
+          {Array.from({ length: SKELETON_ROWS }, (_, row) => (
+            <tr key={row} aria-hidden="true">
+              <td className={tableCellClass}>
+                <span className="flex h-10 flex-col justify-center gap-3">
+                  <span className={`${barClass} h-3.5 w-22`} />
+                  <span className={`${barClass} h-3.5 w-26`} />
+                </span>
+              </td>
+              <td className={tableCellClass}>
+                <span className={`${barClass} h-3 w-13`} />
+              </td>
+              <td className={tableCellClass}>
+                <span className={`${barClass} ml-auto h-3.5 w-10`} />
+              </td>
+              <td className={tableCellClass}>
+                <span className={`${barClass} ml-auto h-3.5 w-3`} />
+              </td>
+            </tr>
+          ))}
+        </CustomersTable>
+      </div>
+    </>
   );
 }

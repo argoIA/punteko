@@ -178,24 +178,25 @@ un detalle debajo:
 ## Pestaña "Clientes" (`/dashboard/customers`)
 - Un buscador filtra por nombre o email (sin distinguir
   mayúsculas ni acentos).
-- Una fila por `customer` de su `business`, del más reciente al más antiguo:
+- Título "Clientes" y, debajo, el número total de clientes ("48 clientes",
+  "1 cliente").
+- Una tabla con una fila por `customer` de su `business`, del más reciente al
+  más antiguo:
 
-| Dato | Valor |
-|------|-------|
-| Cliente | `customer.name` |
-| Email | `customer.email` |
-| Promociones | "Sí" si `customer.marketing_consent_at` no es null; si no, "No" |
-| Sellos | `"{stamp_count} / {N}"` de su `pass` del programa por defecto |
-| Canjes | Número total de `redemption` de ese `pass` |
+| Columna | Valor |
+|---------|-------|
+| Cliente | `customer.name` y, debajo, `customer.email` (en el móvil y en escritorio) |
+| Promociones | Punto verde y "Acepta" si `customer.marketing_consent_at` no es null; si no, punto gris y "No acepta" |
+| Tarjeta | `"{stamp_count}/{N}"` de su `pass` del programa por defecto. Con la tarjeta completa, delante va un círculo azul con el icono de regalo |
+| Premios | Número total de `redemption` de ese `pass` |
 
 - Mientras cargan los clientes se ve un esqueleto con la misma forma y alto
   de fila que la tabla, para que la página no salte al llegar los datos.
-- En el móvil, el nombre y el email van juntos en la misma celda.
 
 - Tocar una fila abre `/dashboard/pass/{pass_id}`. Así se puede sellar o canjear
   también sin escanear (p. ej. si el QR no se lee).
-- Sin paginación: se muestran todos. Si no hay clientes: "Aún no tienes
-  clientes. Comparte el QR de `/unete/{slug}`".
+- Sin paginación: se muestran todos. Si no hay clientes, la tabla muestra
+  "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/dashboard/scan`)
 - Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
