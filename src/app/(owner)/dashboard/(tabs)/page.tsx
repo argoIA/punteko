@@ -15,7 +15,13 @@ export default function TodayPage() {
     <main className="w-full px-5 py-8">
       <hgroup className="flex flex-col gap-1">
         <h1 className="font-display text-[32px] leading-9 font-semibold tracking-display text-text">Resumen de hoy</h1>
-        <Suspense fallback={<p className="h-5" />}>
+        <Suspense
+          fallback={
+            <span aria-hidden="true" className="flex h-5 items-center">
+              <span className="h-3.5 w-36 animate-pulse rounded-field bg-surface" />
+            </span>
+          }
+        >
           <TodayDate />
         </Suspense>
       </hgroup>

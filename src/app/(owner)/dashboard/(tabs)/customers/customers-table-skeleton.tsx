@@ -7,7 +7,9 @@ const barClass = "block animate-pulse rounded-field bg-surface";
 export function CustomersTableSkeleton() {
   return (
     <>
-      <p aria-hidden="true" className="mt-1 h-5" />
+      <span aria-hidden="true" className="mt-1 flex h-5 items-center">
+        <span className={`${barClass} h-3.5 w-20`} />
+      </span>
       <div className="mt-6">
         <CustomersTable>
           {Array.from({ length: SKELETON_ROWS }, (_, row) => (
