@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireEnv } from "@/lib/env";
 
 const LOGIN_PATH = "/login";
-const HOME_PATH = "/dashboard/scan";
+const HOME_PATH = "/dashboard";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
