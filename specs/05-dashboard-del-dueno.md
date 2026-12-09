@@ -151,28 +151,29 @@
 cargar la página; para ver datos nuevos se recarga.
 
 ### Resumen
-Cuatro cifras grandes:
+Cuatro tarjetas de métrica. Cada una tiene una etiqueta, una cifra grande y
+un detalle debajo:
 
-| Cifra | Cálculo |
-|-------|---------|
-| Sellos de hoy | `stamp` de pases de su `business` con `created_at` de hoy |
-| Canjes de hoy | `redemption` de pases de su `business` con `created_at` de hoy |
-| Clientes nuevos de hoy | `customer` de su `business` con `created_at` de hoy |
-| Listos para canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) |
+| Etiqueta | Cifra | Detalle |
+|----------|-------|---------|
+| Sellos dados | `stamp` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del sello más reciente de hoy |
+| Canjes | `redemption` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del canje más reciente de hoy |
+| Clientes nuevos | `customer` de su `business` con `created_at` de hoy | "Último: HH:MM" del alta más reciente de hoy |
+| Por canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) | "De {total de customer} clientes" |
 
-- Mientras cargan, las cifras y las listas muestran un esqueleto del mismo
+- Si una de las tres primeras no tiene nada hoy: cifra 0 y "Aún ninguno hoy".
+- Mientras cargan, las tarjetas y la tabla muestran un esqueleto del mismo
   tamaño, para que la página no salte al llegar los datos.
 
-### Actividad de hoy
-- Una lista con los sellos y los canjes de hoy, mezclados, del más reciente
-  al más antiguo. Cada fila:
-  - Sello: hora, `customer.name`, "+1 sello" y los sellos `"{stamp_count} / {N}"`
-    actuales de su pase.
-  - Canje: hora, `customer.name` y "Canjeó {reward.description}".
+### Actividad
+- Una tabla con los sellos, los canjes y las altas de hoy, mezclados, del más
+  reciente al más antiguo. Columnas: Hora, Acción y Cliente.
+  - Sello: icono gris, "Sello", `customer.name` y debajo
+    "Tarjeta {stamp_count}/{N}" con los sellos actuales de su pase.
+  - Canje: icono azul, "Canje", `customer.name` y debajo `reward.description`.
+  - Alta: icono verde, "Alta", `customer.name` y debajo `customer.email`.
 - Tocar una fila abre `/dashboard/pass/{pass_id}`.
-- Al lado (debajo en el móvil), los clientes nuevos de hoy (hora de alta y
-  `customer.name`). Si no hay: "Hoy aún no hay clientes nuevos".
-- Si no hay actividad: "Hoy aún no hay sellos ni canjes".
+- Si no hay actividad: "Aún no hay actividad hoy".
 
 ## Pestaña "Clientes" (`/dashboard/customers`)
 - Un buscador filtra por nombre o email (sin distinguir

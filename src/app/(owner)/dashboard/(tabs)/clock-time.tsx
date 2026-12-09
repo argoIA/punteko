@@ -9,5 +9,9 @@ type ClockTimeProps = {
 };
 
 export function ClockTime({ at }: ClockTimeProps) {
-  return <time dateTime={at.toISOString()}>{timeFormat.format(at)}</time>;
+  return (
+    <time dateTime={at.toISOString()} className="font-mono">
+      {timeFormat.format(at)}
+    </time>
+  );
 }

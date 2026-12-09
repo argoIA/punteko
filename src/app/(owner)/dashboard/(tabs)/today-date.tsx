@@ -12,7 +12,7 @@ export async function TodayDate() {
   const now = new Date();
 
   return (
-    <time dateTime={now.toISOString()} className="text-sm text-neutral-500">
+    <time dateTime={now.toISOString()} className="text-sm text-text-muted">
       {dateFormat.format(now)}
     </time>
   );
