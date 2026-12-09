@@ -17,8 +17,8 @@
   (`01-modelo-de-datos.md`).
 - Las reglas (R2, R3, R4) las aplica el dominio; el dashboard solo muestra
   el resultado y los errores en lenguaje claro.
-- Sellar y canjear es lo que más se hace: la app se abre ahí y el panel
-  queda en segundo plano.
+- Sellar y canjear es lo que más se hace: la app se abre en el panel y el
+  botón "Escanear" está siempre a mano.
 - Textos solo en español. Fechas y horas en hora de España (`Europe/Madrid`).
 
 ## Rutas
@@ -26,8 +26,8 @@
 |-------------------------------|-------------|--------|
 | `/login`                      | Formulario de email para pedir el código | No |
 | `/login/code`                 | Formulario para escribir el código recibido | No |
-| `/dashboard/scan`             | Pantalla inicial: elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
-| `/dashboard`                  | Pestaña "Resumen": resumen y actividad del día | Sí |
+| `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
+| `/dashboard/scan`             | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
@@ -38,7 +38,7 @@
   antes de tocar la BD y, sin ella, redirige a `/login`: las actions son
   endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
   barrera.
-- Con sesión, `/login` y `/login/code` redirigen a `/dashboard/scan`.
+- Con sesión, `/login` y `/login/code` redirigen a `/dashboard`.
 - Las rutas antiguas en español (`/entrar`, `/entrar/codigo`, `/panel`,
   `/panel/escanear`, `/panel/clientes`, `/panel/sellar/{pass_id}` y
   `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva,
@@ -56,7 +56,7 @@
    código", debajo "Lo enviamos a {email}", seis casillas (una por dígito)
    y el botón "Entrar". Mientras se comprueba, el
    botón muestra un candado que tiembla; si el código es correcto, el candado
-   se abre, se crea la sesión (cookies) y se pasa a `/dashboard/scan`; si no,
+   se abre, se crea la sesión (cookies) y se pasa a `/dashboard`; si no,
    el candado se sacude y vuelve "Entrar".
 
 - Título de la pestaña: "Entra en tu panel | Punteko" en `/login` e
@@ -107,7 +107,7 @@
 - La web se puede añadir a la pantalla de inicio del móvil (PWA). Es la misma
   web y la misma cuenta, no una app aparte. La primera vez puede pedir entrar
   de nuevo.
-- Al abrirla desde el icono se ve `/dashboard/scan`, sin la barra del navegador.
+- Al abrirla desde el icono se ve `/dashboard`, sin la barra del navegador.
 - Nombre "Punteko", icono de Punteko y solo en vertical.
 - Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
   "Sellar" (`/dashboard/scan?action=stamp`) y "Canjear"
