@@ -16,9 +16,16 @@ export default function TabsLayout({ children }: LayoutProps<"/dashboard">) {
           </Suspense>
         </div>
       </Header>
-      <div className="mx-auto w-full max-w-280 py-6 pb-24 md:pb-0">
-        <PanelTabs />
-        {children}
+      <div className="grid w-full py-6 pb-24 md:pb-0 lg:grid-cols-[minmax(11.25rem,1fr)_minmax(0,70rem)_minmax(11.25rem,1fr)] lg:[grid-template-areas:'left_main_right']">
+        <div className="hidden pt-8 pl-5 lg:block lg:[grid-area:left]">
+          <PanelTabs orientation="vertical" />
+        </div>
+        <div className="min-w-0 lg:[grid-area:main]">
+          <div className="px-5 lg:hidden">
+            <PanelTabs />
+          </div>
+          {children}
+        </div>
       </div>
       <ScanFab />
     </>

@@ -137,6 +137,11 @@
 - Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
 - Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
   (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
+- En pantallas grandes (1024 px o más), las pestañas van apiladas en una
+  columna a la izquierda, bajo el logo, para tenerlas pegadas al borde de la
+  pantalla táctil. Al cambiar de pestaña, el fondo blanco de la actual se
+  desliza en vertical hasta la nueva (sin movimiento si el sistema pide
+  reducir el movimiento).
 
 ## Pestaña "Resumen" (`/dashboard`)
 - Título "Resumen de hoy" y, debajo, la fecha de hoy en hora de España

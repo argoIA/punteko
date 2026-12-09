@@ -9,18 +9,21 @@ const tabs = [
   { href: "/dashboard/customers", label: "Clientes" },
 ] as const;
 
-export function PanelTabs() {
+type PanelTabsProps = {
+  orientation?: "horizontal" | "vertical";
+};
+
+export function PanelTabs({ orientation = "horizontal" }: PanelTabsProps) {
   const pathname = usePathname();
+  const currentIndex = tabs.findIndex(({ href }) => href === pathname);
 
   return (
-    <div className="px-5">
-      <TabBar label="Secciones del panel">
-        {tabs.map(({ href, label }) => (
-          <Tab key={href} href={href} isCurrent={pathname === href}>
-            {label}
-          </Tab>
-        ))}
-      </TabBar>
-    </div>
+    <TabBar label="Secciones del panel" orientation={orientation} currentIndex={currentIndex}>
+      {tabs.map(({ href, label }) => (
+        <Tab key={href} href={href} isCurrent={pathname === href} hasOwnBackground={orientation === "horizontal"}>
+          {label}
+        </Tab>
+      ))}
+    </TabBar>
   );
 }
