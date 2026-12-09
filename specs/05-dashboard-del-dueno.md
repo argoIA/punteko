@@ -27,7 +27,7 @@
 | `/login`                      | Formulario de email para pedir el código | No |
 | `/login/code`                 | Formulario para escribir el código recibido | No |
 | `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
-| `/dashboard/scan`             | Elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
+| `/dashboard/scan`             | Leer el QR del pase con la cámara y abrir Sellar o Canjear | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
@@ -41,9 +41,10 @@
 - Con sesión, `/login` y `/login/code` redirigen a `/dashboard`.
 - Las rutas antiguas en español (`/entrar`, `/entrar/codigo`, `/panel`,
   `/panel/escanear`, `/panel/clientes`, `/panel/sellar/{pass_id}` y
-  `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva,
-  incluidos los atajos `?accion=sellar` y `?accion=canjear`, para no romper la
-  app ya instalada en los móviles de los dueños.
+  `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva
+  (los atajos antiguos `?accion=sellar` y `?accion=canjear` van a
+  `/dashboard/scan`), para no romper la app ya instalada en los móviles de los
+  dueños.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
@@ -109,9 +110,8 @@
   de nuevo.
 - Al abrirla desde el icono se ve `/dashboard`, sin la barra del navegador.
 - Nombre "Punteko", icono de Punteko y solo en vertical.
-- Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
-  "Sellar" (`/dashboard/scan?action=stamp`) y "Canjear"
-  (`/dashboard/scan?action=redeem`).
+- Al mantener pulsado el icono (donde el móvil lo permita) aparece el atajo
+  "Escanear" (`/dashboard/scan`).
 - El contenido respeta la muesca y la barra de inicio del móvil: nada queda
   tapado ni se sale de la pantalla.
 - La barra de estado del móvil usa el color de fondo de la app.
@@ -122,8 +122,7 @@
 ### Cámara en la app instalada
 - Mientras la cámara está abierta, la pantalla no se apaga sola.
 - Si el dueño sale de la app (o se bloquea el móvil) con la cámara abierta,
-  la cámara se cierra; al volver, se reabre sola en el mismo modo, sin
-  recargar ni volver a elegir la acción.
+  la cámara se cierra; al volver, se reabre sola, sin recargar.
 
 ## Panel: cabecera y pestañas
 - Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
@@ -199,22 +198,20 @@ un detalle debajo:
   "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
 ## Escanear (`/dashboard/scan`)
-- Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
-  acción antes de escanear porque ve en el Wallet del cliente si la tarjeta
-  está completa. Arriba, "Volver al panel" (a `/dashboard`).
-- Al elegir, se abre la cámara trasera del móvil en ese modo
-  (`/dashboard/scan?action=stamp` o `?action=redeem`) y lee QR de forma
-  continua. Arriba se ve la acción elegida y el botón "Cambiar acción", que
-  vuelve a los dos botones.
+- Se abre directamente la cámara trasera del móvil, que lee QR de forma
+  continua. No hay que elegir antes entre sellar y canjear: lo decide el pase.
+  Arriba, el título "Escanear" y "Volver al panel" (a `/dashboard`).
 - Al leer un QR se muestra "Buscando tarjeta…" hasta abrir la tarjeta o dar el
-  error:
+  error. Los errores se muestran y se sigue escaneando:
   - Si su contenido no es un uuid → "Este QR no es una tarjeta de
-    {business.name}" y se sigue escaneando.
-  - Si el modo es canjear y al pase le faltan sellos → "{customer.name}
-    todavía no tiene los sellos suficientes para canjear el premio" y se
-    sigue escaneando.
-  - En los demás casos → se va a `/dashboard/stamp/{uuid}` o a
-    `/dashboard/redeem/{uuid}`, según el modo.
+    {business.name}".
+  - Si el pase no existe o no es de su `business` → "Esta tarjeta no es de tu
+    negocio".
+  - Si el pase no está completo y tiene un sello de hace menos de 60 min (R2)
+    → "Ya sellaste a {customer.name} hace {minutos} min".
+- Si no hay error, `pass.scannedAction(now)` decide a dónde ir: pase completo
+  (`stamp_count >= N`) → `/dashboard/redeem/{uuid}`; si no →
+  `/dashboard/stamp/{uuid}`.
 - Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
   las tarjetas. Actívala en los ajustes del móvil", y el botón
   "Buscar en clientes" (a `/dashboard/customers`) como alternativa.
@@ -239,8 +236,7 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
   servidor, se guarda y se lanza W5. Mientras se envía, se muestra arriba
   "Sellando tarjeta…", el botón queda desactivado (evita el doble toque) y no
   se puede cancelar.
-- Debajo, "Cancelar sellado": vuelve a la cámara en modo sellar sin cambiar
-  nada.
+- Debajo, "Cancelar sellado": vuelve a la cámara sin cambiar nada.
 
 | Resultado | Mensaje | Acción ofrecida |
 |-----------|---------|-----------------|
@@ -258,8 +254,7 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
   y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
   aviso. Mientras se envía, se muestra arriba "Canjeando tarjeta…", el botón
   queda desactivado y no se puede cancelar.
-- Debajo, "Cancelar canje": vuelve a la cámara en modo canjear sin cambiar
-  nada.
+- Debajo, "Cancelar canje": vuelve a la cámara sin cambiar nada.
 
 | Resultado | Mensaje | Acción ofrecida |
 |-----------|---------|-----------------|
@@ -269,9 +264,8 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 
 ### Tras sellar o canjear
 - La pantalla muestra el resultado y el estado actualizado del pase.
-- Botón principal "Escanear siguiente": vuelve a la cámara en el mismo modo
-  (`/dashboard/scan?action=stamp` o `?action=redeem`), sin volver a
-  elegir la acción. Botón secundario "Volver al panel" (a `/dashboard`).
+- Botón principal "Escanear siguiente": vuelve a la cámara
+  (`/dashboard/scan`). Botón secundario "Volver al panel" (a `/dashboard`).
 - Si la tabla ofrece una acción, es el botón principal y "Escanear siguiente"
   pasa a ser el secundario.
 - Si falla la actualización en Apple o Google (W5), se muestra el resultado

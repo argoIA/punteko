@@ -1,26 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { BackIcon } from "@/components/back-icon";
 import { ErrorNotice } from "@/components/error-notice";
 import { PendingNotice } from "@/components/pending-notice";
 import { openScannedPass } from "./actions";
 import { CameraError } from "./camera-error";
-import { SCAN_ACTIONS, type ScanAction } from "./scan-action";
 import { ScanFrame } from "./scan-frame";
 import { useQrScanner } from "./use-qr-scanner";
 import { useWakeLock } from "./use-wake-lock";
 
-type ScannerProps = {
-  action: ScanAction;
-};
-
-export function Scanner({ action }: ScannerProps) {
+export function Scanner() {
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const { video, isCameraBlocked } = useQrScanner((content) =>
-    startTransition(async () => setError(await openScannedPass(action, content))),
+    startTransition(async () => {
+      const result = await openScannedPass(content);
+      if (result.kind === "valid") {
+        router.push(result.href);
+        return;
+      }
+      setError(result.message);
+    }),
   );
   useWakeLock(!isCameraBlocked);
 
@@ -32,13 +36,13 @@ export function Scanner({ action }: ScannerProps) {
     <main className="fixed inset-0 flex flex-col bg-neutral-900 pt-[env(safe-area-inset-top)] pr-[calc(1.25rem+env(safe-area-inset-right))] pb-[calc(1.75rem+env(safe-area-inset-bottom))] pl-[calc(1.25rem+env(safe-area-inset-left))] text-white">
       <video ref={video} muted playsInline className="absolute inset-0 size-full object-cover" />
       <div className="relative flex items-center justify-between pt-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-shadow-md">{SCAN_ACTIONS[action]}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-shadow-md">Escanear</h1>
         <Link
-          href="/dashboard/scan"
+          href="/dashboard"
           className="flex h-12 items-center gap-1 rounded-lg border border-white/25 bg-black/30 pr-4 pl-2.5 text-sm font-semibold inset-shadow-2xs inset-shadow-white/20 backdrop-blur-xl"
         >
           <BackIcon className="size-5" />
-          Cambiar acción
+          Volver al panel
         </Link>
       </div>
       <div className="relative flex flex-1 items-center justify-center">

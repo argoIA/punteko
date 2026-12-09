@@ -37,7 +37,6 @@ async function StampConfirmation({ params }: Pick<StampPageProps, "params">) {
         confirmLabel="Confirmar"
         pendingLabel="Sellando tarjeta…"
         cancelLabel="Cancelar sellado"
-        scanHref="/dashboard/scan?action=stamp"
       >
         <h1 className="text-3xl font-semibold tracking-tight">{customerName}</h1>
         <p className="mt-1.5 text-lg text-neutral-600">

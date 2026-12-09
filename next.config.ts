@@ -18,18 +18,6 @@ const nextConfig: NextConfig = {
   redirects: async () => [
     { source: "/entrar", destination: "/login", permanent: true },
     { source: "/entrar/codigo", destination: "/login/code", permanent: true },
-    {
-      source: "/panel/escanear",
-      has: [{ type: "query", key: "accion", value: "sellar" }],
-      destination: "/dashboard/scan?action=stamp",
-      permanent: true,
-    },
-    {
-      source: "/panel/escanear",
-      has: [{ type: "query", key: "accion", value: "canjear" }],
-      destination: "/dashboard/scan?action=redeem",
-      permanent: true,
-    },
     { source: "/panel/escanear", destination: "/dashboard/scan", permanent: true },
     { source: "/panel/clientes", destination: "/dashboard/customers", permanent: true },
     { source: "/panel/sellar/:passId", destination: "/dashboard/stamp/:passId", permanent: true },

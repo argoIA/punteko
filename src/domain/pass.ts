@@ -5,13 +5,18 @@ const MS_PER_MINUTE = 60 * 1000;
 
 export class StampCooldownError extends Error {
   readonly minutesRemaining: number;
+  readonly minutesSinceLastStamp: number;
 
-  constructor(minutesRemaining: number) {
+  constructor(cooldownRemainingMs: number) {
+    const minutesRemaining = Math.ceil(cooldownRemainingMs / MS_PER_MINUTE);
     super(`Stamp cooldown active: ${minutesRemaining} min remaining`);
     this.name = "StampCooldownError";
     this.minutesRemaining = minutesRemaining;
+    this.minutesSinceLastStamp = Math.floor((STAMP_COOLDOWN_MS - cooldownRemainingMs) / MS_PER_MINUTE);
   }
 }
+
+export type ScannedAction = "stamp" | "redeem";
 
 export class PassFullError extends Error {
   constructor() {
@@ -72,16 +77,21 @@ export class Pass {
     return this.#stampCount >= this.stampsRequired;
   }
 
+  scannedAction(now: Date): ScannedAction {
+    if (this.isFull) {
+      return "redeem";
+    }
+
+    this.#ensureCooldownIsOver(now);
+    return "stamp";
+  }
+
   addStamp(now: Date): void {
     if (this.isFull) {
       throw new PassFullError();
     }
 
-    const cooldownRemainingMs = this.#cooldownRemainingMs(now);
-    if (cooldownRemainingMs > 0) {
-      throw new StampCooldownError(Math.ceil(cooldownRemainingMs / MS_PER_MINUTE));
-    }
-
+    this.#ensureCooldownIsOver(now);
     this.#stampCount += 1;
     this.#lastStampAt = now;
   }
@@ -96,6 +106,13 @@ export class Pass {
     }
 
     this.#stampCount = 0;
+  }
+
+  #ensureCooldownIsOver(now: Date): void {
+    const cooldownRemainingMs = this.#cooldownRemainingMs(now);
+    if (cooldownRemainingMs > 0) {
+      throw new StampCooldownError(cooldownRemainingMs);
+    }
   }
 
   #cooldownRemainingMs(now: Date): number {

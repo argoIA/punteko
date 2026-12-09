@@ -7,13 +7,13 @@ import { PendingNotice } from "./pending-notice";
 import type { PassResult } from "./pass-result";
 import { PassResultActions } from "./pass-result-actions";
 import { PassResultMessage } from "./pass-result-message";
+import { SCAN_HREF } from "./scan-href";
 
 type PassActionFormProps = {
   action: () => Promise<PassResult>;
   confirmLabel: string;
   pendingLabel: string;
   cancelLabel: string;
-  scanHref: string;
   children: ReactNode;
 };
 
@@ -22,7 +22,6 @@ export function PassActionForm({
   confirmLabel,
   pendingLabel,
   cancelLabel,
-  scanHref,
   children,
 }: PassActionFormProps) {
   const [result, formAction, isPending] = useActionState<PassResult | null>(action, null);
@@ -37,12 +36,12 @@ export function PassActionForm({
       </div>
       <div className="flex flex-col gap-3">
         {result ? (
-          <PassResultActions result={result} scanHref={scanHref} isPending={isPending} />
+          <PassResultActions result={result} isPending={isPending} />
         ) : (
           <>
             <BigSubmitButton label={confirmLabel} isPending={isPending} />
             <div className={isPending ? "invisible" : undefined}>
-              <BigLink href={scanHref} variant="secondary" label={cancelLabel} />
+              <BigLink href={SCAN_HREF} variant="secondary" label={cancelLabel} />
             </div>
           </>
         )}
