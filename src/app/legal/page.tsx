@@ -3,7 +3,7 @@ import { LegalNoticeSection } from "./legal-notice-section";
 import { PrivacySections } from "./privacy-sections";
 
 export const metadata: Metadata = {
-  title: "Aviso legal y privacidad · Punteko",
+  title: "Aviso legal y privacidad | Punteko",
 };
 
 export default function LegalPage() {

@@ -1,18 +1,17 @@
 export type PassResult = {
-  kind: "done" | "full" | "error";
+  variant: "success" | "reward" | "danger";
   title: string;
-  customer: string;
   detail: string;
+  stamps?: { count: number; required: number };
   offer?: { label: string; href: string };
   canRetry?: boolean;
 };
 
-export function changedPassResult(customer: string): PassResult {
+export function changedPassResult(title: string): PassResult {
   return {
-    kind: "error",
-    title: "La tarjeta ha cambiado mientras tanto",
-    customer,
-    detail: "Vuelve a intentarlo",
+    variant: "danger",
+    title,
+    detail: "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo.",
     canRetry: true,
   };
 }

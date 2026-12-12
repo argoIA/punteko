@@ -3,8 +3,8 @@
 import { useActionState } from "react";
 import { CheckboxField } from "@/components/checkbox-field";
 import { Field } from "@/components/field";
-import { Spinner } from "@/components/spinner";
 import { register, type RegistrationFormState } from "./actions";
+import { Button } from "@/components/button";
 
 const initialState: RegistrationFormState = {
   values: {
@@ -93,21 +93,15 @@ export function RegistrationForm({ slug, businessName, buttonColor }: Registrati
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
-        disabled={isPending}
+        pendingLabel="Uniéndote…"
+        variant="primary"
+        isPending={isPending}
         style={{ backgroundColor: buttonColor }}
-        className="flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold tracking-wider text-white uppercase"
       >
-        {isPending ? (
-          <>
-            <Spinner />
-            <span className="sr-only">Uniéndote…</span>
-          </>
-        ) : (
-          "Unirme"
-        )}
-      </button>
+        Unirme
+      </Button>
     </form>
   );
 }

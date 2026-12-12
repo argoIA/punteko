@@ -9,29 +9,38 @@ type PassRow = {
   program: { id: string; stamps_required: number };
 };
 
+export type TodayCount = {
+  count: number;
+  lastAt: Date | null;
+};
+
 export type TodaySummary = {
-  stampsToday: number;
-  redemptionsToday: number;
-  newCustomersToday: number;
+  stamps: TodayCount;
+  redemptions: TodayCount;
+  newCustomers: TodayCount;
   readyToRedeem: number;
+  totalCustomers: number;
 };
 
 export async function getTodaySummary(): Promise<TodaySummary> {
   const supabase = await createOwnerClient();
   const startOfToday = startOfTodayInMadrid(new Date()).toISOString();
-  const countSinceStartOfToday = async (table: "stamp" | "redemption" | "customer") => {
-    const { count } = await supabase
+  const countSinceStartOfToday = async (table: "stamp" | "redemption" | "customer"): Promise<TodayCount> => {
+    const { data } = await supabase
       .from(table)
-      .select("id", { count: "exact", head: true })
+      .select("created_at")
       .gte("created_at", startOfToday)
+      .order("created_at", { ascending: false })
+      .returns<{ created_at: string }[]>()
       .throwOnError();
-    return count ?? 0;
+    return { count: data.length, lastAt: data[0] ? new Date(data[0].created_at) : null };
   };
 
-  const [stampsToday, redemptionsToday, newCustomersToday, { data: passes }] = await Promise.all([
+  const [stamps, redemptions, newCustomers, { count: totalCustomers }, { data: passes }] = await Promise.all([
     countSinceStartOfToday("stamp"),
     countSinceStartOfToday("redemption"),
     countSinceStartOfToday("customer"),
+    supabase.from("customer").select("id", { count: "exact", head: true }).throwOnError(),
     supabase
       .from("pass")
       .select("id, stamp_count, last_stamp_at, program!inner(id, stamps_required)")
@@ -51,5 +60,11 @@ export async function getTodaySummary(): Promise<TodaySummary> {
       }).isFull,
   );
 
-  return { stampsToday, redemptionsToday, newCustomersToday, readyToRedeem: fullPasses.length };
+  return {
+    stamps,
+    redemptions,
+    newCustomers,
+    readyToRedeem: fullPasses.length,
+    totalCustomers: totalCustomers ?? 0,
+  };
 }

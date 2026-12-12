@@ -187,3 +187,35 @@ describe("Pass.redeem", () => {
     expect(() => pass.redeem(reward)).toThrow(NotEnoughStampsError);
   });
 });
+
+describe("Pass.scannedAction", () => {
+  it("R2: leads to stamp when the pass has room and no recent stamp", () => {
+    const pass = buildPass(3, at("10:00:00"));
+
+    expect(pass.scannedAction(at("11:00:00"))).toBe("stamp");
+  });
+
+  it("R3: leads to redeem when the pass is full", () => {
+    const pass = buildPass(STAMPS_REQUIRED, at("10:00:00"));
+
+    expect(pass.scannedAction(at("10:05:00"))).toBe("redeem");
+  });
+
+  it("R2: reports the cooldown when the pass was stamped within 60 min", () => {
+    const pass = buildPass(3, at("10:00:00"));
+
+    const error = captureError(() => pass.scannedAction(at("10:12:30")));
+
+    expect(error).toBeInstanceOf(StampCooldownError);
+    expect((error as StampCooldownError).minutesSinceLastStamp).toBe(12);
+  });
+
+  it("R2: scanning leaves the pass unchanged", () => {
+    const pass = buildPass(3, at("10:00:00"));
+
+    pass.scannedAction(at("11:00:00"));
+
+    expect(pass.stampCount).toBe(3);
+    expect(pass.lastStampAt).toEqual(at("10:00:00"));
+  });
+});

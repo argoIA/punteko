@@ -77,9 +77,15 @@ trata como un cliente que ya existe (paso 3).
   `/api/wallet/apple/{pass_id}` y `/api/wallet/google/{pass_id}` (ver
   `04-pases-de-wallet.md`).
 - Al tocar uno de los dos botones, ambos se sustituyen por un spinner con
-  "Preparando tu tarjeta…" y se ignoran más toques: el pase tarda unos segundos
-  en abrirse. Los botones vuelven si el cliente regresa a la página (p. ej.,
-  atrás desde Google) o pasados 15 segundos, para poder reintentar.
+  "Preparando tu tarjeta…" y se ignoran más toques mientras el servidor genera el
+  pase.
+- El spinner se quita en cuanto el pase está generado: en Apple, cuando llega el
+  `.pkpass` (la página no navega, así que lo detecta por la cookie
+  `wallet-pass-ready`); en Google, cuando el cliente vuelve a la página. Entonces
+  se muestra "¡Listo!" con "Si no la añadiste, vuelve a intentarlo." y los dos
+  botones debajo.
+- Si pasados 15 segundos no ha llegado el pase, vuelven los botones sin el
+  mensaje, para poder reintentar.
 - La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
   añadir el pase, así que solo se muestra al registrarse por primera vez o se
   envía al email del cliente.

@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL("https://res.cloudinary.com/da8ybzkit/**")],
   },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  redirects: async () => [
+    { source: "/entrar", destination: "/login", permanent: true },
+    { source: "/entrar/codigo", destination: "/login/code", permanent: true },
+    { source: "/panel/escanear", destination: "/dashboard/scan", permanent: true },
+    { source: "/panel/clientes", destination: "/dashboard/customers", permanent: true },
+    { source: "/panel/sellar/:passId", destination: "/dashboard/stamp/:passId", permanent: true },
+    { source: "/panel/canjear/:passId", destination: "/dashboard/redeem/:passId", permanent: true },
+    { source: "/panel", destination: "/dashboard", permanent: true },
+  ],
   turbopack: {
     rules: {
       "*.css": {

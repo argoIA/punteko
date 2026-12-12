@@ -20,7 +20,7 @@ Punteko (`canvas`):
    y restaurantes."
 3. Contacto: `contacto@punteko.com`, como enlace `mailto:`.
 
-Abajo, discreto: "¿Tienes un negocio? Entrar", que lleva a `/entrar`, y
+Abajo, discreto: "¿Tienes un negocio? Entrar", que lleva a `/login`, y
 debajo el enlace "Aviso legal y privacidad", que lleva a `/legal`.
 
 - Título de la pestaña: "Punteko".
@@ -31,8 +31,8 @@ debajo el enlace "Aviso legal y privacidad", que lleva a `/legal`.
 > clientes finales los cubre la política de cada `business`
 > (`02-registro-del-cliente.md`), donde Punteko solo es encargado.
 
-- Enlazada desde el pie de `/` y de `/entrar`.
-- Título de la pestaña: "Aviso legal y privacidad · Punteko".
+- Enlazada desde el pie de `/` y de `/login`.
+- Título de la pestaña: "Aviso legal y privacidad | Punteko".
 - Misma maqueta que `/unete/{slug}/privacidad`: título, fecha de última
   actualización y secciones.
 - Los datos del titular son fijos en el código: no dependen de la BD ni de

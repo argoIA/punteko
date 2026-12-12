@@ -6,6 +6,6 @@ export async function requireOwnerSession(): Promise<void> {
   const { data } = await supabase.auth.getClaims();
 
   if (!data) {
-    redirect("/entrar");
+    redirect("/login");
   }
 }

@@ -12,7 +12,7 @@ Pide los datos al usuario (puede dictarlos en cualquier orden) y escribe `client
 
 | Campo | Regla |
 |---|---|
-| `ownerEmail` | Email del dueño; con él entra en `/entrar`. Se guarda en minúsculas |
+| `ownerEmail` | Email del dueño; con él entra en `/login`. Se guarda en minúsculas |
 | `business.name` | Nombre del negocio |
 | `business.slug` | `^[a-z0-9]+(-[a-z0-9]+)*$`, único. URL pública `/unete/{slug}` |
 | `business.buttonColor` | Opcional, `#rrggbb` en minúsculas. Botón de `/unete/{slug}` |
@@ -71,5 +71,5 @@ pnpm admin:create-business clients/{slug}.json
 - Comprueba que `https://www.punteko.com/unete/{slug}` y `/unete/{slug}/privacidad` responden 200.
 - Da al usuario:
   - La URL para el QR del local: `https://www.punteko.com/unete/{slug}`.
-  - Lo que tiene que hacer el dueño: entrar en `https://www.punteko.com/entrar` con su email, pedir el código, añadir la web a la pantalla de inicio y hacer el primer escaneo.
+  - Lo que tiene que hacer el dueño: entrar en `https://www.punteko.com/login` con su email, pedir el código, añadir la web a la pantalla de inicio y hacer el primer escaneo.
 - Si Google Wallet aún no tiene acceso de publicación, avisa de que los clientes con Android no podrán guardar la tarjeta hasta que Google lo apruebe.

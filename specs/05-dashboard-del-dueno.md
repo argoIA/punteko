@@ -17,50 +17,78 @@
   (`01-modelo-de-datos.md`).
 - Las reglas (R2, R3, R4) las aplica el dominio; el dashboard solo muestra
   el resultado y los errores en lenguaje claro.
-- Sellar y canjear es lo que más se hace: la app se abre ahí y el panel
-  queda en segundo plano.
+- Sellar y canjear es lo que más se hace: la app se abre en el panel y el
+  botón "Escanear" está siempre a mano.
 - Textos solo en español. Fechas y horas en hora de España (`Europe/Madrid`).
 
 ## Rutas
-| Ruta                        | Qué muestra | Sesión |
-|-----------------------------|-------------|--------|
-| `/entrar`                   | Formulario de email para pedir el código y formulario para escribirlo | No |
-| `/panel/escanear`           | Pantalla inicial: elegir Sellar o Canjear y leer el QR del pase con la cámara | Sí |
-| `/panel`                    | Pestaña "Hoy": resumen y actividad del día | Sí |
-| `/panel/clientes`           | Pestaña "Clientes": listado de clientes | Sí |
-| `/panel/sellar/{pass_id}`   | Confirmar +1 sello en el pase | Sí |
-| `/panel/canjear/{pass_id}`  | Confirmar el canje del premio | Sí |
-| `/panel/pase/{pass_id}`     | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
+| Ruta                          | Qué muestra | Sesión |
+|-------------------------------|-------------|--------|
+| `/login`                      | Formulario de email para pedir el código | No |
+| `/login/code`                 | Formulario para escribir el código recibido | No |
+| `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
+| `/dashboard/scan`             | Leer el QR del pase con la cámara y abrir Sellar o Canjear | Sí |
+| `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
+| `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
+| `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
+| `/dashboard/pass/{pass_id}`   | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
 
-- Sin sesión, cualquier ruta de `/panel` redirige a `/entrar`.
+- Sin sesión, cualquier ruta de `/dashboard` redirige a `/login`.
 - Cada server action del panel (sellar, canjear, escanear) comprueba la sesión
-  antes de tocar la BD y, sin ella, redirige a `/entrar`: las actions son
+  antes de tocar la BD y, sin ella, redirige a `/login`: las actions son
   endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
   barrera.
-- Con sesión, `/entrar` redirige a `/panel/escanear`.
+- Con sesión, `/login` y `/login/code` redirigen a `/dashboard`.
+- Las rutas antiguas en español (`/entrar`, `/entrar/codigo`, `/panel`,
+  `/panel/escanear`, `/panel/clientes`, `/panel/sellar/{pass_id}` y
+  `/panel/canjear/{pass_id}`) redirigen de forma permanente a su ruta nueva
+  (los atajos antiguos `?accion=sellar` y `?accion=canjear` van a
+  `/dashboard/scan`), para no romper la app ya instalada en los móviles de los
+  dueños.
 - El negocio del dueño es su único `business` y el programa, el `program`
   por defecto (`is_default = true`). Si la cuenta no tiene ninguno de los
   dos, se muestra "Tu cuenta aún no tiene un negocio configurado" y nada más.
 
-## Login (`/entrar`)
-1. Un campo de email (sin espacios y en minúsculas) y el botón "Enviarme el
-   código por email".
-2. "Ingresa el código enviado a {email}", seis casillas (una por dígito) y el
-   botón "Entrar". Con el código correcto se crea la sesión (cookies) y se
-   redirige a `/panel/escanear`.
+## Login (`/login` y `/login/code`)
+1. En `/login`, el título "Entra en tu panel", debajo "Te enviaremos un
+   código a tu email.", un campo de email (sin espacios y en minúsculas) y
+   el botón "Enviar código".
+2. Al enviarse el código se pasa a `/login/code`: el título "Ingresa el
+   código", debajo "Lo enviamos a {email}", seis casillas (una por dígito)
+   y el botón "Entrar". Mientras se comprueba, el
+   botón muestra un candado que tiembla; si el código es correcto, el candado
+   se abre, se crea la sesión (cookies) y se pasa a `/dashboard`; si no,
+   el candado se sacude y vuelve "Entrar".
 
+- Título de la pestaña: "Entra en tu panel | Punteko" en `/login` e
+  "Ingresa el código | Punteko" en `/login/code`.
+- El email y la hora del envío se guardan en una cookie `httpOnly` (ruta
+  `/login`, 10 minutos, lo que dura el código); el email nunca va en la URL.
+  Así, al recargar `/login/code` se sigue en el paso 2 con la cuenta atrás
+  donde iba. Sin esa cookie (caducada o entrando directamente),
+  `/login/code` redirige a `/login`. Comprobar y reenviar el código usan
+  el email de la cookie, no uno enviado por el navegador. Al entrar se borra.
 - Se pide el código a Supabase Auth sin crear usuarios: las cuentas solo
   las crea el admin por script. En Supabase Auth están desactivados los
   registros ("Allow new users to sign up"), en staging y en prod, para que
   nadie cree usuarios llamando directamente a la API de Auth.
 - Si el email no tiene cuenta, el paso 1 muestra "No hay ninguna cuenta con
   este email" y no se pasa al paso 2.
+- Al editar el email, el error del paso 1 desaparece hasta el siguiente envío.
 - El código caduca a los 10 minutos. Si es incorrecto o ha caducado, se
-  muestra "El código no es correcto o ha caducado".
-- "Reenviar ahora" envía otro código al mismo email. Supabase exige esperar
-  un minuto entre envíos: si no ha pasado, se muestra "Espera un minuto antes
-  de pedir otro código".
-- "Cambiar correo electrónico" vuelve al paso 1.
+  muestra "El código no es correcto o ha caducado". Al editar el código, el
+  error desaparece hasta la siguiente comprobación.
+- Supabase exige esperar un minuto entre envíos. Por eso, al llegar al paso 2
+  se ve "¿No recibiste un código? Reenviar en 59 s", desactivado, con la
+  cuenta atrás de segundo en segundo (sin cero delante; con movimiento, el
+  último dígito entra cayendo desde arriba). Al llegar a 0 pasa a "Reenviar
+  ahora", que envía otro código al mismo email: mientras se envía muestra
+  "Reenviando…" y, al terminar, vuelve la cuenta atrás desde 59. No se
+  muestra ningún aviso de éxito. Si el envío falla, se muestra el error
+  debajo, en rojo.
+- Si en el paso 1 se pide un código antes de que pase el minuto, se muestra
+  "Espera un minuto antes de pedir otro código".
+- "Cambiar correo electrónico" borra la cookie y vuelve a `/login`.
 - Al pie de la página, discreto, el enlace "Aviso legal y privacidad" a
   `/legal` (`07-web-publica.md`), en los dos pasos.
 - El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
@@ -68,21 +96,22 @@
   código de Punteko"; se copian a mano en Supabase.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
-- Botón "Salir" en la cabecera del panel: abre un diálogo "¿Quieres cerrar
-  la sesión?", el aviso "Tendrás que pedir un código nuevo para volver a
-  entrar", "Cerrar sesión" (rojo) y "Cancelar". Solo al confirmar se
-  cierra la sesión y se va a `/entrar`. "Cancelar", Esc o tocar fuera del
-  diálogo lo cierran sin cambiar nada.
+- "Cerrar sesión" (en el menú del avatar de la cabecera) abre un diálogo
+  "¿Quieres cerrar la sesión?", el aviso "Tendrás que pedir un código nuevo
+  para volver a entrar", "Cerrar sesión" (rojo) y "Cancelar" (con el foco al
+  abrirse). Solo al confirmar se cierra la sesión y se va a `/login`; mientras
+  se cierra, "Cerrar sesión" muestra el icono de carga y los dos botones
+  quedan desactivados. "Cancelar", Esc o tocar fuera del diálogo lo cierran
+  sin cambiar nada.
 
 ## App instalable
 - La web se puede añadir a la pantalla de inicio del móvil (PWA). Es la misma
   web y la misma cuenta, no una app aparte. La primera vez puede pedir entrar
   de nuevo.
-- Al abrirla desde el icono se ve `/panel/escanear`, sin la barra del navegador.
+- Al abrirla desde el icono se ve `/dashboard`, sin la barra del navegador.
 - Nombre "Punteko", icono de Punteko y solo en vertical.
-- Al mantener pulsado el icono (donde el móvil lo permita) aparecen dos atajos:
-  "Sellar" (`/panel/escanear?accion=sellar`) y "Canjear"
-  (`/panel/escanear?accion=canjear`).
+- Al mantener pulsado el icono (donde el móvil lo permita) aparece el atajo
+  "Escanear" (`/dashboard/scan`).
 - El contenido respeta la muesca y la barra de inicio del móvil: nada queda
   tapado ni se sale de la pantalla.
 - La barra de estado del móvil usa el color de fondo de la app.
@@ -93,89 +122,113 @@
 ### Cámara en la app instalada
 - Mientras la cámara está abierta, la pantalla no se apaga sola.
 - Si el dueño sale de la app (o se bloquea el móvil) con la cámara abierta,
-  la cámara se cierra; al volver, se reabre sola en el mismo modo, sin
-  recargar ni volver a elegir la acción.
+  la cámara se cierra; al volver, se reabre sola, sin recargar.
 
 ## Panel: cabecera y pestañas
-- Cabecera común a `/panel` y `/panel/clientes`: logo de Punteko, nombre del `business`,
-  botón principal "Escanear" (a `/panel/escanear`) y "Salir".
-- Debajo, dos pestañas en forma de píldora (la activa, rellena): "Hoy"
-  (`/panel`, la que se abre por defecto) y "Clientes" (`/panel/clientes`).
+- Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
+  la pantalla: logo de Punteko a la izquierda; a la derecha, pegados al borde,
+  el botón principal "Escanear" (a `/dashboard/scan`) y el avatar del
+  `business` (sus iniciales sobre un degradado azul).
+- Al tocar el avatar se abre un menú con el nombre del `business`, el email
+  del dueño y "Cerrar sesión" (en rojo). Esc o tocar fuera lo cierran.
+- En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
+  fijo al hacer scroll, para tenerlo a mano con el pulgar.
+- Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
+- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
+  (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
+- En pantallas grandes (1024 px o más), las pestañas van apiladas en una
+  columna a la izquierda, bajo el logo, para tenerlas pegadas al borde de la
+  pantalla táctil. Al cambiar de pestaña, el fondo blanco de la actual se
+  desliza en vertical hasta la nueva (sin movimiento si el sistema pide
+  reducir el movimiento).
 
-## Pestaña "Hoy" (`/panel`)
+## Pestaña "Resumen" (`/dashboard`)
+- Título "Resumen de hoy" y, debajo, la fecha de hoy en hora de España
+  (p. ej. "miércoles, 9 de diciembre").
+
 "Hoy" es desde las 00:00 hasta ahora, en hora de España. Se calcula al
 cargar la página; para ver datos nuevos se recarga.
 
 ### Resumen
-Cuatro cifras grandes:
+Cuatro tarjetas de métrica. Cada una tiene una etiqueta, una cifra grande y
+un detalle debajo:
 
-| Cifra | Cálculo |
-|-------|---------|
-| Sellos de hoy | `stamp` de pases de su `business` con `created_at` de hoy |
-| Canjes de hoy | `redemption` de pases de su `business` con `created_at` de hoy |
-| Clientes nuevos de hoy | `customer` de su `business` con `created_at` de hoy |
-| Listos para canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) |
+| Etiqueta | Cifra | Detalle |
+|----------|-------|---------|
+| Sellos dados | `stamp` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del sello más reciente de hoy |
+| Canjes | `redemption` de pases de su `business` con `created_at` de hoy | "Último: HH:MM" del canje más reciente de hoy |
+| Clientes nuevos | `customer` de su `business` con `created_at` de hoy | "Último: HH:MM" del alta más reciente de hoy |
+| Por canjear | `pass` del programa por defecto con `stamp_count >= N` (estado actual, no solo de hoy) | "De {total de customer} clientes" |
 
-- Mientras cargan, las cifras y las listas muestran un esqueleto del mismo
+- Si una de las tres primeras no tiene nada hoy: cifra 0 y "Aún ninguno hoy".
+- Mientras cargan, las tarjetas y la tabla muestran un esqueleto del mismo
   tamaño, para que la página no salte al llegar los datos.
 
-### Actividad de hoy
-- Una lista con los sellos y los canjes de hoy, mezclados, del más reciente
-  al más antiguo. Cada fila:
-  - Sello: hora, `customer.name`, "+1 sello" y los sellos `"{stamp_count} / {N}"`
-    actuales de su pase.
-  - Canje: hora, `customer.name` y "Canjeó {reward.description}".
-- Tocar una fila abre `/panel/pase/{pass_id}`.
-- Al lado (debajo en el móvil), los clientes nuevos de hoy (hora de alta y
-  `customer.name`). Si no hay: "Hoy aún no hay clientes nuevos".
-- Si no hay actividad: "Hoy aún no hay sellos ni canjes".
+### Actividad
+- Una tabla con los sellos, los canjes y las altas de hoy, mezclados, del más
+  reciente al más antiguo. Columnas: Hora, Acción y Cliente.
+  - Sello: icono gris, "Sello", `customer.name` y debajo
+    "Tarjeta {stamp_count}/{N}" con los sellos actuales de su pase.
+  - Canje: icono azul, "Canje", `customer.name` y debajo `reward.description`.
+  - Alta: icono verde, "Alta", `customer.name` y debajo `customer.email`.
+- Tocar una fila abre `/dashboard/pass/{pass_id}`.
+- Si no hay actividad: "Aún no hay actividad hoy".
 
-## Pestaña "Clientes" (`/panel/clientes`)
+## Pestaña "Clientes" (`/dashboard/customers`)
 - Un buscador filtra por nombre o email (sin distinguir
   mayúsculas ni acentos).
-- Una fila por `customer` de su `business`, del más reciente al más antiguo:
+- Título "Clientes" y, debajo, el número total de clientes ("48 clientes",
+  "1 cliente").
+- Una tabla con una fila por `customer` de su `business`, del más reciente al
+  más antiguo:
 
-| Dato | Valor |
-|------|-------|
-| Cliente | `customer.name` |
-| Email | `customer.email` |
-| Promociones | "Sí" si `customer.marketing_consent_at` no es null; si no, "No" |
-| Sellos | `"{stamp_count} / {N}"` de su `pass` del programa por defecto |
-| Canjes | Número total de `redemption` de ese `pass` |
+| Columna | Valor |
+|---------|-------|
+| Cliente | `customer.name` y, debajo, `customer.email` (en el móvil y en escritorio) |
+| Promociones | Punto verde y "Acepta" si `customer.marketing_consent_at` no es null; si no, punto gris y "No acepta" |
+| Tarjeta | `"{stamp_count}/{N}"` de su `pass` del programa por defecto. Con la tarjeta completa, delante va un círculo azul con el icono de regalo |
+| Premios | Número total de `redemption` de ese `pass` |
 
 - Mientras cargan los clientes se ve un esqueleto con la misma forma y alto
   de fila que la tabla, para que la página no salte al llegar los datos.
-- En el móvil, el nombre y el email van juntos en la misma celda.
 
-- Tocar una fila abre `/panel/pase/{pass_id}`. Así se puede sellar o canjear
+- Tocar una fila abre `/dashboard/pass/{pass_id}`. Así se puede sellar o canjear
   también sin escanear (p. ej. si el QR no se lee).
-- Sin paginación: se muestran todos. Si no hay clientes: "Aún no tienes
-  clientes. Comparte el QR de `/unete/{slug}`".
+- Sin paginación: se muestran todos. Si no hay clientes, la tabla muestra
+  "Aún no tienes clientes" y, debajo, "Comparte el QR de `/unete/{slug}`".
 
-## Escanear (`/panel/escanear`)
-- Primero, dos botones grandes: "Sellar" y "Canjear". El operador elige la
-  acción antes de escanear porque ve en el Wallet del cliente si la tarjeta
-  está completa. Arriba, "Volver al panel" (a `/panel`).
-- Al elegir, se abre la cámara trasera del móvil en ese modo
-  (`/panel/escanear?accion=sellar` o `?accion=canjear`) y lee QR de forma
-  continua. Arriba se ve la acción elegida y el botón "Cambiar acción", que
-  vuelve a los dos botones.
-- Al leer un QR se muestra "Buscando tarjeta…" hasta abrir la tarjeta o dar el
-  error:
+## Escanear (`/dashboard/scan`)
+- Se abre directamente la cámara trasera del móvil a pantalla completa, que lee
+  QR de forma continua. No hay que elegir antes entre sellar y canjear: lo
+  decide el pase. Arriba a la derecha, al alcance del pulgar, el botón
+  "Salir" (a `/dashboard`).
+- En el centro, un marco de cuatro esquinas indica dónde poner el QR y,
+  debajo, un mensaje en una píldora que siempre dice qué está pasando:
+  - Sin leer nada: esquinas blancas y "Apunta la cámara al QR de la tarjeta".
+  - Al leer un QR: las esquinas laten y se muestra el loader de sellos con
+    "Buscando cliente…".
+  - Tarjeta encontrada: esquinas en verde y el nombre del cliente durante
+    600 ms; después se abre Sellar o Canjear.
+  - Error: esquinas en rojo que vibran una vez y el mensaje del error; a los
+    3 s vuelve al estado inicial. Se sigue escaneando.
+  - Si el sistema pide reducir el movimiento, no hay animaciones.
+- Errores:
   - Si su contenido no es un uuid → "Este QR no es una tarjeta de
-    {business.name}" y se sigue escaneando.
-  - Si el modo es canjear y al pase le faltan sellos → "{customer.name}
-    todavía no tiene los sellos suficientes para canjear el premio" y se
-    sigue escaneando.
-  - En los demás casos → se va a `/panel/sellar/{uuid}` o a
-    `/panel/canjear/{uuid}`, según el modo.
-- Si el navegador no da permiso de cámara: "Necesitamos la cámara para leer
-  las tarjetas. Actívala en los ajustes del móvil", y el botón
-  "Buscar en clientes" (a `/panel/clientes`) como alternativa.
+    {business.name}".
+  - Si el pase no existe o no es de su `business` → "Esta tarjeta no es de tu
+    negocio".
+  - Si el pase no está completo y tiene un sello de hace menos de 60 min (R2)
+    → "Ya sellaste a {customer.name} hace {minutos} min".
+- Si no hay error, `pass.scannedAction(now)` decide a dónde ir: pase completo
+  (`stamp_count >= N`) → `/dashboard/redeem/{uuid}`; si no →
+  `/dashboard/stamp/{uuid}`.
+- Si el navegador no da permiso de cámara: el aviso "Necesitamos la cámara
+  para leer las tarjetas" con "Actívala en los ajustes del móvil y vuelve a
+  intentarlo." y el botón "Volver al panel" (a `/dashboard`).
 
 ## Pantallas de un pase
-Las tres rutas de un pase (`/panel/sellar/{pass_id}`,
-`/panel/canjear/{pass_id}` y `/panel/pase/{pass_id}`) dan 404 con "Esta
+Las tres rutas de un pase (`/dashboard/stamp/{pass_id}`,
+`/dashboard/redeem/{pass_id}` y `/dashboard/pass/{pass_id}`) dan 404 con "Esta
 tarjeta no es de tu negocio" si el `pass` no existe o no pertenece a un
 `customer` de su `business` (RLS no lo devuelve).
 
@@ -183,63 +236,63 @@ El premio es el `reward` del programa (en el MVP hay uno; si hubiera
 varios, el más antiguo, como en W1). Si el negocio quiere dar a elegir, lo
 dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 
-### Sellar (`/panel/sellar/{pass_id}`)
-- Muestra `customer.name` (para comprobar que es la tarjeta correcta),
-  "Actualmente tiene {stamp_count} de {N} sellos" y, como protagonista,
-  "+1 sello".
+### Sellar (`/dashboard/stamp/{pass_id}`)
+- Arriba, "SELLAR TARJETA" y `customer.name` (para comprobar que es la tarjeta
+  correcta). Debajo, el progreso de sellos: "{stamp_count} de {N} sellos" y N
+  casillas (hasta 5 en una fila; con más, dos filas iguales) con las selladas
+  en azul y la siguiente con borde discontinuo, que es donde caerá el sello.
 - Siempre es 1 sello, sin selector de cantidad: R2 no permite más de un
   sello cada 60 minutos.
-- Botón "Confirmar": aplica `pass.addStamp(now)` (R2) con `now` = hora del
-  servidor, se guarda y se lanza W5. Mientras se envía, se muestra arriba
-  "Sellando tarjeta…", el botón queda desactivado (evita el doble toque) y no
-  se puede cancelar.
-- Debajo, "Cancelar sellado": vuelve a la cámara en modo sellar sin cambiar
-  nada.
+- Botón "Dar 1 sello a {customer.name}": aplica `pass.addStamp(now)` (R2) con
+  `now` = hora del servidor, se guarda y se lanza W5. Mientras se envía, el
+  botón muestra el loader con "Dando sello a {customer.name}…", queda
+  desactivado (evita el doble toque) y "Cancelar" también.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "Sello añadido", `customer.name` y "Ahora tiene {stamp_count} de {N} sellos" | — |
-| Aceptado y completa el pase | "¡Tarjeta completa! La próxima vez puede canjear {reward.description}" | — |
-| `StampCooldownError` | "Ya sellaste esta tarjeta hace poco" y "Último sello: {fecha y hora de `last_stamp_at`}" | — |
-| `PassFullError` | "Esta tarjeta ya está completa. El siguiente paso es canjear el premio" | "Canjear premio" (a `/panel/canjear/{pass_id}`) |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Éxito (✓ verde) | "Sello añadido a {customer.name}" y "Ahora tiene {stamp_count} de {N} sellos.", con el progreso y el sello nuevo resaltado | — |
+| Aceptado y completa el pase | Premio (regalo) | "¡Tarjeta completa, {customer.name}!" y "La próxima vez que venga puede canjear {reward.description}.", con el progreso | — |
+| `StampCooldownError` | Error | "Ya sellaste a {customer.name} hace {minutos} min" y "Último sello: {fecha y hora de `last_stamp_at`}." | — |
+| `PassFullError` | Premio | "Esta tarjeta ya está completa" y "{customer.name} tiene {stamp_count} de {N} sellos. El siguiente paso es canjear el premio." | "Canjear premio" (a `/dashboard/redeem/{pass_id}`) |
+| Conflicto de concurrencia | Error | "No se ha podido sellar la tarjeta de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
-### Canjear (`/panel/canjear/{pass_id}`)
-- Muestra `customer.name`, "Tiene {stamp_count} de {N} sellos" y, como
-  protagonista, el premio: `reward.description`. Debajo, "La tarjeta volverá
-  a 0 sellos".
-- Botón "Confirmar canje": aplica `pass.redeem(reward)` (R3, R4), se guarda
-  y se lanza W5. Esta pantalla ya es la confirmación: no hay un segundo
-  aviso. Mientras se envía, se muestra arriba "Canjeando tarjeta…", el botón
-  queda desactivado y no se puede cancelar.
-- Debajo, "Cancelar canje": vuelve a la cámara en modo canjear sin cambiar
-  nada.
+### Canjear (`/dashboard/redeem/{pass_id}`)
+- Arriba, "CANJEAR PREMIO" y `customer.name`. Como protagonista, el premio:
+  el regalo, "PREMIO" y `reward.description`. Debajo, "Tiene {stamp_count} de
+  {N} sellos. Al canjear, su tarjeta vuelve a 0."
+- Botón "Dar premio a {customer.name}": aplica
+  `pass.redeem(reward)` (R3, R4), se guarda y se lanza W5. Esta pantalla ya es
+  la confirmación: no hay un segundo aviso. Mientras se envía, el botón
+  muestra el loader con "Dando premio a {customer.name}…" y
+  "Cancelar" queda desactivado.
+- Debajo, "Cancelar": vuelve a la cámara sin cambiar nada.
 
-| Resultado | Mensaje | Acción ofrecida |
-|-----------|---------|-----------------|
-| Aceptado | "{reward.description} canjeado", "Premio otorgado a {customer.name}" y "Su tarjeta vuelve a 0 sellos" | — |
-| `NotEnoughStampsError` | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" | — |
-| Conflicto de concurrencia | "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo" | "Reintentar" |
+| Resultado | Aviso | Mensaje | Acción ofrecida |
+|-----------|-------|---------|-----------------|
+| Aceptado | Premio | "{reward.description} para {customer.name}" y "Premio canjeado. Su tarjeta vuelve a 0 sellos." | — |
+| `NotEnoughStampsError` | Error | "{customer.name} todavía no tiene los sellos suficientes para canjear el premio" y "Tiene {stamp_count} de {N} sellos." | — |
+| Conflicto de concurrencia | Error | "No se ha podido canjear el premio de {customer.name}" y "La tarjeta ha cambiado mientras tanto. Vuelve a intentarlo." | "Reintentar" |
 
 ### Tras sellar o canjear
-- La pantalla muestra el resultado y el estado actualizado del pase.
-- Botón principal "Escanear siguiente": vuelve a la cámara en el mismo modo
-  (`/panel/escanear?accion=sellar` o `?accion=canjear`), sin volver a
-  elegir la acción. Botón secundario "Volver al panel" (a `/panel`).
+- La pantalla muestra el resultado con un aviso (icono, título y texto) y,
+  al sellar, el estado actualizado del pase.
+- Botón principal "Escanear siguiente": vuelve a la cámara
+  (`/dashboard/scan`). Botón secundario "Volver al panel" (a `/dashboard`).
 - Si la tabla ofrece una acción, es el botón principal y "Escanear siguiente"
   pasa a ser el secundario.
 - Si falla la actualización en Apple o Google (W5), se muestra el resultado
   igualmente: el sello o el canje ya está guardado.
 
-### Pase desde el listado (`/panel/pase/{pass_id}`)
+### Pase desde el listado (`/dashboard/pass/{pass_id}`)
 - Es la alternativa cuando el QR no se lee: se llega tocando un cliente en
-  `/panel/clientes` o una fila de la actividad de hoy.
+  `/dashboard/customers` o una fila de la actividad de hoy.
 - Muestra `customer.name`, los sellos `"{stamp_count} / {N}"` (con N
   casillas, marcadas las que tiene), el premio `"{N} sellos =
   {reward.description}"` y el histórico del pase (sellos y canjes con fecha
   y hora, del más reciente al más antiguo).
-- Dos botones: "Sellar" (a `/panel/sellar/{pass_id}`) y "Canjear premio" (a
-  `/panel/canjear/{pass_id}`).
+- Dos botones: "Sellar" (a `/dashboard/stamp/{pass_id}`) y "Canjear premio" (a
+  `/dashboard/redeem/{pass_id}`).
 
 ## Fuera de alcance
 - Cuentas de empleados, varios negocios o programas en la UI.

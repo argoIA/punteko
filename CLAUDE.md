@@ -32,7 +32,19 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 9. Tell, don't ask: dile al objeto qué hacer en vez de pedirle su estado y decidir fuera. Las reglas de negocio viven en la entidad que tiene los datos (p. ej. `pass.addStamp(now)`, no `if (pass.lastStampAt …) pass.stamps++`).
 10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella. Los componentes de UI reutilizables van en `src/components/`; los de una sola ruta, junto a su `page.tsx`.
 11. Nunca cambies los estilos de focus por defecto del navegador (nada de `outline-*`, `focus:*` ni `focus-visible:*` para rediseñarlo).
-12. Para los colores especiales (verde de éxito, rojo de error, etc.) usa Radix Colors: https://www.radix-ui.com/colors
+12. Colores: usa siempre los tokens que ya existen en Paper (`--color-success-*`, `--color-danger-*`, `--color-primary`, etc.). No los cambies ni crees colores nuevos sin preguntarme. Radix Colors (https://www.radix-ui.com/colors) solo como referencia si hace falta un color que aún no tenga token.
+
+## Rediseño (UI/UX)
+- Se trabaja en la rama `redesign`, no en `staging`.
+- El sistema de diseño vive en Paper, en el archivo "Punteko — Sistema de diseño" (páginas Fundamentos, Componentes y una por pantalla). Usa siempre sus tokens.
+- Mobile first: cada componente y cada pantalla se diseña primero a 390 px.
+- En Paper, cada componente va en su propio artboard de la página Componentes, con el nombre del componente.
+- Los estados de los componentes usan los nombres estándar de CSS/HTML, en Paper y en código: `default`, `hover`, `active` (pulsado), `focus-visible` (sin rediseñar, ver regla 11), `disabled`, y además `loading` y `invalid` cuando apliquen. Nada de nombres propios como «pulsado» o «enviando».
+- Flujo por página, en este orden y esperando mi OK en cada paso:
+  1. Análisis: lista los componentes que necesita la página, cuáles ya existen en Paper y en `src/components/`, y cuáles faltan o hay que cambiar.
+  2. Componentes: diseña en Paper un componente a la vez, con sus estados. No pases al siguiente hasta que lo apruebe.
+  3. Página: diseña la página en Paper solo con componentes ya aprobados.
+  4. Código: refactoriza la página para que use esos componentes (plan → OK → código). Si cambia algún texto o comportamiento, actualiza la spec en el mismo commit.
 
 ## Estructura
 ```

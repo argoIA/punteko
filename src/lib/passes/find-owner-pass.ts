@@ -24,6 +24,14 @@ export type OwnerPass = {
 };
 
 export async function findOwnerPass(passId: string): Promise<OwnerPass> {
+  const ownerPass = await tryFindOwnerPass(passId);
+  if (!ownerPass) {
+    notFound();
+  }
+  return ownerPass;
+}
+
+export async function tryFindOwnerPass(passId: string): Promise<OwnerPass | null> {
   const supabase = await createOwnerClient();
   const { data, error } = await supabase
     .from("pass")
@@ -38,7 +46,7 @@ export async function findOwnerPass(passId: string): Promise<OwnerPass> {
   }
 
   if (!data) {
-    notFound();
+    return null;
   }
 
   const { program, customer } = data;

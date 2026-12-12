@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { EmailForm } from "./email-form";
+
+export const metadata: Metadata = {
+  title: "Entra en tu panel | Punteko",
+};
+
+export default function LoginPage() {
+  return <EmailForm />;
+}

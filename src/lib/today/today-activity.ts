@@ -14,15 +14,23 @@ type RedemptionRow = {
   reward: { description: string };
 };
 
+type CustomerRow = {
+  id: string;
+  created_at: string;
+  name: string;
+  email: string;
+};
+
 export type ActivityEntry =
   | { kind: "stamp"; id: string; at: Date; customerName: string; stampCount: number; stampsRequired: number }
-  | { kind: "redemption"; id: string; at: Date; customerName: string; rewardDescription: string };
+  | { kind: "redemption"; id: string; at: Date; customerName: string; rewardDescription: string }
+  | { kind: "signup"; id: string; at: Date; customerName: string; email: string };
 
 export async function listTodayActivity(): Promise<ActivityEntry[]> {
   const supabase = await createOwnerClient();
   const startOfToday = startOfTodayInMadrid(new Date()).toISOString();
 
-  const [{ data: stamps }, { data: redemptions }] = await Promise.all([
+  const [{ data: stamps }, { data: redemptions }, { data: customers }] = await Promise.all([
     supabase
       .from("stamp")
       .select("id, created_at, pass(id, stamp_count, customer(name), program(stamps_required))")
@@ -34,6 +42,12 @@ export async function listTodayActivity(): Promise<ActivityEntry[]> {
       .select("id, created_at, pass(id, customer(name)), reward(description)")
       .gte("created_at", startOfToday)
       .returns<RedemptionRow[]>()
+      .throwOnError(),
+    supabase
+      .from("customer")
+      .select("id, created_at, name, email")
+      .gte("created_at", startOfToday)
+      .returns<CustomerRow[]>()
       .throwOnError(),
   ]);
 
@@ -52,6 +66,13 @@ export async function listTodayActivity(): Promise<ActivityEntry[]> {
       at: new Date(redemption.created_at),
       customerName: redemption.pass.customer.name,
       rewardDescription: redemption.reward.description,
+    })),
+    ...customers.map((customer) => ({
+      kind: "signup" as const,
+      id: customer.id,
+      at: new Date(customer.created_at),
+      customerName: customer.name,
+      email: customer.email,
     })),
   ];
 
