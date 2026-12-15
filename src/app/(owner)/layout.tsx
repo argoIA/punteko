@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
   manifest: "/punteko.webmanifest",
   appleWebApp: { title: "Punteko" },
-  icons: { apple: "/punteko-192.png" },
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

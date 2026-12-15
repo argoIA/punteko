@@ -16,14 +16,30 @@
 De arriba abajo, centrado en la pantalla y sobre el fondo de las páginas de
 Punteko (`canvas`):
 1. Logo de Punteko.
-2. Frase: "Tarjetas de sellos en Apple Wallet y Google Wallet para cafeterías
-   y restaurantes."
+2. Frase: "Tarjetas de sellos en Apple Wallet y Google Wallet para fidelizar
+   a tus clientes y vender más."
 3. Contacto: `contacto@punteko.com`, como enlace `mailto:`.
 
 Abajo, discreto: "¿Tienes un negocio? Entrar", que lleva a `/login`, y
 debajo el enlace "Aviso legal y privacidad", que lleva a `/legal`.
 
 - Título de la pestaña: "Punteko".
+
+## Icono y SEO
+> Que Punteko se reconozca en la pestaña, en la pantalla de inicio y al
+> compartir el enlace, y que Google solo indexe la web pública.
+
+- Icono (pestaña y buscadores): el isotipo del logo, los 6 sellos en círculo
+  en cobalto sobre fondo transparente. En la pantalla de inicio del iPhone y
+  en la app del panel, el isotipo centrado sobre blanco.
+- Descripción de todas las páginas: la frase de `/`.
+- Al compartir cualquier enlace de Punteko se ve la imagen "Imagen para
+  compartir" (página Logo en Paper, 1200 × 630): logo y frase sobre blanco.
+- Indexables solo `/` y `/legal`, y son las únicas en el sitemap. El panel,
+  el login y las páginas de `/unete` llevan `noindex`: son de cada negocio y
+  de sus clientes, no de Punteko.
+- Fuera de producción (`VERCEL_ENV` distinto de `production`), el
+  `robots.txt` bloquea todo para que no se indexe staging.
 
 ## Aviso legal y privacidad (`/legal`)
 > Cumple el art. 10 de la LSSI (quién ofrece la web) y el art. 13 del RGPD
