@@ -9,8 +9,8 @@ type WalletLinkProps = {
 
 export function WalletLink({ href, badge, label, onClick }: WalletLinkProps) {
   return (
-    <a href={href} onClick={onClick} className="w-44">
-      <Image src={badge} alt={label} loading="eager" className="h-auto w-full" />
+    <a href={href} onClick={onClick}>
+      <Image src={badge} alt={label} loading="eager" className="h-13 w-auto" />
     </a>
   );
 }

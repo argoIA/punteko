@@ -1,11 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Handwriting } from "@/components/handwriting/handwriting";
-import { HighlightFrame } from "@/components/highlight-frame";
-import { RewardSummary } from "@/components/reward-summary";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { WalletButtons } from "./wallet-buttons";
+import { PassWallet } from "./pass-wallet";
 
 const INVALID_UUID = "22P02";
 
@@ -46,7 +43,7 @@ async function findCustomerPass(slug: string, passId: string) {
 
 export default function PassPage({ params }: PageProps<"/unete/[slug]/pase/[passId]">) {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col px-5 py-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-5 pt-6 pb-10">
       <Suspense>
         <PassConfirmation params={params} />
       </Suspense>
@@ -59,7 +56,7 @@ async function PassConfirmation({
 }: Pick<PageProps<"/unete/[slug]/pase/[passId]">, "params">) {
   const { slug, passId } = await params;
   const { id, customer, program } = await findCustomerPass(slug, passId);
-  const [firstName] = customer.name.split(" ");
+  const [firstName = customer.name] = customer.name.split(" ");
 
   return (
     <>
@@ -67,25 +64,20 @@ async function PassConfirmation({
         <Image
           src={program.logo_url}
           alt={program.name}
-          width={180}
-          height={180}
+          width={144}
+          height={144}
           loading="eager"
-          className="mx-auto mb-12"
+          className="mx-auto"
         />
       )}
-      <h1 className="text-center text-2xl font-semibold text-balance text-neutral-900">
-        <Handwriting text={`hola ${firstName}`} />
-      </h1>
-      <p className="mt-4 mb-6 text-center text-base text-neutral-600">
-        Tu tarjeta de {customer.business.name} está lista.
-      </p>
-      <HighlightFrame color={customer.business.button_color}>
-        <RewardSummary
-          description={program.reward[0].description}
-          stampsRequired={program.stamps_required}
-        />
-        <WalletButtons passId={id} />
-      </HighlightFrame>
+      <PassWallet
+        passId={id}
+        firstName={firstName}
+        businessName={customer.business.name}
+        color={customer.business.button_color}
+        reward={program.reward[0].description}
+        stampsRequired={program.stamps_required}
+      />
     </>
   );
 }
