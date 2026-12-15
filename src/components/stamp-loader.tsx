@@ -10,6 +10,7 @@ const STILL_STAMPED = 3;
 const TONES = {
   default: { ring: "text-primary", empty: "fill-stamp-empty" },
   onPrimary: { ring: "text-on-primary", empty: "fill-on-primary-muted" },
+  current: { ring: "", empty: "fill-stamp-empty" },
 };
 
 type StampLoaderProps = {
