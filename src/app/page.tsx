@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 const SUPPORT_EMAIL = "contacto@punteko.com";
 
@@ -9,7 +10,7 @@ export default function Home() {
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 text-center">
         <Logo />
         <p className="text-lg text-balance text-neutral-600">
-          Tarjetas de sellos en Apple Wallet y Google Wallet para cafeterías y restaurantes.
+          {SITE_DESCRIPTION}
         </p>
         <a href={`mailto:${SUPPORT_EMAIL}`} className="text-base font-medium text-neutral-900 underline underline-offset-4">
           {SUPPORT_EMAIL}

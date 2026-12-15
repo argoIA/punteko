@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { SITE_DESCRIPTION, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,8 +19,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Punteko",
-  description: "Tarjetas de sellos en Apple Wallet y Google Wallet",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: "Punteko",
+    locale: "es_ES",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
