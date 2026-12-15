@@ -38,7 +38,7 @@ debajo el enlace "Aviso legal y privacidad", que lleva a `/legal`.
 - Indexables solo `/` y `/legal`, y son las únicas en el sitemap. El panel,
   el login y las páginas de `/unete` llevan `noindex`: son de cada negocio y
   de sus clientes, no de Punteko.
-- Fuera de producción (`APP_URL` distinto de `https://www.punteko.com`), el
+- Fuera de producción (`VERCEL_ENV` distinto de `production`), el
   `robots.txt` bloquea todo para que no se indexe staging.
 
 ## Aviso legal y privacidad (`/legal`)
