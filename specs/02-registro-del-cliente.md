@@ -67,25 +67,27 @@ trata como un cliente que ya existe (paso 3).
 
 ## Página `/unete/{slug}/pase/{pass_id}`
 - Logo del `program` (si tiene), centrado.
-- Saludo con la primera palabra de `customer.name` ("hola Lucía"), que se escribe solo
-  como a mano. Si el nombre tiene letras que no se pueden dibujar, sale en texto normal.
-- "Tu tarjeta de {business.name} está lista."
-- Premio del programa y los sellos que hacen falta para conseguirlo, en texto blanco
-  sobre `business.button_color`. Si hay varios premios, el más antiguo.
+- Saludo "Hola, {nombre}" con la primera palabra de `customer.name` y debajo
+  "Tu tarjeta de {business.name} está lista.". Cada palabra aparece por separado
+  (sube y pasa de desenfocada a nítida); sin animación con `prefers-reduced-motion`.
+- Adelanto de la tarjeta, en blanco sobre `business.button_color`: "Con {N} sellos
+  consigues", el premio y una casilla vacía por sello (hasta 7 en una fila; desde 8,
+  en dos filas). Si hay varios premios, el más antiguo.
 - Botones oficiales de Apple ("Añadir a Cartera de Apple") y Google ("Añadir a Google
-  Wallet"), sin modificar y siempre los dos (sin detectar el dispositivo). Apuntan a
-  `/api/wallet/apple/{pass_id}` y `/api/wallet/google/{pass_id}` (ver
+  Wallet"), sin modificar, apilados y siempre los dos (sin detectar el dispositivo).
+  Apuntan a `/api/wallet/apple/{pass_id}` y `/api/wallet/google/{pass_id}` (ver
   `04-pases-de-wallet.md`).
-- Al tocar uno de los dos botones, ambos se sustituyen por un spinner con
-  "Preparando tu tarjeta…" y se ignoran más toques mientras el servidor genera el
+- Al tocar uno de los dos botones, ambos se sustituyen por el icono de carga de sellos
+  con "Preparando tu tarjeta…" y se ignoran más toques mientras el servidor genera el
   pase.
-- El spinner se quita en cuanto el pase está generado: en Apple, cuando llega el
+- La carga se quita en cuanto el pase está generado: en Apple, cuando llega el
   `.pkpass` (la página no navega, así que lo detecta por la cookie
   `wallet-pass-ready`); en Google, cuando el cliente vuelve a la página. Entonces
-  se muestra "¡Listo!" con "Si no la añadiste, vuelve a intentarlo." y los dos
-  botones debajo.
-- Si pasados 15 segundos no ha llegado el pase, vuelven los botones sin el
-  mensaje, para poder reintentar.
+  el saludo se cambia por "¡Listo, {nombre}!" con "Tu tarjeta ya está en tu Wallet.
+  Enséñala en caja cada vez que vengas.", desaparecen los botones y abajo queda
+  "¿No te aparece? Vuelve a añadirla", que vuelve a mostrar el saludo y los botones.
+- Si pasados 15 segundos no ha llegado el pase, vuelven los botones con "No hemos
+  podido preparar tu tarjeta. Vuelve a intentarlo." encima, en rojo.
 - La URL sirve para volver más tarde a añadir el pase. Quien la tiene puede
   añadir el pase, así que solo se muestra al registrarse por primera vez o se
   envía al email del cliente.
