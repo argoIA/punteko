@@ -10,7 +10,7 @@ import { Pricing } from "./pricing";
 
 export const metadata: Metadata = {
   title: "Punteko para negocios",
-  robots: { index: false, follow: false },
+  description: SITE_DESCRIPTION
 };
 
 export default function BusinessPage() {
