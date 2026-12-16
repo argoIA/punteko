@@ -18,7 +18,7 @@ export default function BusinessPage() {
     <div className="mx-auto w-full max-w-[1160px] px-5 pt-[max(env(safe-area-inset-top),1.25rem)] lg:pt-8">
       <header className="flex flex-col items-start gap-1">
         <Logo />
-        <p className="text-sm text-text-muted lg:text-base">Para negocios</p>
+        <p className="text-xs text-text-muted lg:text-base">Para negocios</p>
       </header>
       <main>
         <Hero />
