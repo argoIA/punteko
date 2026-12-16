@@ -161,7 +161,7 @@ h1 {{ margin: 28px 0 0; font-family: "Manrope", sans-serif; font-size: 76px; fon
 .body {{ margin: 10px 0 0; font-size: 16px; line-height: 24px; color: {MUTED}; max-width: 420px }}
 .row {{ display: flex; align-items: flex-start; gap: 64px; margin-top: 20px }}
 .phone-wrap {{ width: 242px; height: 523px }}
-.phone-wrap .phone {{ transform: scale(.62); transform-origin: top left }}
+.phone-wrap .phone {{ zoom: .62 }}
 .notes {{ list-style: none; counter-reset: n; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; max-width: 500px }}
 .notes li {{ counter-increment: n; display: grid; grid-template-columns: 36px 1fr; row-gap: 2px }}
 .notes li::before {{ content: counter(n); grid-row: span 2; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 20px; line-height: 22px; color: {TEXT_ACCENT} }}
@@ -179,7 +179,7 @@ h1 {{ margin: 28px 0 0; font-family: "Manrope", sans-serif; font-size: 76px; fon
 .stl {{ font-size: 14px; font-weight: 600 }}
 .stl2 {{ font-weight: 400; color: {MUTED}; margin-top: 2px }}
 .scaled {{ width: 292px; height: 406px }}
-.scaled .card {{ transform: scale(.85); transform-origin: top left }}
+.scaled .card {{ zoom: .85 }}
 .g {{ background: {BG}; color: {FG}; display: flex; flex-direction: column; align-items: center; font-family: "Google Sans Flex", "Google Sans", "Roboto", Arial, sans-serif }}
 .g-logo {{ margin-top: 36px; width: 80px; height: 80px; border-radius: 50%; background: {BG}; border: 1px solid #333; display: flex; align-items: center; justify-content: center }}
 .g-issuer {{ margin-top: 14px; font-size: 19px; line-height: 24px }}
