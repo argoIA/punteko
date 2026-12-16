@@ -26,6 +26,10 @@ De arriba abajo. En escritorio (≥ 1024 px) el contenido va en un ancho de
 1120 px y cada bloque pasa a dos columnas: título a la izquierda y contenido a
 la derecha; en móvil, una sola columna. Diseño en Paper, página «Negocios».
 
+Las pantallas de ejemplo (pase, registro, expositor, escáner y pase de Apple
+Wallet) son maquetas en HTML y SVG con los datos de Casa Lisa, nunca imágenes:
+tienen que verse nítidas a cualquier tamaño.
+
 ### 1. Cabecera y portada
 - Cabecera: logo de Punteko y, debajo, "Para negocios".
 - Titular: "Tus clientes vuelven más. Y ahora sabes quiénes son." (la segunda

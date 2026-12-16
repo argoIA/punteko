@@ -1,11 +1,12 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
 import { StepProgress } from "./step-progress";
 
 export type Step = {
   number: number;
   text: string;
   background: string;
-  image: { src: string; alt: string; width: number; height: number; className: string };
+  illustration: ReactNode;
+  illustrationPosition: string;
 };
 
 type StepCardProps = {
@@ -29,13 +30,7 @@ export function StepCard({ step, isLast }: StepCardProps) {
         <p className="w-[170px] font-display text-2xl leading-[30px] font-semibold tracking-[-0.03em] text-text lg:w-[320px] lg:text-[28px] lg:leading-[34px]">
           {step.text}
         </p>
-        <Image
-          src={step.image.src}
-          alt={step.image.alt}
-          width={step.image.width}
-          height={step.image.height}
-          className={`absolute ${step.image.className}`}
-        />
+        <div className={`absolute ${step.illustrationPosition}`}>{step.illustration}</div>
       </div>
       <div className="bg-bg py-4">
         <StepProgress step={step.number} />

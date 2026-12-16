@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { Badge } from "@/components/badge";
+import { PassScreen } from "./pass-screen";
+import { PhoneFrame } from "./phone-frame";
 import { WhatsAppButton } from "./whatsapp-button";
 
 export function Hero() {
@@ -17,13 +18,9 @@ export function Hero() {
         <WhatsAppButton fitOnDesktop />
       </div>
       <figure className="relative flex justify-center pt-12 pb-2 lg:w-[380px] lg:pt-0">
-        <Image
-          src="/negocios/pase-en-telefono.webp"
-          alt="La tarjeta de Casa Lisa lista para añadir a Apple Wallet o Google Wallet"
-          width={240}
-          height={500}
-          priority
-        />
+        <PhoneFrame size="large" label="La tarjeta de Casa Lisa lista para añadir a Apple Wallet o Google Wallet">
+          <PassScreen withGreeting />
+        </PhoneFrame>
         <figcaption className="absolute top-2 left-1/2 -translate-x-1/2 lg:top-20 lg:right-0 lg:left-auto lg:translate-x-0">
           <Badge>Ejemplo</Badge>
         </figcaption>
