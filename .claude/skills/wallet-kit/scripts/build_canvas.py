@@ -17,7 +17,7 @@ hole = lambda k: "{{item.v." + k + "}}"
 
 
 def stamp_cells(width):
-    w, h = brand.stamp_size(width)
+    w, h = brand.stamp_size(brand.strip_stamp_width(width))
     svg = lambda body: f'<svg width="{w}" height="{h}" viewBox="0 0 {VW} {VH}" aria-hidden="true" style="overflow: visible; transform: rotate({{{{item.tilt}}}}deg)">{body}</svg>'
     return f'''<sc-for list="{{{{stamps}}}}" as="item" hint-placeholder-count="{TOTAL}">
       <div style="display: flex; align-items: center; justify-content: center">
@@ -94,7 +94,7 @@ card = f'''<div style="width: 343px; height: 477px; box-sizing: border-box; back
       <div style="font-size: 22px; line-height: 26px">{{{{headerValue}}}}</div>
     </div>
   </div>
-  <div style="height: 112px; margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); padding: 2px 30px; box-sizing: border-box">
+  <div style="height: 112px; margin-top: 8px; display: grid; grid-template-columns: repeat({brand.stamp_columns}, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); padding: 2px 30px; box-sizing: border-box">
     {stamp_cells(72)}
   </div>
   <div style="padding: 14px 16px 0 16px">
@@ -128,7 +128,7 @@ def big(index, is_filled):
     variant = brand.stickers.VARIANTS[index]
     ref = lambda k: f"{variant[k]}x{index}{int(is_filled)}" if k in brand.stickers.ID_KEYS else variant[k]
     body = brand.stickers.filled(ref) if is_filled else brand.stickers.empty(ref)
-    w, h = brand.stamp_size(180)
+    w, h = brand.stamp_size(brand.showcase_stamp_width(180, 160))
     return f'<div style="display: flex; justify-content: center"><svg width="{w}" height="{h}" viewBox="0 0 {VW} {VH}" role="img" aria-label="{"Sticker" if is_filled else "Hueco vacío"} {index + 1}" style="overflow: visible; transform: rotate({brand.stickers.TILTS[index]}deg)">{body}</svg></div>'
 
 
@@ -154,7 +154,7 @@ google_detail = f'''<div style="width: 390px; height: 844px; background: {BG}; c
     <div><div style="font-size: 16px; line-height: 22px; opacity: 0.9">{{{{progressLabel}}}}</div><div style="font-size: 17px; line-height: 24px; font-weight: 700">{REWARD}</div></div>
     <div style="text-align: right"><div style="font-size: 16px; line-height: 22px; opacity: 0.9">Sellos</div><div style="font-size: 17px; line-height: 24px; font-weight: 700">{{{{headerValue}}}}</div></div>
   </div>
-  <div style="margin-top: 18px; width: 390px; height: 128px; box-sizing: border-box; padding: 2px 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr))">{stamp_cells(82)}</div>
+  <div style="margin-top: 18px; width: 390px; height: 128px; box-sizing: border-box; padding: 2px 34px; display: grid; grid-template-columns: repeat({brand.stamp_columns}, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr))">{stamp_cells(82)}</div>
   <div style="margin-top: 22px; width: 354px; box-sizing: border-box; padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.08)">
     <div style="font-size: 17px; line-height: 22px; font-weight: 700">Nombre de miembro</div>
     <div style="margin-top: 2px; font-size: 16px; line-height: 22px; opacity: 0.85">{NAME}</div>
@@ -165,7 +165,7 @@ google_quick = f'''<div style="width: 390px; height: 844px; background: #121212;
   <div style="position: absolute; left: 16px; top: 60px; width: 358px; height: 226px; border-radius: 18px; background: {BG}; border: 1px solid #2A2A2A; overflow: hidden; display: flex; flex-direction: column">
     <div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px 0 16px">{logo_circle(34, 16)}<div style="font-size: 15px; line-height: 20px">{brand["businessName"]}</div></div>
     <div style="padding: 8px 16px 0 16px; font-size: 22px; line-height: 28px; font-weight: 700">{brand["programName"]}</div>
-    <div style="margin-top: auto; height: 120px; box-sizing: border-box; padding: 4px 34px 6px 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr))">{stamp_cells(70)}</div>
+    <div style="margin-top: auto; height: 120px; box-sizing: border-box; padding: 4px 34px 6px 34px; display: grid; grid-template-columns: repeat({brand.stamp_columns}, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr))">{stamp_cells(70)}</div>
   </div>
   <div style="position: absolute; left: 16px; top: 302px; width: 358px; height: 226px; border-radius: 18px; background: #2A2A2A"></div>
 </div>'''

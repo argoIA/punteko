@@ -25,7 +25,7 @@ def sticker(index, is_filled, width, tilt=None):
 
 
 def stamps(count, width):
-    return "".join(f'<div class="cell">{sticker(i, i < count, width)}</div>' for i in range(TOTAL))
+    return "".join(f'<div class="cell">{sticker(i, i < count, brand.strip_stamp_width(width))}</div>' for i in range(TOTAL))
 
 
 def apple_card(count):
@@ -112,8 +112,8 @@ google = page("La tarjeta en Google Wallet", "Así se ve en Android", f'''<div c
 ])}</div>''')
 
 variant_count = len(brand.stickers.VARIANTS)
-big_filled = "".join(f'<div>{sticker(i, True, 216, brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
-big_empty = "".join(f'<div>{sticker(i, False, 216, brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
+big_filled = "".join(f'<div>{sticker(i, True, brand.showcase_stamp_width(216, 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
+big_empty = "".join(f'<div>{sticker(i, False, brand.showcase_stamp_width(216, 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
 captions = brand["stampsCaptions"]
 stamp_page = page("Los sellos", brand["stampsTitle"], f'''<div class="grid3" style="grid-template-columns:repeat({variant_count},1fr)">{big_filled}</div>
 <div class="cap">{captions[0]}</div>
@@ -142,7 +142,7 @@ footer {{ position: absolute; right: 56px; bottom: 28px; display: flex; align-it
 .head {{ display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 12px 16px 6px; box-sizing: content-box }}
 .lbl {{ font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase }}
 .hv {{ font-size: 22px; line-height: 26px }}
-.strip {{ height: 112px; margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); padding: 2px 30px }}
+.strip {{ height: 112px; margin-top: 8px; display: grid; grid-template-columns: repeat({brand.stamp_columns}, 1fr); grid-template-rows: repeat(2, 1fr); padding: 2px 30px }}
 .cell {{ display: flex; align-items: center; justify-content: center }}
 .sec {{ padding: 14px 16px 0 }}
 .rw {{ font-size: 22px; line-height: 28px; margin-top: 2px }}
@@ -186,7 +186,7 @@ h1 {{ margin: 28px 0 0; font-family: "Manrope", sans-serif; font-size: 76px; fon
 .g-row {{ margin-top: 28px; width: 100%; padding: 0 18px; display: flex; justify-content: space-between; gap: 16px }}
 .g-l {{ font-size: 16px; line-height: 22px; opacity: .9 }}
 .g-v {{ font-size: 17px; line-height: 24px; font-weight: 700 }}
-.g-hero {{ margin-top: 18px; width: 390px; height: 128px; padding: 2px 34px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr) }}
+.g-hero {{ margin-top: 18px; width: 390px; height: 128px; padding: 2px 34px; display: grid; grid-template-columns: repeat({brand.stamp_columns}, 1fr); grid-template-rows: repeat(2, 1fr) }}
 .g-box {{ margin-top: 22px; width: 354px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.08) }}
 '''
 

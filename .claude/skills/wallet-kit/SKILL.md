@@ -26,7 +26,10 @@ Pide lo que falte, de una vez:
 
 ## 2. Analizar el Instagram
 - Ábrelo con Claude in Chrome (Brave), como dice el CLAUDE.md global. Haz zoom a la foto de perfil y mira varias publicaciones (empaques, local, productos) para sacar logo, colores y estilo.
-- Extrae el logo. Si no se puede descargar limpio, cálcalo a mano en SVG. Guárdalo en `logo.svg`.
+- Usa siempre el logo oficial, nunca un calco a ojo. Si el usuario no te pasa el archivo, sácalo de la foto de perfil a resolución completa (suele ser de 1080 px):
+  - Toma la imagen cuyo `alt` es «Foto del perfil de {cuenta}» y descárgala con `fetch` desde la página. No busques `profile_pic_url_hd` en el HTML: esa es la foto de la cuenta con la que está iniciada la sesión, no la de la marca.
+  - Muéstrala a 540 px CSS en la pestaña y guárdala con `zoom` y `save_to_disk` (sale a 1080 px). Cópiala a `clients/{slug}/wallet-kit/logo-instagram.png`.
+  - Si el logo es de formas planas, vectorízalo en la página con un `canvas`: traza el contorno píxel a píxel, simplifícalo (Ramer–Douglas–Peucker, ~1 px) y toma el color medio real. Guárdalo en `logo.svg` y usa ese color como acento.
 - Solo el logo: no añadas el nombre escrito al lado salvo que el usuario lo pida.
 - Elige el fondo de la tarjeta a partir de la marca (por ejemplo, negro si el logo es minimalista) y un color de acento sacado del logo. Proponlo en una línea y espera el OK.
 

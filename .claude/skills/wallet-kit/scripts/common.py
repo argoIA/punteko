@@ -31,6 +31,17 @@ class Brand:
         width = min(max_width, round(height * vw / vh))
         return f'<svg width="{width}" height="{height}" viewBox="{self.logo_viewbox}" role="img" aria-label="Logo de {self["businessName"]}">{self.logo_inner}</svg>'
 
+    @property
+    def stamp_columns(self):
+        return max(3, -(-self["stampsRequired"] // 2))
+
+    def strip_stamp_width(self, width):
+        return round(width * 3 / self.stamp_columns)
+
+    def showcase_stamp_width(self, width, max_height):
+        vw, vh = self.stickers.VIEWBOX
+        return min(width, round(max_height * vw / vh))
+
     def stamp_size(self, width):
         vw, vh = self.stickers.VIEWBOX
         return width, round(width * vh / vw)
