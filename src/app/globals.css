@@ -49,6 +49,10 @@
   --text-metric--line-height: 44px;
   --text-metric--letter-spacing: -0.04em;
   --color-canvas: #fcfcfc;
+  --color-step-1: #e6e7ff;
+  --color-step-2: #ffee9c;
+  --color-step-3: #daf1db;
+  --color-step-4: #fbdcef;
   --color-green-3: #e6f6eb;
   --color-green-9: #30a46c;
   --color-green-11: #218358;
@@ -125,4 +129,46 @@ body {
 
 body:has(> .bg-canvas) {
   background: var(--color-canvas);
+}
+
+.step-stack {
+  position: sticky;
+}
+
+@keyframes step-shrink {
+  to { scale: 0.95; }
+}
+
+@keyframes step-fill {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+.step-fill {
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  .step-shrink {
+    transform-origin: top;
+    animation: step-shrink linear both;
+    animation-range: entry 100% cover 60%;
+  }
+
+  .step-fill {
+    animation: step-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 60% entry 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-stack {
+    position: static;
+  }
+
+  .step-shrink,
+  .step-fill {
+    animation: none;
+  }
 }
