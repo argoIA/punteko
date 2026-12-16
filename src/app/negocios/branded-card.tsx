@@ -19,7 +19,9 @@ export function BrandedCard() {
       </SectionHeading>
       <figure className="relative h-[390px] w-[350px] shrink-0 lg:[zoom:1.3]">
         <figcaption className="absolute top-0 left-0">
-          <Badge>Ejemplo: así se ve en Apple Wallet</Badge>
+          <Badge variant="inverse" size="sm">
+            Así se ve en Apple Wallet
+          </Badge>
         </figcaption>
         <Image
           src="/negocios/pase-apple-wallet.webp"
