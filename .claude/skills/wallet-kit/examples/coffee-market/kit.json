@@ -1,0 +1,30 @@
+{
+  "slug": "coffee-market",
+  "businessName": "Coffee Market",
+  "programName": "Club Milhojas",
+  "rewardDescription": "Una milhojas de la casa",
+  "rewardShort": "su milhojas gratis",
+  "stampName": "Milhojas",
+  "stampsRequired": 6,
+  "demoStamps": 2,
+  "customerName": "Pier Ballotti",
+  "backgroundColor": "#0B0B0B",
+  "foregroundColor": "#FFFFFF",
+  "accentColor": "#D6BC5C",
+  "logoDescription": "La cartela dorada de Coffee Market sobre negro.",
+  "tagline": [
+    "Cada visita suma una milhojas a la tarjeta del cliente.",
+    "Al juntar seis, la siguiente es cortesía de la casa."
+  ],
+  "stampsTitle": "Milhojas coleccionables",
+  "stampsCaptions": [
+    "Tres formas de milhojas, cada una con su giro, como stickers pegados a mano.",
+    "Cada hueco vacío tiene la forma exacta del sticker que lo va a llenar."
+  ],
+  "benefits": [
+    ["Vuelven más seguido", "Cada sello es una razón para regresar.", "Con seis, la milhojas es cortesía de la casa."],
+    ["Siempre en el celular", "La tarjeta vive en Apple Wallet o Google Wallet.", "No se pierde ni se queda olvidada en casa."],
+    ["Avisos al instante", "Cada sello le llega al cliente como notificación.", "Así recuerda cuánto le falta para su premio."],
+    ["Sin trampas ni papel", "Cada tarjeta tiene su propio código QR.", "No hay tarjetas de cartón que se puedan copiar."]
+  ]
+}
