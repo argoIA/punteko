@@ -16,7 +16,7 @@ type StepCardProps = {
 export function StepCard({ step, isLast }: StepCardProps) {
   return (
     <li
-      className={`step-stack flex flex-col gap-4 bg-bg pb-4 motion-reduce:static ${isLast ? "" : "step-shrink"}`}
+      className={`step-stack flex flex-col motion-reduce:static ${isLast ? "" : "step-shrink"}`}
       style={{
         top: 24 + (step.number - 1) * 12,
         viewTimelineName: `--step-${step.number}`,
@@ -37,7 +37,9 @@ export function StepCard({ step, isLast }: StepCardProps) {
           className={`absolute ${step.image.className}`}
         />
       </div>
-      <StepProgress step={step.number} />
+      <div className="bg-bg py-4">
+        <StepProgress step={step.number} />
+      </div>
     </li>
   );
 }
