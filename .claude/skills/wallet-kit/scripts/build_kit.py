@@ -10,6 +10,9 @@ TOTAL = brand["stampsRequired"]
 DEMO = brand["demoStamps"]
 NAME = brand["customerName"]
 REWARD = brand["rewardDescription"]
+LIGHT = brand.config.get("pdfTheme") == "light"
+PAPER, INK, MUTED, FAINT = ("#FFFFFF", "#111111", "#555555", "#6B6B6B") if LIGHT else ("#070707", "#FFFFFF", "#BDBDBD", "#8A8A8A")
+TEXT_ACCENT = BG if LIGHT else ACCENT
 instance = itertools.count()
 
 
@@ -129,14 +132,14 @@ states_page = page("Estados", "Cómo avanza la tarjeta", f'<div class="states">{
 CSS = f'''
 @page {{ size: 297mm 210mm; margin: 0 }}
 * {{ box-sizing: border-box }}
-body {{ margin: 0; background: #000; font-family: "Inter", sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
-.page {{ width: 297mm; height: 210mm; position: relative; overflow: hidden; background: #070707; padding: 40px 56px; break-after: page }}
+body {{ margin: 0; background: {PAPER}; font-family: "Inter", sans-serif; color: {INK}; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
+.page {{ width: 297mm; height: 210mm; position: relative; overflow: hidden; background: {PAPER}; padding: 40px 56px; break-after: page }}
 .page:last-child {{ break-after: auto }}
 header {{ display: flex; align-items: center }}
-.kicker {{ margin-top: 28px; font-size: 15px; font-weight: 500; color: {ACCENT} }}
+.kicker {{ margin-top: 28px; font-size: 15px; font-weight: 500; color: {TEXT_ACCENT} }}
 h2 {{ margin: 4px 0 0; font-family: "Manrope", sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.02em }}
-footer {{ position: absolute; right: 56px; bottom: 28px; display: flex; align-items: flex-end; gap: 6px; font-size: 12px; line-height: 14px; color: #8A8A8A }}
-.pk {{ display: flex; align-items: flex-end; gap: 1px; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 15px; line-height: 15px; letter-spacing: -.05em; color: #fff }}
+footer {{ position: absolute; right: 56px; bottom: 28px; display: flex; align-items: flex-end; gap: 6px; font-size: 12px; line-height: 14px; color: {FAINT} }}
+.pk {{ display: flex; align-items: flex-end; gap: 1px; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 15px; line-height: 15px; letter-spacing: -.05em; color: {INK} }}
 .pk svg {{ width: 9px; height: 9px; margin-bottom: 2px }}
 .card {{ font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; width: 343px; height: 477px; background: {BG}; color: {FG}; border-radius: 12px; border: 1px solid #1F1F1F; display: flex; flex-direction: column; overflow: hidden }}
 .head {{ display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 12px 16px 6px; box-sizing: content-box }}
@@ -153,28 +156,28 @@ footer {{ position: absolute; right: 56px; bottom: 28px; display: flex; align-it
 .cover {{ display: flex; align-items: center; gap: 80px; padding: 56px 96px }}
 .cv-left {{ flex: 1 }}
 h1 {{ margin: 28px 0 0; font-family: "Manrope", sans-serif; font-size: 76px; font-weight: 800; letter-spacing: -.04em; line-height: 1 }}
-.sub {{ margin: 18px 0 0; font-size: 20px; font-weight: 600; color: {ACCENT} }}
-.sub2 {{ margin: 4px 0 18px; font-size: 18px; color: {ACCENT} }}
-.body {{ margin: 10px 0 0; font-size: 16px; line-height: 24px; color: #BDBDBD; max-width: 420px }}
+.sub {{ margin: 18px 0 0; font-size: 20px; font-weight: 600; color: {TEXT_ACCENT} }}
+.sub2 {{ margin: 4px 0 18px; font-size: 18px; color: {TEXT_ACCENT} }}
+.body {{ margin: 10px 0 0; font-size: 16px; line-height: 24px; color: {MUTED}; max-width: 420px }}
 .row {{ display: flex; align-items: flex-start; gap: 64px; margin-top: 20px }}
 .phone-wrap {{ width: 242px; height: 523px }}
 .phone-wrap .phone {{ transform: scale(.62); transform-origin: top left }}
 .notes {{ list-style: none; counter-reset: n; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; max-width: 500px }}
 .notes li {{ counter-increment: n; display: grid; grid-template-columns: 36px 1fr; row-gap: 2px }}
-.notes li::before {{ content: counter(n); grid-row: span 2; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 20px; line-height: 22px; color: {ACCENT} }}
+.notes li::before {{ content: counter(n); grid-row: span 2; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 20px; line-height: 22px; color: {TEXT_ACCENT} }}
 .notes b {{ font-size: 16px; font-weight: 600; line-height: 22px }}
-.notes span {{ font-size: 14px; line-height: 20px; color: #BDBDBD }}
+.notes span {{ font-size: 14px; line-height: 20px; color: {MUTED} }}
 .benefits {{ display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 72px; row-gap: 44px; margin-top: 48px; max-width: 900px }}
 .bf {{ display: flex; flex-direction: column }}
-.bn {{ font-family: "Manrope", sans-serif; font-weight: 700; font-size: 40px; line-height: 44px; color: {ACCENT}; margin-bottom: 10px }}
+.bn {{ font-family: "Manrope", sans-serif; font-weight: 700; font-size: 40px; line-height: 44px; color: {TEXT_ACCENT}; margin-bottom: 10px }}
 .bf b {{ font-family: "Manrope", sans-serif; font-size: 22px; font-weight: 700; line-height: 28px; margin-bottom: 8px }}
-.bf span {{ font-size: 16px; line-height: 24px; color: #BDBDBD }}
+.bf span {{ font-size: 16px; line-height: 24px; color: {MUTED} }}
 .grid3 {{ display: grid; margin-top: 22px; justify-items: center; align-items: center; height: 170px }}
-.cap {{ text-align: center; font-size: 13px; color: #A8A8A8; margin-top: 4px }}
+.cap {{ text-align: center; font-size: 13px; color: {MUTED}; margin-top: 4px }}
 .states {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 22px }}
 .st {{ display: flex; flex-direction: column; gap: 10px }}
 .stl {{ font-size: 14px; font-weight: 600 }}
-.stl2 {{ font-weight: 400; color: #A8A8A8; margin-top: 2px }}
+.stl2 {{ font-weight: 400; color: {MUTED}; margin-top: 2px }}
 .scaled {{ width: 292px; height: 406px }}
 .scaled .card {{ transform: scale(.85); transform-origin: top left }}
 .g {{ background: {BG}; color: {FG}; display: flex; flex-direction: column; align-items: center; font-family: "Google Sans Flex", "Google Sans", "Roboto", Arial, sans-serif }}

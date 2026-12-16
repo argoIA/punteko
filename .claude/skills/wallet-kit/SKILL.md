@@ -74,6 +74,7 @@ python3 .claude/skills/wallet-kit/scripts/build_kit.py clients/{slug}/wallet-kit
 ### Estilo del PDF (ya aprobado)
 - Títulos en Manrope y texto en Inter, que son las fuentes de Punteko. Dentro de las tarjetas, la fuente de cada Wallet: SF en Apple y Google Sans en Google.
 - Arriba de cada página solo el logo de la marca, sin texto.
+- Fondo negro por defecto. Si la tarjeta destaca más sobre blanco (p. ej. un rojo vivo), pon `"pdfTheme": "light"` en `kit.json`: páginas blancas y el color de la tarjeta como acento del texto, porque el acento claro no se lee sobre blanco.
 - Nada en mayúsculas salvo lo que el propio Wallet pone así («SELLOS»). Rótulos en minúscula normal.
 - Sin el punto medio «·» como separador: separa en dos líneas o dos párrafos.
 - Pasos numerados con el número solo, en el color de acento, sin círculo.
