@@ -68,13 +68,14 @@ python3 .claude/skills/wallet-kit/scripts/build_kit.py clients/{slug}/wallet-kit
 "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="clients/{slug}/wallet-kit-{slug}-punteko.pdf" "file://{scratchpad}/kit.html"
 ```
 - Un solo archivo: `clients/{slug}/wallet-kit-{slug}-punteko.pdf`.
-- Páginas: portada, ventajas del programa de fidelidad, iPhone, Android, sellos y estados.
+- Páginas: portada, ventajas del programa de fidelidad, iPhone, Android, sellos, estados y contacto.
+- La última página siempre es la de contacto («¿Te interesa? Hablemos»), con el WhatsApp y el correo de Punteko (`PUNTEKO_WHATSAPP` y `PUNTEKO_EMAIL` en `scripts/common.py`), enlazados para que se puedan tocar desde el PDF. Así, si el cliente lo revisa días después, sabe cómo escribirnos.
 - Léelo con `Read` página por página (textos cortados, líneas que dejan una palabra sola, solapes). Corrige y vuelve a exportar. Luego mándalo con `SendUserFile`.
 
 ### Estilo del PDF (ya aprobado)
 - Títulos en Manrope y texto en Inter, que son las fuentes de Punteko. Dentro de las tarjetas, la fuente de cada Wallet: SF en Apple y Google Sans en Google.
 - Arriba de cada página solo el logo de la marca, sin texto.
-- Fondo negro por defecto. Si la tarjeta destaca más sobre blanco (p. ej. un rojo vivo), pon `"pdfTheme": "light"` en `kit.json`: páginas blancas y el color de la tarjeta como acento del texto, porque el acento claro no se lee sobre blanco.
+- Fondo negro por defecto. Si la tarjeta destaca más sobre blanco (p. ej. un rojo vivo), pon `"pdfTheme": "light"` en `kit.json`: páginas blancas y el color de la tarjeta como acento del texto, porque el acento claro no se lee sobre blanco. Para otro fondo de página, añade `"pdfPaper"` (p. ej. el crema de la marca); si el color de la tarjeta es claro, fija el acento del texto con `"pdfAccent"`.
 - Nada en mayúsculas salvo lo que el propio Wallet pone así («SELLOS»). Rótulos en minúscula normal.
 - Sin el punto medio «·» como separador: separa en dos líneas o dos párrafos.
 - Pasos numerados con el número solo, en el color de acento, sin círculo.

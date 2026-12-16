@@ -132,8 +132,8 @@ def big(index, is_filled):
     return f'<div style="display: flex; justify-content: center"><svg width="{w}" height="{h}" viewBox="0 0 {VW} {VH}" role="img" aria-label="{"Sticker" if is_filled else "Hueco vacío"} {index + 1}" style="overflow: visible; transform: rotate({brand.stickers.TILTS[index]}deg)">{body}</svg></div>'
 
 
-stamps_board = f'''<div style="width: 720px; height: 470px; box-sizing: border-box; background: #0B0B0B; color: #FFFFFF; font-family: system-ui, sans-serif; padding: 36px 40px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span style="color: {ACCENT}">Conseguido</span><span style="color: #A89A6E">Vacío, con la misma forma y giro</span></div>
+stamps_board = f'''<div style="width: 720px; height: 470px; box-sizing: border-box; background: {BG}; color: {FG}; font-family: system-ui, sans-serif; padding: 36px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>Conseguido</span><span style="opacity: 0.75">Vacío, con la misma forma y giro</span></div>
 <div style="display: grid; grid-template-columns: repeat({count}, minmax(0, 1fr)); grid-template-rows: repeat(2, 170px); align-items: center; row-gap: 24px">
 {"".join(big(i, True) for i in range(count))}{"".join(big(i, False) for i in range(count))}
 </div>

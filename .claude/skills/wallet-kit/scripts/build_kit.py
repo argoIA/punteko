@@ -1,6 +1,6 @@
 import itertools
 import sys
-from common import Brand, progress_label, punteko_logo, qr_svg
+from common import PUNTEKO_EMAIL, PUNTEKO_WHATSAPP, Brand, progress_label, punteko_logo, qr_svg
 
 brand = Brand(sys.argv[1])
 ACCENT = brand["accentColor"]
@@ -11,8 +11,8 @@ DEMO = brand["demoStamps"]
 NAME = brand["customerName"]
 REWARD = brand["rewardDescription"]
 LIGHT = brand.config.get("pdfTheme") == "light"
-PAPER, INK, MUTED, FAINT = ("#FFFFFF", "#111111", "#555555", "#6B6B6B") if LIGHT else ("#070707", "#FFFFFF", "#BDBDBD", "#8A8A8A")
-TEXT_ACCENT = BG if LIGHT else ACCENT
+PAPER, INK, MUTED, FAINT = (brand.config.get("pdfPaper", "#FFFFFF"), "#111111", "#555555", "#6B6B6B") if LIGHT else ("#070707", "#FFFFFF", "#BDBDBD", "#8A8A8A")
+TEXT_ACCENT = brand.config.get("pdfAccent", BG) if LIGHT else ACCENT
 instance = itertools.count()
 
 
@@ -115,8 +115,8 @@ google = page("La tarjeta en Google Wallet", "Así se ve en Android", f'''<div c
 ])}</div>''')
 
 variant_count = len(brand.stickers.VARIANTS)
-big_filled = "".join(f'<div>{sticker(i, True, brand.showcase_stamp_width(216, 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
-big_empty = "".join(f'<div>{sticker(i, False, brand.showcase_stamp_width(216, 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
+big_filled = "".join(f'<div>{sticker(i, True, brand.showcase_stamp_width(min(216, 960 // variant_count), 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
+big_empty = "".join(f'<div>{sticker(i, False, brand.showcase_stamp_width(min(216, 960 // variant_count), 160), brand.stickers.TILTS[i])}</div>' for i in range(variant_count))
 captions = brand["stampsCaptions"]
 stamp_page = page("Los sellos", brand["stampsTitle"], f'''<div class="grid3" style="grid-template-columns:repeat({variant_count},1fr)">{big_filled}</div>
 <div class="cap">{captions[0]}</div>
@@ -128,6 +128,9 @@ states = "".join(
     f'<div class="st"><div class="stl"><div>{title}</div><div class="stl2">{n} sellos</div></div><div class="scaled">{apple_card(n)}</div></div>'
     for title, n in [("Recién creada", 0), ("A mitad", half), ("Premio listo", TOTAL)])
 states_page = page("Estados", "Cómo avanza la tarjeta", f'<div class="states">{states}</div>')
+whatsapp_link = "https://wa.me/" + "".join(ch for ch in PUNTEKO_WHATSAPP if ch.isdigit())
+contact_page = page("¿Te interesa?", "Hablemos", f'''<p class="body" style="margin-top:18px">Si quieres esta tarjeta para tu negocio, escríbeme cuando quieras y la dejamos lista.</p>
+<div class="contact"><div><div class="cl">WhatsApp</div><a class="cv" href="{whatsapp_link}">{PUNTEKO_WHATSAPP}</a></div><div><div class="cl">Correo</div><a class="cv" href="mailto:{PUNTEKO_EMAIL}">{PUNTEKO_EMAIL}</a></div></div>''')
 
 CSS = f'''
 @page {{ size: 297mm 210mm; margin: 0 }}
@@ -167,6 +170,9 @@ h1 {{ margin: 28px 0 0; font-family: "Manrope", sans-serif; font-size: 76px; fon
 .notes li::before {{ content: counter(n); grid-row: span 2; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 20px; line-height: 22px; color: {TEXT_ACCENT} }}
 .notes b {{ font-size: 16px; font-weight: 600; line-height: 22px }}
 .notes span {{ font-size: 14px; line-height: 20px; color: {MUTED} }}
+.contact {{ display: flex; gap: 96px; margin-top: 56px }}
+.cl {{ font-size: 15px; color: {MUTED}; margin-bottom: 6px }}
+.cv {{ font-family: "Manrope", sans-serif; font-size: 30px; font-weight: 700; color: {INK}; text-decoration: none }}
 .benefits {{ display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 72px; row-gap: 44px; margin-top: 48px; max-width: 900px }}
 .bf {{ display: flex; flex-direction: column }}
 .bn {{ font-family: "Manrope", sans-serif; font-weight: 700; font-size: 40px; line-height: 44px; color: {TEXT_ACCENT}; margin-bottom: 10px }}
@@ -197,5 +203,5 @@ FONTS = (
     '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">'
     '<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">'
 )
-html = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Wallet Kit {brand["businessName"]}</title>{FONTS}<style>{CSS}</style></head><body>{cover}{benefits}{apple}{google}{stamp_page}{states_page}</body></html>'
+html = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Wallet Kit {brand["businessName"]}</title>{FONTS}<style>{CSS}</style></head><body>{cover}{benefits}{apple}{google}{stamp_page}{states_page}{contact_page}</body></html>'
 open(sys.argv[2], "w").write(html)

@@ -7,6 +7,8 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 PUNTEKO_BLUE = "#2340D9"
+PUNTEKO_EMAIL = "contacto@punteko.com"
+PUNTEKO_WHATSAPP = "+34 678 35 39 13"
 RING = [(21, 6.5), (33.56, 13.75), (33.56, 28.25), (21, 35.5), (8.44, 28.25), (8.44, 13.75)]
 QR_FINDERS = "M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM18,0h7v7h-7zM19,1v5h5v-5zM20,2h3v3h-3zM0,18h7v7h-7zM1,19v5h5v-5zM2,20h3v3h-3z"
 
