@@ -27,7 +27,7 @@ De arriba abajo. En escritorio (≥ 1024 px) el contenido va en un ancho de
 la derecha; en móvil, una sola columna. Diseño en Paper, página «Negocios».
 
 ### 1. Cabecera y portada
-- Cabecera: logo de Punteko a la izquierda y "Para negocios" a la derecha.
+- Cabecera: logo de Punteko y, debajo, "Para negocios".
 - Titular: "Tus clientes vuelven más. Y ahora sabes quiénes son." (la segunda
   frase en `primary`).
 - Subtítulo: "Tarjetas de sellos en el teléfono de tus clientes, con Apple
