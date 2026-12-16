@@ -8,9 +8,9 @@ import { SectionHeading } from "./section-heading";
 const ANNOTATIONS = [
   { label: "Tu logo", left: 23, top: 87, lineWidth: 205 },
   { label: "Tus sellos", left: 192, top: 128, lineWidth: 36 },
-  { label: "Tu premio", left: 166, top: 196, lineWidth: 62 },
-  { label: "Su QR", left: 154, top: 280, lineWidth: 74 },
-  { label: "Tu regla", left: 134, top: 354, lineWidth: 94 },
+  { label: "Tu premio", left: 166, top: 212, lineWidth: 62 },
+  { label: "Su QR", left: 154, top: 296, lineWidth: 74 },
+  { label: "Tu regla", left: 134, top: 370, lineWidth: 94 },
 ];
 
 export function BrandedCard() {
@@ -19,7 +19,7 @@ export function BrandedCard() {
       <SectionHeading title="Tu tarjeta, con tu marca">
         Tu logo, tus colores, tus sellos, tu premio y tus reglas. La diseñamos por ti.
       </SectionHeading>
-      <figure className="relative h-[390px] w-[350px] shrink-0 lg:[zoom:1.3]">
+      <figure className="relative h-[406px] w-[350px] shrink-0 lg:[zoom:1.3]">
         <figcaption className="absolute top-0 left-0">
           <Badge variant="inverse" size="xs">
             <Image src={appleWalletIcon} alt="" className="h-2.5 w-auto" />
@@ -33,7 +33,7 @@ export function BrandedCard() {
         >
           <ApplePassMock />
         </div>
-        <p className="absolute top-[354px] left-0 text-sm leading-5 text-text-muted">1 sello por consumo</p>
+        <p className="absolute top-[370px] left-0 text-sm leading-5 text-text-muted">1 sello por consumo</p>
         {ANNOTATIONS.map((annotation) => (
           <Annotation key={annotation.label} {...annotation} />
         ))}
