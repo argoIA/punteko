@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Badge } from "@/components/badge";
+import appleWalletIcon from "./apple-wallet-icon.svg";
 import { Annotation } from "./annotation";
 import { SectionHeading } from "./section-heading";
 
@@ -19,8 +20,9 @@ export function BrandedCard() {
       </SectionHeading>
       <figure className="relative h-[390px] w-[350px] shrink-0 lg:[zoom:1.3]">
         <figcaption className="absolute top-0 left-0">
-          <Badge variant="inverse" size="sm">
-            Así se ve en Apple Wallet
+          <Badge variant="inverse" size="xs">
+            <Image src={appleWalletIcon} alt="" className="h-2.5 w-auto" />
+            Ejemplo en Apple Wallet
           </Badge>
         </figcaption>
         <Image

@@ -39,7 +39,7 @@ la derecha; en móvil, una sola columna. Diseño en Paper, página «Negocios».
 ### 2. Tu tarjeta, con tu marca
 - Título: "Tu tarjeta, con tu marca" y "Tu logo, tus colores, tus sellos, tu
   premio y tus reglas. La diseñamos por ti."
-- Etiqueta pequeña en negro "Así se ve en Apple Wallet" y el pase de Casa Lisa tal
+- Etiqueta pequeña en negro con el icono de Wallet y "Ejemplo en Apple Wallet", y el pase de Casa Lisa tal
   como lo pinta Apple Wallet: logo, "SELLOS 2/6", tira con las 6 caritas
   (2 selladas), "TE FALTAN 4 PARA · Un tiramisú della casa" y el QR.
 - Anotaciones (círculo + línea + texto): "Tu logo", "Tus sellos", "Tu premio",

@@ -10,7 +10,7 @@ const BADGE_VARIANTS = {
 
 const BADGE_SIZES = {
   md: "h-7 px-2.5 text-sm",
-  sm: "h-6 px-2 text-xs",
+  xs: "h-5 px-1.5 text-[11px]",
 };
 
 type BadgeProps = {
@@ -22,7 +22,7 @@ type BadgeProps = {
 export function Badge({ variant = "neutral", size = "md", children }: BadgeProps) {
   return (
     <span
-      className={`inline-flex w-fit shrink-0 items-center rounded-full font-medium whitespace-nowrap ${BADGE_SIZES[size]} ${BADGE_VARIANTS[variant]}`}
+      className={`inline-flex w-fit shrink-0 items-center gap-1 rounded-full font-medium whitespace-nowrap ${BADGE_SIZES[size]} ${BADGE_VARIANTS[variant]}`}
     >
       {children}
     </span>
