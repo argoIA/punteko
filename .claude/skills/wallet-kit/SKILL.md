@@ -79,7 +79,21 @@ Lo que engancha es la primera línea: es lo único que se ve en la vista previa 
 - Manda primero la imagen y después el texto. La vista previa enseña el último mensaje, y una foto sale solo como «Envió una foto».
 - Primera línea: el gancho, con el producto en las palabras de la marca. Ejemplo: «Tu frozé, ahora en Apple Wallet».
 - Nada de presentarse al principio («Hola, soy Andrés de…»): eso va después, si va.
-- Luego, dos o tres líneas: qué es (cada visita suma un sello y al completar la tarjeta, el premio), que es una propuesta y todo se ajusta, y una pregunta corta para que respondan.
+- Luego, dos o tres líneas: qué es (cada visita suma un sello y al completar la tarjeta, el premio), una ventaja para el negocio (conocer a sus clientes, premiar a los que más vienen, que vuelvan más seguido), que es una propuesta y todo se ajusta, y una pregunta corta para que respondan.
+- La pregunta final es el siguiente paso real de la venta, como «¿Les interesan más detalles?». Nunca prometas algo que aún no existe, como «¿Te la enseño funcionando?».
+- Nada de frases genéricas («de la casa», «cortesía de la casa»): el premio con su nombre del menú.
+
+### Cuidados con Instagram
+Instagram bloquea los DMs a cuentas que no te siguen si los toma como spam: el mensaje sale con un ícono rojo y no explica por qué.
+- Antes de escribir, sigue a la marca y dale like a un par de publicaciones.
+- No copies y pegues el mismo texto en varios negocios: cambia al menos la primera línea.
+- Pocos DMs a desconocidos por día.
+- Si un mensaje no sale, no reintentes: cada intento alarga el bloqueo. Revisa Configuración → Estado de la cuenta y espera de 24 a 48 horas.
+
+### Plan B: WhatsApp
+Si el DM no sale, escribe al WhatsApp del negocio (bio, web o tienda de pedidos). Ahí la imagen sí llega.
+- Manda primero la imagen y después el texto, con un «¡Hola!» delante del gancho.
+- Suele ser el número de pedidos: añade al final que se lo pasen a quien lleva el negocio.
 
 ## 6. Lienzo en Claude Design (solo si lo piden)
 - Llama a `guide` con `intent: "design"` y crea el lienzo con `create_from_type` y el título «{Marca}, Wallet Kit».
