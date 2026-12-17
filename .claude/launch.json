@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "punteko-dev",
+      "url": "http://localhost:3002"
+    },
+    {
+      "name": "punteko-build-check",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["start", "--port", "3004"],
+      "port": 3004
+    }
+  ]
+}

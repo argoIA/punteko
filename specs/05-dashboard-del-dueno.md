@@ -92,8 +92,14 @@
 - Al pie de la página, discreto, el enlace "Aviso legal y privacidad" a
   `/legal` (`07-web-publica.md`), en los dos pasos.
 - El email lo envía Supabase Auth con Resend como SMTP. Su plantilla es
-  `supabase/templates/login-code.html` y el asunto, "{{ .Token }} es tu
-  código de Punteko"; se copian a mano en Supabase.
+  `supabase/templates/login-code.html` y el asunto, "Tu código de
+  verificación de Punteko: {{ .Token }}"; se copian a mano en Supabase
+  (Authentication → Emails → Templates → Magic link), primero en staging y
+  luego en prod. El texto dice "código de verificación", lleva el código en
+  el asunto y en una vista previa oculta y avisa de que caduca, para que
+  Gmail ofrezca "Copiar código". El logo es `public/email-logo.png`, cargado
+  desde `{{ .SiteURL }}`, así que la Site URL de cada proyecto de Supabase
+  debe ser su dominio sin barra final.
 - La sesión dura lo que dure la de Supabase Auth (se renueva sola); el dueño
   no tiene que volver a entrar cada día.
 - "Cerrar sesión" (en el menú del avatar de la cabecera) abre un diálogo
