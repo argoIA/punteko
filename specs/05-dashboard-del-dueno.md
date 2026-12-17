@@ -55,7 +55,9 @@
    el botón "Enviar código".
 2. Al enviarse el código se pasa a `/login/code`: el título "Ingresa el
    código", debajo "Lo enviamos a {email}", seis casillas (una por dígito)
-   y el botón "Entrar". Mientras se comprueba, el
+   y el botón "Entrar". Al completar las seis casillas (al escribir, pegar o
+   autocompletar) el código se comprueba solo, sin pulsar "Entrar"; si ya se
+   está comprobando, no se vuelve a enviar. Mientras se comprueba, el
    botón muestra un candado que tiembla; si el código es correcto, el candado
    se abre, se crea la sesión (cookies) y se pasa a `/dashboard`; si no,
    el candado se sacude y vuelve "Entrar".

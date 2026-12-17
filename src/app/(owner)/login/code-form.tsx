@@ -49,6 +49,12 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
     {},
   );
 
+  function submitUnlessChecking() {
+    if (!isPending && lockState === null) {
+      form.current?.requestSubmit();
+    }
+  }
+
   useEffect(() => {
     form.current?.querySelector("input")?.focus();
   }, [state]);
@@ -65,7 +71,11 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
           Lo enviamos a <strong className="font-semibold text-text">{email}</strong>
         </p>
       </div>
-      <CodeInput error={isEditing ? undefined : state.error} onEdit={() => setEditing(true)} />
+      <CodeInput
+        error={isEditing ? undefined : state.error}
+        onEdit={() => setEditing(true)}
+        onComplete={submitUnlessChecking}
+      />
       <Button
         type="submit"
         isPending={isPending || lockState !== null}
