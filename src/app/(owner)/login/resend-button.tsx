@@ -43,7 +43,8 @@ export function ResendButton({ sentAt: initialSentAt, renderedAt }: ResendButton
     <div className="flex flex-col items-center">
       <p className="flex items-center gap-0.5 text-sm text-text-muted">
         ¿No recibiste un código?
-        <Button type="button" variant="ghost" onClick={resend} disabled={isResending || seconds > 0}>
+      </p>
+      <Button type="button" variant="ghost" onClick={resend} disabled={isResending || seconds > 0}>
           {isResending ? (
             "Reenviando…"
           ) : seconds > 0 ? (
@@ -53,8 +54,7 @@ export function ResendButton({ sentAt: initialSentAt, renderedAt }: ResendButton
           ) : (
             "Reenviar ahora"
           )}
-        </Button>
-      </p>
+      </Button>
       {error && (
         <p role="alert" className="text-sm text-danger-text">
           {error}
