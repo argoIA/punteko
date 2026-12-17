@@ -53,6 +53,8 @@ export function CodeForm({ email, sentAt, renderedAt }: CodeFormProps) {
     form.current?.querySelector("input")?.focus();
   }, [state]);
 
+  useEffect(() => () => setLockState(null), []);
+
   return (
     <form ref={form} action={formAction} className="flex flex-col gap-4">
       <div className="mb-4 flex flex-col gap-2">
