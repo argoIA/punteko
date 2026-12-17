@@ -15,7 +15,7 @@ export function PriceCard() {
       <Badge variant="success">Precio fundador · 10 primeros negocios</Badge>
       <div className="flex flex-col gap-1">
         <p className="flex items-baseline gap-2">
-          <span className="font-mono text-[56px] leading-[60px] font-semibold tracking-[-0.04em] text-text">$20</span>
+          <span className="font-mono text-[56px] leading-[60px] font-medium tracking-[-0.04em] text-text">$20</span>
           <span className="text-base text-text-muted">/mes por local</span>
         </p>
         <p className="text-sm text-text-muted">

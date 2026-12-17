@@ -35,7 +35,6 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 12. Colores: usa siempre los tokens que ya existen en Paper (`--color-success-*`, `--color-danger-*`, `--color-primary`, etc.). No los cambies ni crees colores nuevos sin preguntarme. Radix Colors (https://www.radix-ui.com/colors) solo como referencia si hace falta un color que aún no tenga token.
 
 ## Rediseño (UI/UX)
-- Se trabaja en la rama `redesign`, no en `staging`.
 - El sistema de diseño vive en Paper, en el archivo "Punteko — Sistema de diseño" (páginas Fundamentos, Componentes y una por pantalla). Usa siempre sus tokens.
 - Mobile first: cada componente y cada pantalla se diseña primero a 390 px.
 - En Paper, cada componente va en su propio artboard de la página Componentes, con el nombre del componente.

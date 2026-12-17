@@ -24,7 +24,7 @@ export function CustomerRow({ customer }: CustomerRowProps) {
           isFull={customer.hasFullCard}
         />
       </td>
-      <td className={`${tableCellClass} text-right font-mono font-semibold text-text`}>{customer.redemptionCount}</td>
+      <td className={`${tableCellClass} text-right font-mono font-medium text-text`}>{customer.redemptionCount}</td>
     </tr>
   );
 }

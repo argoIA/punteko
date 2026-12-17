@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { Inter, DM_Mono, Manrope } from "next/font/google";
 import { SITE_DESCRIPTION, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -13,8 +13,9 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  weight: ["400", "500"],
   subsets: ["latin"],
 });
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full font-sans antialiased`}
+      className={`${inter.variable} ${manrope.variable} ${dmMono.variable} h-full font-sans antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
