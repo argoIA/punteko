@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { StampRing } from "./stamp-ring";
 
 const STAMP_COUNT = 6;
-const STAMP_INTERVAL_MS = 150;
-const STILL_STAMPED = 3;
+const STEP_COUNT = STAMP_COUNT * 2;
+const STEP_INTERVAL_MS = 150;
+const STILL_STEP = 3;
 
 const TONES = {
   default: { ring: "text-primary", empty: "fill-stamp-empty" },
@@ -19,20 +20,23 @@ type StampLoaderProps = {
 };
 
 export function StampLoader({ tone = "default", className = "size-6" }: StampLoaderProps) {
-  const [stamped, setStamped] = useState(STILL_STAMPED);
+  const [step, setStep] = useState(STILL_STEP);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
-    const timer = setInterval(() => setStamped((count) => (count + 1) % (STAMP_COUNT + 1)), STAMP_INTERVAL_MS);
+    const timer = setInterval(() => setStep((current) => (current + 1) % STEP_COUNT), STEP_INTERVAL_MS);
     return () => clearInterval(timer);
   }, []);
 
+  const isFilling = step <= STAMP_COUNT;
+
   return (
     <StampRing
-      stamped={stamped}
-      className={`shrink-0 ${TONES[tone].ring} ${className}`}
+      stamped={isFilling ? step : STAMP_COUNT}
+      firstStamped={isFilling ? 0 : step - STAMP_COUNT}
+      className={`shrink-0 [&_circle]:transition-colors ${TONES[tone].ring} ${className}`}
       emptyClassName={TONES[tone].empty}
     />
   );

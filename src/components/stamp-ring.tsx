@@ -9,11 +9,12 @@ const STAMP_CENTERS = [
 
 type StampRingProps = {
   stamped: number;
+  firstStamped?: number;
   className?: string;
   emptyClassName?: string;
 };
 
-export function StampRing({ stamped, className, emptyClassName = "fill-stamp-empty" }: StampRingProps) {
+export function StampRing({ stamped, firstStamped = 0, className, emptyClassName = "fill-stamp-empty" }: StampRingProps) {
   return (
     <svg viewBox="0 0 42 42" aria-hidden="true" className={className}>
       {STAMP_CENTERS.map(([cx, cy], index) => (
@@ -22,7 +23,7 @@ export function StampRing({ stamped, className, emptyClassName = "fill-stamp-emp
           cx={cx}
           cy={cy}
           r="6.5"
-          className={index < stamped ? "fill-current" : emptyClassName}
+          className={index >= firstStamped && index < stamped ? "fill-current" : emptyClassName}
         />
       ))}
     </svg>
