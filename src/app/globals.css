@@ -10,7 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
-  --font-mono: var(--font-dm-mono);
+  --font-mono: var(--font-chivo-mono);
   --text-sm--letter-spacing: -0.006em;
   --text-base--letter-spacing: -0.011em;
 }
