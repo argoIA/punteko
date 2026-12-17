@@ -19,7 +19,12 @@ export function PhoneFrame({ size, label, children }: PhoneFrameProps) {
   return (
     <div role="img" aria-label={label} className={`flex shrink-0 flex-col bg-text ${frame}`}>
       <div className={`relative flex-1 overflow-hidden bg-bg ${screen}`}>
-        <div aria-hidden="true" inert className="w-[390px]" style={{ zoom: width / SCREEN_WIDTH }}>
+        <div
+          aria-hidden="true"
+          inert
+          className="h-[844px] w-[390px] origin-top-left"
+          style={{ transform: `scale(${width / SCREEN_WIDTH})` }}
+        >
           {children}
         </div>
         <span className={`absolute left-1/2 -translate-x-1/2 rounded-full bg-text ${island}`} />

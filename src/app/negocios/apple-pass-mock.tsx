@@ -5,9 +5,12 @@ import { QrCode } from "./qr-code";
 
 const PASS_TEXT = "font-[system-ui] text-[#1A1A1A]";
 const PASS_LABEL = "text-[9px] leading-3 font-semibold tracking-[0.04em]";
+const MAX_STAMPS_IN_ONE_ROW = 5;
 
 export function ApplePassMock() {
   const stampsLeft = CASA_LISA.stampsRequired - CASA_LISA.stamped;
+  const rows = CASA_LISA.stampsRequired > MAX_STAMPS_IN_ONE_ROW ? 2 : 1;
+  const columns = Math.ceil(CASA_LISA.stampsRequired / rows);
 
   return (
     <div className={`flex w-[230px] flex-col overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/8%),0_8px_24px_rgb(0_0_0/12%)] ${PASS_TEXT}`}>
@@ -20,10 +23,12 @@ export function ApplePassMock() {
           </p>
         </div>
       </div>
-      <div className="flex h-[72px] items-center justify-center gap-1.5 bg-[#F3F6FB]">
-        {Array.from({ length: CASA_LISA.stampsRequired }, (_, index) => (
-          <CasaLisaStamp key={index} stamped={index < CASA_LISA.stamped} className="size-7" />
-        ))}
+      <div className="flex h-[88px] items-center justify-center bg-[#F3F6FB]">
+        <div className="grid gap-x-6 gap-y-1.5" style={{ gridTemplateColumns: `repeat(${columns}, 38px)` }}>
+          {Array.from({ length: CASA_LISA.stampsRequired }, (_, index) => (
+            <CasaLisaStamp key={index} stamped={index < CASA_LISA.stamped} className="size-[38px]" />
+          ))}
+        </div>
       </div>
       <div className="flex flex-col px-3.5 pt-2.5">
         <p className={PASS_LABEL}>TE FALTAN {stampsLeft} PARA</p>
