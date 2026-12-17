@@ -33,6 +33,12 @@ Pide lo que falte, de una vez:
 - Solo el logo: no añadas el nombre escrito al lado salvo que el usuario lo pida.
 - Elige el fondo de la tarjeta a partir de la marca (por ejemplo, negro si el logo es minimalista) y un color de acento sacado del logo. Proponlo en una línea y espera el OK.
 
+## Lenguaje de marca (siempre)
+La coherencia con el lenguaje de la marca es lo más importante del kit. Todo el texto (`kit.json`, lienzo y PDF) habla como habla la marca:
+- Usa sus propias palabras para el producto, el premio y el programa, sacadas de su Instagram (bio, publicaciones, empaques). Ejemplo: Frozé llama «froze» a su producto, así que nunca «tarrina», «helado» ni «vaso».
+- Antes de enseñar textos, haz una lista corta de sus términos (producto, premio, eslogan) y úsala en `stampName`, `stampsTitle`, `stampsCaptions`, `tagline`, `rewardDescription`, `logoDescription`, `benefits`, `stampLineApple` y `stampLineGoogle` (estas dos sustituyen las frases fijas de «sticker» en las páginas del iPhone y de Android).
+- Revisa el PDF buscando palabras genéricas que la marca no usa y cámbialas.
+
 ## 3. Dibujar los sellos
 El sello es el producto estrella dibujado como sticker coleccionable. Escribe `stickers.py` con la misma interfaz que el ejemplo: `VIEWBOX`, `TILTS`, `ORDER`, `ID_KEYS`, `VARIANTS`, `filled(ref)` y `empty(ref)`. Usa las ayudas de `scripts/hand_drawn.py`.
 
@@ -80,7 +86,7 @@ python3 .claude/skills/wallet-kit/scripts/build_kit.py clients/{slug}/wallet-kit
 - Sin el punto medio «·» como separador: separa en dos líneas o dos párrafos.
 - Pasos numerados con el número solo, en el color de acento, sin círculo.
 - Abajo a la derecha, «Hecho con» y el logo de Punteko en pequeño.
-- Español latino neutro: «celular», «sticker», «negocio», «cortesía de la casa». Nada de «móvil», «pegatina», «local» ni «corre por la casa».
+- Español latino neutro: «celular», «sticker», «negocio», «cortesía de la casa». Nada de «móvil», «pegatina», «local» ni «corre por la casa». Los términos propios de la marca mandan sobre estos (ver «Lenguaje de marca»).
 - La página de ventajas va muy resumida: cuatro ideas con título y dos líneas cada una. Adapta los textos de `benefits` en `kit.json` a la marca y su premio.
 
 ## 6. Cierre

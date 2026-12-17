@@ -101,7 +101,7 @@ benefits = page("Por qué un programa de fidelidad", "Clientes que vuelven", '<d
 apple = page("La tarjeta en Apple Wallet", "Así se ve en el iPhone", f'''<div class="row"><div class="phone-wrap">{apple_phone()}</div>{notes([
     ("Logo", brand["logoDescription"]),
     ("Sellos", "Cuántos lleva y cuántos necesita."),
-    (stamp_name, "Un sticker por cada sello."),
+    (stamp_name, brand.config.get("stampLineApple", "Un sticker por cada sello.")),
     ("Premio", f"Lo que falta para {brand['rewardShort']}."),
     ("Código QR", "Lleva el nombre del cliente y se escanea en la caja."),
 ])}</div>''')
@@ -111,7 +111,7 @@ google = page("La tarjeta en Google Wallet", "Así se ve en Android", f'''<div c
     ("Nombre del programa", "El título grande de la tarjeta."),
     ("Código QR", "Lleva el nombre del cliente y se escanea en la caja."),
     ("Premio y sellos", f"Lo que falta para {brand['rewardShort']} y cuántos lleva."),
-    (stamp_name, "Los mismos stickers que en el iPhone."),
+    (stamp_name, brand.config.get("stampLineGoogle", "Los mismos stickers que en el iPhone.")),
 ])}</div>''')
 
 variant_count = len(brand.stickers.VARIANTS)
