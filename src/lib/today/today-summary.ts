@@ -26,14 +26,15 @@ export async function getTodaySummary(): Promise<TodaySummary> {
   const supabase = await createOwnerClient();
   const startOfToday = startOfTodayInMadrid(new Date()).toISOString();
   const countSinceStartOfToday = async (table: "stamp" | "redemption" | "customer"): Promise<TodayCount> => {
-    const { data } = await supabase
+    const { data, count } = await supabase
       .from(table)
-      .select("created_at")
+      .select("created_at", { count: "exact" })
       .gte("created_at", startOfToday)
       .order("created_at", { ascending: false })
+      .limit(1)
       .returns<{ created_at: string }[]>()
       .throwOnError();
-    return { count: data.length, lastAt: data[0] ? new Date(data[0].created_at) : null };
+    return { count: count ?? 0, lastAt: data[0] ? new Date(data[0].created_at) : null };
   };
 
   const [stamps, redemptions, newCustomers, { count: totalCustomers }, { data: passes }] = await Promise.all([
