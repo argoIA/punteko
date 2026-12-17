@@ -5,9 +5,10 @@ const CODE_LENGTH = 6;
 type CodeInputProps = {
   error: string | undefined;
   onEdit: () => void;
+  onComplete: () => void;
 };
 
-export function CodeInput({ error, onEdit }: CodeInputProps) {
+export function CodeInput({ error, onEdit, onComplete }: CodeInputProps) {
   const inputs = useRef<HTMLInputElement[]>([]);
 
   function writeDigits(event: ChangeEvent<HTMLInputElement>, index: number) {
@@ -19,6 +20,9 @@ export function CodeInput({ error, onEdit }: CodeInputProps) {
       input.value = digits.charAt(offset);
     });
     inputs.current[Math.min(start + digits.length, CODE_LENGTH - 1)]?.focus();
+    if (inputs.current.every((input) => input.value !== "")) {
+      onComplete();
+    }
   }
 
   function eraseBackwards(event: KeyboardEvent<HTMLInputElement>, index: number) {
