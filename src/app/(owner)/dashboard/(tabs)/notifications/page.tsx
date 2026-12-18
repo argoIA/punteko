@@ -16,7 +16,14 @@ export default function NotificationsPage() {
           Notificaciones
         </h1>
         <div className="flex flex-col gap-2.5 lg:w-80">
-          <Suspense fallback={<div aria-hidden="true" className="h-13 animate-pulse rounded-control bg-surface" />}>
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="h-13 animate-pulse rounded-control bg-surface"
+              />
+            }
+          >
             <SendAction />
           </Suspense>
         </div>

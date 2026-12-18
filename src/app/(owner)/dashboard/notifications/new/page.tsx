@@ -19,7 +19,14 @@ export default function NewNotificationPage() {
     <>
       <Header>
         <div className="hidden lg:block">
-          <Suspense fallback={<span aria-hidden="true" className="m-0.5 block size-10 rounded-full bg-surface" />}>
+          <Suspense
+            fallback={
+              <span
+                aria-hidden="true"
+                className="m-0.5 block size-10 rounded-full bg-surface"
+              />
+            }
+          >
             <OwnerProfile />
           </Suspense>
         </div>

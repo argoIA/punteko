@@ -6,7 +6,8 @@ import { findNotificationOutbox } from "@/lib/notifications/find-notification-ou
 const REASON_ID = "send-blocked-reason";
 
 const REASONS: Record<BlockedReason, string> = {
-  alreadySentToday: "Ya enviaste la notificación de hoy. Podrás enviar otra mañana.",
+  alreadySentToday:
+    "Ya enviaste la notificación de hoy. Podrás enviar otra mañana.",
   noRecipients: "Aún no tienes clientes que acepten promociones.",
 };
 
@@ -15,7 +16,11 @@ export async function SendAction() {
   const blockedReason = outbox.blockedReason(new Date());
 
   if (!blockedReason) {
-    return <ButtonLink href="/dashboard/notifications/new">Enviar notificación</ButtonLink>;
+    return (
+      <ButtonLink href="/dashboard/notifications/new">
+        Enviar notificación
+      </ButtonLink>
+    );
   }
 
   return (
@@ -23,7 +28,7 @@ export async function SendAction() {
       <Button type="button" disabled aria-describedby={REASON_ID}>
         Enviar notificación
       </Button>
-      <p id={REASON_ID} className="text-sm text-text-muted lg:text-right">
+      <p id={REASON_ID} className="text-sm text-text-muted text-balance">
         {REASONS[blockedReason]}
       </p>
     </>

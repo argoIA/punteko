@@ -5,8 +5,14 @@ import { AndroidPreview } from "./android-preview";
 import { IphonePreview } from "./iphone-preview";
 
 const PHONES = {
-  iPhone: { Preview: IphonePreview, note: "Vista aproximada del aviso en la pantalla bloqueada." },
-  Android: { Preview: AndroidPreview, note: "Tu mensaje se lee al abrir la tarjeta." },
+  iPhone: {
+    Preview: IphonePreview,
+    note: "Vista aproximada del aviso en la pantalla bloqueada.",
+  },
+  Android: {
+    Preview: AndroidPreview,
+    note: "Tu mensaje se lee al abrir la tarjeta.",
+  },
 };
 
 type Phone = keyof typeof PHONES;
