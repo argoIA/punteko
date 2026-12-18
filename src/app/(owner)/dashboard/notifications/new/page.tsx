@@ -3,12 +3,12 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { ResetOnVisit } from "@/components/reset-on-visit";
-import { StampLoader } from "@/components/stamp-loader";
 import { todayInMadrid } from "@/domain/today";
 import { findNotificationOutbox } from "@/lib/notifications/find-notification-outbox";
 import { OwnerProfile } from "../../(tabs)/owner-profile";
 import { PanelGrid } from "../../(tabs)/panel-grid";
 import { NotificationForm } from "./notification-form";
+import { NotificationFormSkeleton } from "./notification-form-skeleton";
 
 export const metadata: Metadata = {
   title: "Nueva notificación | Punteko",
@@ -29,7 +29,7 @@ export default function NewNotificationPage() {
           <h1 className="font-display text-[32px] leading-9 font-semibold tracking-display text-text">
             Nueva notificación
           </h1>
-          <Suspense fallback={<StampLoader className="size-8" />}>
+          <Suspense fallback={<NotificationFormSkeleton />}>
             <NewNotification />
           </Suspense>
         </main>

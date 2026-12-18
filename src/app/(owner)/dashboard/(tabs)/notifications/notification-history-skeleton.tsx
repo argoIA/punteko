@@ -8,7 +8,7 @@ export function NotificationHistorySkeleton() {
   return (
     <HistorySection>
       {Array.from({ length: SKELETON_ROWS }, (_, row) => (
-        <tr key={row} aria-hidden="true">
+        <tr key={row} aria-hidden="true" className="md:h-11.5">
           <td className={tableCellClass}>
             <span className={`${barClass} w-10`} />
           </td>
@@ -17,6 +17,7 @@ export function NotificationHistorySkeleton() {
           </td>
           <td className={tableCellClass}>
             <span className={`${barClass} w-4/5`} />
+            <span className={`${barClass} mt-1.5 w-3/5 md:hidden`} />
           </td>
           <td className={tableCellClass}>
             <span className={`${barClass} ml-auto w-5`} />

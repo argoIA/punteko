@@ -72,6 +72,9 @@ En una columna, de arriba abajo:
    no cumple N1.
 4. "Cancelar": vuelve a la pestaña sin enviar ni guardar nada.
 
+Mientras carga, un esqueleto con la forma y las medidas del formulario, para que la
+página no salte.
+
 Si ya no se puede enviar (N2 o N4), la ruta redirige a la pestaña.
 
 ### Confirmación

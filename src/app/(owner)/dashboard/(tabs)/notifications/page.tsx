@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Button } from "@/components/button";
 import { NotificationHistory } from "./notification-history";
 import { NotificationHistorySkeleton } from "./notification-history-skeleton";
 import { SendAction } from "./send-action";
@@ -17,7 +16,7 @@ export default function NotificationsPage() {
           Notificaciones
         </h1>
         <div className="flex flex-col gap-2.5 lg:w-80">
-          <Suspense fallback={<Button disabled>Enviar notificación</Button>}>
+          <Suspense fallback={<div aria-hidden="true" className="h-13 animate-pulse rounded-control bg-surface" />}>
             <SendAction />
           </Suspense>
         </div>

@@ -12,6 +12,7 @@ import {
   messageLength,
   recipientsText,
 } from "@/domain/notification";
+import { FormLayout } from "./form-layout";
 import { NotificationPreview } from "./notification-preview";
 import { SendDialog } from "./send-dialog";
 
@@ -34,34 +35,33 @@ export function NotificationForm({ recipientCount, businessName, logoUrl, today 
 
   return (
     <>
-      <form
-        onSubmit={confirmSending}
-        className="flex flex-col gap-6 xl:grid xl:grid-cols-[2fr_1fr] xl:grid-rows-[auto_1fr] xl:gap-x-10"
-      >
-        <TextareaField
-          label="Mensaje"
-          name="message"
-          placeholder="Nuevo tiramisú de pistacho"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          length={messageLength(text)}
-          lengthLimit={MESSAGE_MAX_LENGTH}
-        />
-        <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
-          <NotificationPreview news={{ message, sentOn: today }} businessName={businessName} logoUrl={logoUrl} />
-        </div>
-        <div className="flex flex-col gap-2 xl:flex-row-reverse xl:items-start xl:gap-3">
-          <div className="xl:flex-1">
+      <form onSubmit={confirmSending}>
+        <FormLayout
+          field={
+            <TextareaField
+              label="Mensaje"
+              name="message"
+              placeholder="Nuevo tiramisú de pistacho"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              length={messageLength(text)}
+              lengthLimit={MESSAGE_MAX_LENGTH}
+            />
+          }
+          preview={
+            <NotificationPreview news={{ message, sentOn: today }} businessName={businessName} logoUrl={logoUrl} />
+          }
+          submit={
             <Button type="submit" disabled={!isValidMessage(text)}>
               Enviar a {recipientsText(recipientCount)}
             </Button>
-          </div>
-          <div className="xl:w-40">
+          }
+          cancel={
             <ButtonLink href="/dashboard/notifications" variant="secondary">
               Cancelar
             </ButtonLink>
-          </div>
-        </div>
+          }
+        />
       </form>
       <SendDialog ref={dialogRef} message={message} recipientCount={recipientCount} />
     </>
