@@ -16,6 +16,10 @@ function madridWallClockAsUtc(date: Date): number {
   return Date.UTC(part("year"), part("month") - 1, part("day"), part("hour"), part("minute"), part("second"));
 }
 
+export function todayInMadrid(now: Date): string {
+  return new Date(madridWallClockAsUtc(now)).toISOString().slice(0, 10);
+}
+
 export function startOfTodayInMadrid(now: Date): Date {
   const madridNow = new Date(madridWallClockAsUtc(now));
   const midnightAsUtc = Date.UTC(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { startOfTodayInMadrid } from "./today";
+import { startOfTodayInMadrid, todayInMadrid } from "./today";
 
 describe("startOfTodayInMadrid", () => {
   it("returns midnight in Madrid during winter time (UTC+1)", () => {
@@ -30,5 +30,11 @@ describe("startOfTodayInMadrid", () => {
     expect(startOfTodayInMadrid(new Date("2026-10-25T12:00:00Z"))).toEqual(
       new Date("2026-10-24T22:00:00Z"),
     );
+  });
+});
+
+describe("todayInMadrid", () => {
+  it("returns the date in Madrid when UTC is still the previous day", () => {
+    expect(todayInMadrid(new Date("2026-12-05T23:30:00Z"))).toBe("2026-12-06");
   });
 });

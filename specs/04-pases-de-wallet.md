@@ -2,7 +2,7 @@
 
 > Cómo se genera el pase de cada `pass` en Apple Wallet y Google Wallet, cómo
 > se añade desde `/unete/{slug}/pase/{pass_id}` y cómo se actualiza en el móvil
-> tras cada sello y canje.
+> tras cada sello y canje. Las notificaciones del dueño: ver `09-notificaciones.md`.
 > Tablas: ver `01-modelo-de-datos.md`. Sellos y canjes: ver `03-reglas-de-negocio.md`.
 
 ## Principios
@@ -49,7 +49,7 @@ petición (no se guarda).
 | `backgroundColor` / `foregroundColor` / `labelColor` | Colores del `program` en `rgb(r, g, b)`; `labelColor` = `foregroundColor` |
 | `headerFields` | `stamps`: "Sellos" = Sellos de W1, con el `changeMessage` de Notificación |
 | `secondaryFields` | `reward`: Progreso del premio de W1 = `reward.description` |
-| `backFields` | "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = `{APP_URL}/unete/{slug}/privacidad` |
+| `backFields` | "Novedades", solo si el cliente acepta promociones (`09`); "Cómo conseguir sellos" = `earn_rule`; "Premio" = Premio de W1; "Privacidad" = `{APP_URL}/unete/{slug}/privacidad` |
 | `barcodes` | Un QR: `message` = `pass.id`, `messageEncoding` = `iso-8859-1`, `altText` = `customer.name` |
 | `webServiceURL` | `{APP_URL}/api/wallet/apple` |
 | `authenticationToken` | Ver W3 |
@@ -63,7 +63,7 @@ petición (no se guarda).
 
 ### Notificación
 El `changeMessage` hace que el móvil muestre una notificación al recibir un
-sello o un canje. Apple sustituye `%@` por los Sellos de W1.
+sello o un canje (el de "Novedades" está en `09`). Apple sustituye `%@` por los Sellos de W1.
 
 | Estado del pase | `changeMessage` |
 |-----------------|-----------------|
@@ -202,6 +202,5 @@ máximo de 3 avisos por pase cada 24 horas.
 - Propagar a los pases ya emitidos cambios del `program` (logo, colores,
   textos): los hace el admin a mano si hace falta.
 - Reintentos o cola si Apple o Google fallan al actualizar.
-- Caducidad del pase, geolocalización (avisos al pasar cerca del local),
-  mensajes promocionales en el pase.
+- Caducidad del pase y geolocalización (avisos al pasar cerca del local).
 - Pases para otros wallets (Samsung, etc.).

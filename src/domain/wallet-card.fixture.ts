@@ -15,5 +15,7 @@ export const walletCard: WalletCard = {
   rewardDescription: "Un café gratis",
   earnRule: "1 sello por cada café",
   customerName: "Lucía Pérez García",
+  acceptsPromotions: false,
+  latestNews: null,
   updatedAt: new Date("2026-12-01T10:00:00Z"),
 };

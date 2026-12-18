@@ -20,7 +20,7 @@ export async function POST(request: Request, { params }: Context) {
     return new Response(null, { status: HTTP_BAD_REQUEST });
   }
 
-  const registeredDevices = await findRegisteredDevices(card.passId);
+  const registeredDevices = await findRegisteredDevices([card.passId]);
   if (!canRegisterDevice(registeredDevices.map((device) => device.deviceId), deviceId)) {
     return new Response(null, { status: HTTP_BAD_REQUEST });
   }

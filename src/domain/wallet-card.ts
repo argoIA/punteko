@@ -1,3 +1,5 @@
+import { datedMessage, type News } from "./news";
+
 export type WalletCard = {
   passId: string;
   programId: string;
@@ -13,6 +15,8 @@ export type WalletCard = {
   rewardDescription: string;
   earnRule: string;
   customerName: string;
+  acceptsPromotions: boolean;
+  latestNews: News | null;
   updatedAt: Date;
 };
 
@@ -30,6 +34,10 @@ export function rewardProgressText({ stampCount, stampsRequired }: WalletCard): 
 
 export function rewardText({ stampsRequired, rewardDescription }: WalletCard): string {
   return `${stampsRequired} sellos = ${rewardDescription}`;
+}
+
+export function newsText({ latestNews }: WalletCard): string {
+  return latestNews ? datedMessage(latestNews) : "Aún no hay novedades";
 }
 
 export function stampImageUrl({ stampImagesUrl, stampCount }: WalletCard): string | null {
