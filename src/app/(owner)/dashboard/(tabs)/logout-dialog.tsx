@@ -2,7 +2,7 @@
 
 import { useTransition, type Ref } from "react";
 import { Button } from "@/components/button";
-import { Dialog, focusOnOpen } from "@/components/dialog";
+import { Dialog } from "@/components/dialog";
 import { logOut } from "../actions";
 
 type LogoutDialogProps = {
@@ -34,7 +34,7 @@ export function LogoutDialog({ ref }: LogoutDialogProps) {
           <Button
             type="button"
             variant="secondary"
-            ref={focusOnOpen}
+            data-initial-focus
             disabled={isPending}
             onClick={(event) => event.currentTarget.closest("dialog")?.close()}
           >

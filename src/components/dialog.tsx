@@ -10,8 +10,9 @@ type DialogProps = {
   children: ReactNode;
 };
 
-export function focusOnOpen(button: HTMLButtonElement | null) {
-  button?.setAttribute("autofocus", "");
+export function openDialog(dialog: HTMLDialogElement | null) {
+  dialog?.showModal();
+  dialog?.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
 }
 
 export function Dialog({ ref, titleId, isLocked, onClose, children }: DialogProps) {

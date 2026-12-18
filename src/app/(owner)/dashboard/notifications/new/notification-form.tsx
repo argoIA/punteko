@@ -3,6 +3,7 @@
 import { useRef, useState, type SyntheticEvent } from "react";
 import { Button } from "@/components/button";
 import { ButtonLink } from "@/components/button-link";
+import { openDialog } from "@/components/dialog";
 import { TextareaField } from "@/components/textarea-field";
 import {
   MESSAGE_MAX_LENGTH,
@@ -28,7 +29,7 @@ export function NotificationForm({ recipientCount, businessName, logoUrl, today 
 
   const confirmSending = (event: SyntheticEvent) => {
     event.preventDefault();
-    dialogRef.current?.showModal();
+    openDialog(dialogRef.current);
   };
 
   return (

@@ -1,7 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition, type Ref } from "react";
 import { Button } from "@/components/button";
-import { Dialog, focusOnOpen } from "@/components/dialog";
+import { Dialog } from "@/components/dialog";
 import { InlineNotice } from "@/components/inline-notice";
 import { recipientsText } from "@/domain/notification";
 import { sendNotification } from "./actions";
@@ -49,7 +49,7 @@ export function SendDialog({ ref, message, recipientCount }: SendDialogProps) {
           <Button
             type="button"
             variant="secondary"
-            ref={focusOnOpen}
+            data-initial-focus
             disabled={isPending}
             onClick={(event) => event.currentTarget.closest("dialog")?.close()}
           >
