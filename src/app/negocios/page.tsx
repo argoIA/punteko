@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Logo } from "@/components/logo";
+import { LogoLink } from "@/components/logo-link";
 import { Benefits } from "./benefits";
 import { BrandedCard } from "./branded-card";
 import { ComingSoon } from "./coming-soon";
@@ -20,7 +20,7 @@ export default function BusinessPage() {
     <>
       <div className="mx-auto w-full max-w-[1160px] px-5 pt-[max(env(safe-area-inset-top),1.25rem)] lg:pt-8">
         <header className="flex flex-col items-start gap-1">
-          <Logo />
+          <LogoLink href="/negocios" />
           <p className="text-xs text-text-muted lg:text-base">Para negocios</p>
         </header>
         <main>

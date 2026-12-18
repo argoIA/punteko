@@ -137,6 +137,8 @@
   la pantalla: logo de Punteko a la izquierda; a la derecha, pegados al borde,
   el botón principal "Escanear" (a `/dashboard/scan`) y el avatar del
   `business` (sus iniciales sobre un degradado azul).
+- El logo lleva a `/dashboard` en todas las pantallas del panel que lo
+  muestran. En el login lleva a `/`.
 - Al tocar el avatar se abre un menú con el nombre del `business`, el email
   del dueño y "Cerrar sesión" (en rojo). Esc o tocar fuera lo cierran.
 - En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
