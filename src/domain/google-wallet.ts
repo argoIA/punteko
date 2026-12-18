@@ -45,6 +45,16 @@ export function buildLoyaltyObjectUpdate(card: WalletCard, issuerId: string) {
   return { ...buildLoyaltyObject(card, issuerId), notifyPreference: "NOTIFY_ON_UPDATE" };
 }
 
+export type NewsMessage = {
+  id: string;
+  businessName: string;
+  message: string;
+};
+
+export function buildNewsMessage({ id, businessName, message }: NewsMessage) {
+  return { message: { id, header: businessName, body: message, messageType: "TEXT_AND_NOTIFY" } };
+}
+
 function cardItem(fieldPath: string) {
   return { firstValue: { fields: [{ fieldPath }] } };
 }

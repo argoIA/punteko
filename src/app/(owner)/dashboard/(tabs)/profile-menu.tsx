@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Avatar } from "@/components/avatar";
+import { openDialog } from "@/components/dialog";
 import { LogoutIcon } from "@/components/logout-icon";
 import { LogoutDialog } from "./logout-dialog";
 
@@ -18,7 +19,7 @@ export function ProfileMenu({ businessName, email }: ProfileMenuProps) {
 
   const confirmLogout = () => {
     popoverRef.current?.hidePopover();
-    dialogRef.current?.showModal();
+    openDialog(dialogRef.current);
   };
 
   return (

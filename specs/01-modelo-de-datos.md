@@ -69,14 +69,15 @@
 | `program_id`    | uuid        | FK → `program`, not null |
 | `stamp_count`   | int         | not null, default 0, `>= 0`. Sellos actuales |
 | `last_stamp_at` | timestamptz | null. Para el cooldown de R2 |
-| `updated_at`    | timestamptz | not null, default now(). Cambia con cada sello y canje; Apple Wallet lo usa para saber si el pase cambió |
+| `updated_at`    | timestamptz | not null, default now(). Cambia con cada sello, canje y notificación; Apple Wallet lo usa para saber si el pase cambió |
 | | | unique (`customer_id`, `program_id`) → R5 |
 
 ### `stamp`
-| Campo     | Tipo | Notas |
-|-----------|------|-------|
-| `id`      | uuid | PK |
-| `pass_id` | uuid | FK → `pass`, not null |
+| Campo         | Tipo | Notas |
+|---------------|------|-------|
+| `id`          | uuid | PK |
+| `pass_id`     | uuid | FK → `pass`, not null |
+| `stamp_count` | int  | not null, `> 0`. Sellos con los que quedó el pase tras este sello; no cambia después |
 
 ### `redemption`
 | Campo       | Tipo | Notas |
@@ -85,18 +86,29 @@
 | `pass_id`   | uuid | FK → `pass`, not null |
 | `reward_id` | uuid | FK → `reward`, not null |
 
+### `notification`
+| Campo             | Tipo | Notas |
+|-------------------|------|-------|
+| `id`              | uuid | PK |
+| `business_id`     | uuid | FK → `business`, not null |
+| `message`         | text | not null, de 1 a 120 caracteres (`check`) → N1 |
+| `sent_on`         | date | not null. Día del envío en hora de España |
+| `recipient_count` | int  | not null, `> 0`. A cuántos clientes se envió |
+| | | unique (`business_id`, `sent_on`) → N2 |
+
 `stamp` y `redemption` son un histórico inmutable: no se editan ni se borran
 (salvo por cascada). `pass.stamp_count` y `pass.last_stamp_at` son el estado
 actual; cada sello o canje inserta su evento y actualiza el `pass` en la misma
 transacción.
 
 ## Acceso y RLS
-RLS activado en todas las tablas. Cuatro vías de acceso:
+RLS activado en todas las tablas. Cinco vías de acceso:
 
 | Quién | Cliente | Qué puede hacer |
 |-------|---------|-----------------|
 | Dueño (con sesión) | `authenticated` | Solo leer los datos de su `business` |
 | Sellar y canjear desde el panel | servidor con `service_role` | `save_stamp` y `save_redemption`, solo después de leer el pase con la sesión del dueño (RLS confirma que es suyo) y aplicar las reglas del dominio |
+| Enviar notificaciones desde el panel | servidor con `service_role` | `save_notification`, solo después de leer el `business` con la sesión del dueño y aplicar las reglas del dominio |
 | Página pública `/unete/{slug}` | servidor con `service_role` | Leer `business`/`program` por `slug`; crear `customer` + `pass` |
 | Script de admin | `service_role` | Todo |
 
@@ -118,13 +130,14 @@ Políticas para `authenticated` (dueño = `business.account_id = auth.uid()`):
 | `pass`       | de un `customer` suyo | — | — | — |
 | `stamp`      | de un `pass` suyo | — | — | — |
 | `redemption` | de un `pass` suyo | — | — | — |
+| `notification` | de su `business` | — | — | — |
 
 `authenticated` no tiene permisos de escritura en ninguna tabla de `public`
-(tampoco en las que se creen después) ni puede ejecutar `save_stamp` ni
-`save_redemption`: solo `service_role`. Así, quien robe la sesión de un dueño
-solo puede leer; para sellar o canjear tiene que pasar por el servidor, que
+(tampoco en las que se creen después) ni puede ejecutar `save_stamp`,
+`save_redemption` ni `save_notification`: solo `service_role`. Así, quien robe la sesión de un dueño
+solo puede leer; para sellar, canjear o enviar notificaciones tiene que pasar por el servidor, que
 siempre aplica las reglas.
 
-Las reglas de negocio (R2, R3, R4) no viven en RLS ni en SQL: las aplica el
-dominio (`src/domain/`) y se detallan en `03`. RLS solo garantiza que cada
+Las reglas de negocio (R2, R3, R4, N1, N2, N4) no viven en RLS: las aplica el
+dominio (`src/domain/`) y se detallan en `03` y `09`. RLS solo garantiza que cada
 dueño ve únicamente los datos de su `business`.

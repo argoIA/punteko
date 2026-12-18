@@ -2,7 +2,8 @@
 
 > Pasos 1, 3 y 4 del flujo principal de `00-producto.md`: el dueño entra con
 > un código por email, ve la actividad del día y sus clientes, y escanea pases para
-> sellar y canjear.
+> sellar y canjear. La pestaña "Notificaciones" se detalla en
+> `09-notificaciones.md`.
 > Tablas y acceso: ver `01-modelo-de-datos.md`. Sellos y canjes: ver
 > `03-reglas-de-negocio.md`. Actualización del pase en el móvil: ver W5 en
 > `04-pases-de-wallet.md`.
@@ -29,12 +30,14 @@
 | `/dashboard`                  | Pantalla inicial. Pestaña "Resumen": resumen y actividad del día | Sí |
 | `/dashboard/scan`             | Leer el QR del pase con la cámara y abrir Sellar o Canjear | Sí |
 | `/dashboard/customers`        | Pestaña "Clientes": listado de clientes | Sí |
+| `/dashboard/notifications`    | Pestaña "Notificaciones": enviar e historial (`09`) | Sí |
+| `/dashboard/notifications/new` | Escribir y enviar una notificación (`09`) | Sí |
 | `/dashboard/stamp/{pass_id}`  | Confirmar +1 sello en el pase | Sí |
 | `/dashboard/redeem/{pass_id}` | Confirmar el canje del premio | Sí |
 | `/dashboard/pass/{pass_id}`   | Pase de un cliente desde el listado: estado, histórico y acceso a sellar o canjear | Sí |
 
 - Sin sesión, cualquier ruta de `/dashboard` redirige a `/login`.
-- Cada server action del panel (sellar, canjear, escanear) comprueba la sesión
+- Cada server action del panel (sellar, canjear, escanear, enviar notificaciones) comprueba la sesión
   antes de tocar la BD y, sin ella, redirige a `/login`: las actions son
   endpoints públicos y no pasan siempre por el `proxy`. RLS queda como última
   barrera.
@@ -133,17 +136,21 @@
   la cámara se cierra; al volver, se reabre sola, sin recargar.
 
 ## Panel: cabecera y pestañas
-- Cabecera común a `/dashboard` y `/dashboard/customers`, a todo el ancho de
+- Cabecera común a `/dashboard`, `/dashboard/customers` y
+  `/dashboard/notifications`, a todo el ancho de
   la pantalla: logo de Punteko a la izquierda; a la derecha, pegados al borde,
   el botón principal "Escanear" (a `/dashboard/scan`) y el avatar del
   `business` (sus iniciales sobre un degradado azul).
+- El logo lleva a `/dashboard` en todas las pantallas del panel que lo
+  muestran. En el login lleva a `/`.
 - Al tocar el avatar se abre un menú con el nombre del `business`, el email
   del dueño y "Cerrar sesión" (en rojo). Esc o tocar fuera lo cierran.
 - En móvil (menos de 768 px), "Escanear" también flota abajo a la derecha,
   fijo al hacer scroll, para tenerlo a mano con el pulgar.
 - Las pestañas y el contenido del panel ocupan como máximo 1120 px, centrados.
-- Debajo, dos pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
-  (`/dashboard`, la que se abre por defecto) y "Clientes" (`/dashboard/customers`).
+- Debajo, tres pestañas dentro de una barra gris (la actual, en blanco): "Resumen"
+  (`/dashboard`, la que se abre por defecto), "Clientes" (`/dashboard/customers`)
+  y "Notificaciones" (`/dashboard/notifications`).
 - En pantallas grandes (1024 px o más), las pestañas van apiladas en una
   columna a la izquierda, bajo el logo, para tenerlas pegadas al borde de la
   pantalla táctil. Al cambiar de pestaña, el fondo blanco de la actual se
@@ -176,7 +183,8 @@ un detalle debajo:
 - Una tabla con los sellos, los canjes y las altas de hoy, mezclados, del más
   reciente al más antiguo. Columnas: Hora, Acción y Cliente.
   - Sello: icono gris, "Sello", `customer.name` y debajo
-    "Tarjeta {stamp_count}/{N}" con los sellos actuales de su pase.
+    "Tarjeta {stamp_count}/{N}" con los sellos que tenía su pase justo después
+    de ese sello (`stamp.stamp_count`), no los actuales.
   - Canje: icono azul, "Canje", `customer.name` y debajo `reward.description`.
   - Alta: icono verde, "Alta", `customer.name` y debajo `customer.email`.
 - Tocar una fila abre `/dashboard/pass/{pass_id}`.
@@ -308,7 +316,6 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 - Deshacer un sello o un canje.
 - Exportar clientes, gráficas o estadísticas de otros periodos (solo hay
   el resumen de hoy).
-- Enviar promociones o notificaciones.
 - Editar el `program` o el `reward`.
 - Login con contraseña u otros proveedores.
 - Escanear sin cámara (introducir el código a mano): la alternativa es

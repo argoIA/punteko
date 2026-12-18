@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLoyaltyClass, buildLoyaltyObject, buildLoyaltyObjectUpdate } from "./google-wallet";
+import { buildLoyaltyClass, buildLoyaltyObject, buildLoyaltyObjectUpdate, buildNewsMessage } from "./google-wallet";
 import { walletCard } from "./wallet-card.fixture";
 
 const ISSUER_ID = "3388000000000000000";
@@ -83,6 +83,19 @@ describe("buildLoyaltyObjectUpdate", () => {
     expect(buildLoyaltyObjectUpdate(walletCard, ISSUER_ID)).toEqual({
       ...buildLoyaltyObject(walletCard, ISSUER_ID),
       notifyPreference: "NOTIFY_ON_UPDATE",
+    });
+  });
+});
+
+describe("buildNewsMessage", () => {
+  it("09: shows the message on the card and notifies the customer", () => {
+    expect(buildNewsMessage({ id: "notification-1", businessName: "Casa Lisa", message: "Nuevo tiramisú" })).toEqual({
+      message: {
+        id: "notification-1",
+        header: "Casa Lisa",
+        body: "Nuevo tiramisú",
+        messageType: "TEXT_AND_NOTIFY",
+      },
     });
   });
 });

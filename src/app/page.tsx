@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { LogoLink } from "@/components/logo-link";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 const SUPPORT_EMAIL = "contacto@punteko.com";
@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-canvas px-5 pt-[env(safe-area-inset-top)] pb-[max(env(safe-area-inset-bottom),2rem)]">
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 text-center">
-        <Logo />
+        <LogoLink href="/" />
         <p className="text-lg text-balance text-neutral-600">
           {SITE_DESCRIPTION}
         </p>

@@ -76,6 +76,31 @@ describe("buildPassJson", () => {
     ]);
   });
 
+  it("N3: shows the latest news first on the back when the customer accepts promotions", () => {
+    const latestNews = { message: "Nuevo tiramisú de pistacho", sentOn: "2026-12-18" };
+    const { storeCard } = buildPassJson({ ...walletCard, acceptsPromotions: true, latestNews }, settings);
+
+    expect(storeCard.backFields[0]).toEqual({
+      key: "news",
+      label: "Novedades",
+      value: "Nuevo tiramisú de pistacho (18 dic)",
+      changeMessage: "%@",
+    });
+  });
+
+  it("N3: shows that there is no news yet so that the first one is notified", () => {
+    const { storeCard } = buildPassJson({ ...walletCard, acceptsPromotions: true }, settings);
+
+    expect(storeCard.backFields[0]).toMatchObject({ key: "news", value: "Aún no hay novedades" });
+  });
+
+  it("N3: hides the news when the customer does not accept promotions", () => {
+    const latestNews = { message: "Nuevo tiramisú de pistacho", sentOn: "2026-12-18" };
+    const { storeCard } = buildPassJson({ ...walletCard, latestNews }, settings);
+
+    expect(storeCard.backFields.map(({ key }) => key)).not.toContain("news");
+  });
+
   it("W2: has a QR with the pass id and the customer name below", () => {
     expect(passJson.barcodes).toEqual([
       {

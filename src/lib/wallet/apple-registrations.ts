@@ -8,8 +8,7 @@ type Registration = {
   passId: string;
 };
 
-type RegisteredDevice = {
-  deviceId: string;
+export type RegisteredDevice = Registration & {
   pushToken: string;
 };
 
@@ -45,10 +44,10 @@ export async function unregisterDevice({ deviceId, passId }: Registration): Prom
     .throwOnError();
 }
 
-export async function findRegisteredDevices(passId: string): Promise<RegisteredDevice[]> {
+export async function findRegisteredDevices(passIds: string[]): Promise<RegisteredDevice[]> {
   const { data } = await registrations()
-    .select("deviceId:device_library_identifier, pushToken:push_token")
-    .eq("pass_id", passId)
+    .select("deviceId:device_library_identifier, passId:pass_id, pushToken:push_token")
+    .in("pass_id", passIds)
     .overrideTypes<RegisteredDevice[], { merge: false }>()
     .throwOnError();
 

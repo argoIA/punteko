@@ -1,4 +1,4 @@
-import { rewardProgressText, rewardText, stampsText, type WalletCard } from "./wallet-card";
+import { newsText, rewardProgressText, rewardText, stampsText, type WalletCard } from "./wallet-card";
 
 export type AppleWalletSettings = {
   passTypeIdentifier: string;
@@ -33,6 +33,7 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
         { key: "reward", label: rewardProgressText(card), value: card.rewardDescription },
       ],
       backFields: [
+        ...newsFields(card),
         { key: "earnRule", label: "Cómo conseguir sellos", value: card.earnRule },
         { key: "rewardRule", label: "Premio", value: rewardText(card) },
         {
@@ -51,6 +52,12 @@ export function buildPassJson(card: WalletCard, settings: AppleWalletSettings) {
       },
     ],
   };
+}
+
+function newsFields(card: WalletCard) {
+  return card.acceptsPromotions
+    ? [{ key: "news", label: "Novedades", value: newsText(card), changeMessage: "%@" }]
+    : [];
 }
 
 function changeMessage({ stampCount, stampsRequired }: WalletCard): string {

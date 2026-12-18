@@ -38,7 +38,7 @@ class Brand:
         return max(3, -(-self["stampsRequired"] // 2))
 
     def strip_stamp_width(self, width):
-        return round(width * 3 / self.stamp_columns)
+        return round(width * 3 / self.stamp_columns * self.config.get("stampScale", 1))
 
     def showcase_stamp_width(self, width, max_height):
         vw, vh = self.stickers.VIEWBOX

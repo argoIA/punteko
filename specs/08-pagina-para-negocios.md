@@ -31,7 +31,8 @@ Wallet) son maquetas en HTML y SVG con los datos de Casa Lisa, nunca imágenes:
 tienen que verse nítidas a cualquier tamaño.
 
 ### 1. Cabecera y portada
-- Cabecera: logo de Punteko y, debajo, "Para negocios".
+- Cabecera: logo de Punteko, que enlaza a `/negocios`, y, debajo, "Para
+  negocios".
 - Titular: "Tus clientes vuelven más. Y ahora sabes quiénes son." (la segunda
   frase en `primary`).
 - Subtítulo: "Tarjetas de sellos en el teléfono de tus clientes, con Apple

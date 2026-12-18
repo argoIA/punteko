@@ -4,7 +4,8 @@ import { createOwnerClient } from "@/lib/supabase/server";
 type StampRow = {
   id: string;
   created_at: string;
-  pass: { id: string; stamp_count: number; customer: { name: string }; program: { stamps_required: number } };
+  stamp_count: number;
+  pass: { id: string; customer: { name: string }; program: { stamps_required: number } };
 };
 
 type RedemptionRow = {
@@ -33,7 +34,7 @@ export async function listTodayActivity(): Promise<ActivityEntry[]> {
   const [{ data: stamps }, { data: redemptions }, { data: customers }] = await Promise.all([
     supabase
       .from("stamp")
-      .select("id, created_at, pass(id, stamp_count, customer(name), program(stamps_required))")
+      .select("id, created_at, stamp_count, pass(id, customer(name), program(stamps_required))")
       .gte("created_at", startOfToday)
       .returns<StampRow[]>()
       .throwOnError(),
@@ -57,7 +58,7 @@ export async function listTodayActivity(): Promise<ActivityEntry[]> {
       id: stamp.id,
       at: new Date(stamp.created_at),
       customerName: stamp.pass.customer.name,
-      stampCount: stamp.pass.stamp_count,
+      stampCount: stamp.stamp_count,
       stampsRequired: stamp.pass.program.stamps_required,
     })),
     ...redemptions.map((redemption) => ({

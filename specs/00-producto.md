@@ -14,6 +14,7 @@
 | Pase           | `pass`        | La tarjeta de un `customer` en un `program`: sellos actuales + QR. |
 | Sello          | `stamp`       | Evento: +1 sello en un pase. |
 | Canje          | `redemption`  | Evento: se canjea un `reward`; el pase vuelve a 0 sellos. |
+| Notificación   | `notification` | Mensaje corto que el dueño envía por Wallet a los clientes que aceptan promociones. |
 
 ## Problema
 Cafeterías y restaurantes pequeños usan tarjetas de sellos en papel:
@@ -25,7 +26,7 @@ cliente (lead) y un dashboard simple para el negocio.
 
 ## Actores
 - **Dueño:** login con un código por email. Ve clientes, sellos y canjes. Escanea pases
-  para sellar y canjear. Una sola cuenta por negocio, sin empleados.
+  para sellar y canjear. Envía notificaciones. Una sola cuenta por negocio, sin empleados.
 - **Cliente final:** se registra desde el QR del local y guarda el pase en Wallet.
 - **Admin (yo):** da de alta `account`, `business`, `program` y `reward` por script.
 
@@ -37,6 +38,8 @@ cliente (lead) y un dashboard simple para el negocio.
 3. Cliente consume → el dueño escanea el pase → se crea un `stamp`.
 4. Pase llega a N sellos → el dueño canjea un `reward` → se crea una
    `redemption` y el pase vuelve a 0.
+5. El dueño envía una `notification` → llega a la tarjeta de los clientes que
+   aceptan promociones (`specs/09`).
 
 ## Modelo
 ```
@@ -44,6 +47,7 @@ auth.users ─1:1─ account
 account    ─1:N─ business
 business   ─1:N─ program
 business   ─1:N─ customer
+business   ─1:N─ notification
 program    ─1:N─ reward
 program    ─1:N─ pass
 customer   ─1:N─ pass        (único por customer + program)
@@ -63,7 +67,7 @@ pass       ─1:N─ redemption  (cada una referencia su reward)
 - R5. Un `customer` tiene como máximo 1 `pass` por `program`.
 
 ## Fuera de alcance (MVP)
-- Promociones / notificaciones desde el dashboard (las envío yo a mano)
+- Promociones por email; programar notificaciones o elegir a qué clientes se envían
 - Puntos por importe, niveles, UI de varios premios
 - Editor de tarjetas, alta self-service de negocios
 - Cuentas de empleados, varios locales

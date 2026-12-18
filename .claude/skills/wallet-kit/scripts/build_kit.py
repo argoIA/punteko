@@ -33,7 +33,7 @@ def stamps(count, width):
 
 def apple_card(count):
     return f'''<div class="card">
-  <div class="head">{brand.logo(36)}<div style="text-align:right"><div class="lbl">Sellos</div><div class="hv">{count} / {TOTAL}</div></div></div>
+  <div class="head">{brand.logo(brand.config.get("logoHeight", 36))}<div style="text-align:right"><div class="lbl">Sellos</div><div class="hv">{count} / {TOTAL}</div></div></div>
   <div class="strip">{stamps(count, 72)}</div>
   <div class="sec"><div class="lbl" style="font-size:11px">{progress_label(count, TOTAL)}</div><div class="rw">{REWARD}</div></div>
   <div class="qr">{qr_svg(118)}<div class="nm">{NAME}</div></div>

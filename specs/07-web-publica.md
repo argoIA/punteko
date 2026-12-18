@@ -15,7 +15,7 @@
 ## Contenido
 De arriba abajo, centrado en la pantalla y sobre el fondo de las páginas de
 Punteko (`canvas`):
-1. Logo de Punteko.
+1. Logo de Punteko, que enlaza a `/`.
 2. Frase: "Tarjetas de sellos en Apple Wallet y Google Wallet para fidelizar
    a tus clientes y vender más."
 3. Contacto: `contacto@punteko.com`, como enlace `mailto:`.

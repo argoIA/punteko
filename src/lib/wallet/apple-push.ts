@@ -1,8 +1,9 @@
 import { once } from "node:events";
 import { connect, type ClientHttp2Session } from "node:http2";
 import { text } from "node:stream/consumers";
+import type { Delivery } from "@/domain/delivery";
 import { requireBase64Env, requireEnv } from "@/lib/env";
-import { findRegisteredDevices, unregisterDevice } from "./apple-registrations";
+import { findRegisteredDevices, unregisterDevice, type RegisteredDevice } from "./apple-registrations";
 
 const APNS_URL = "https://api.push.apple.com";
 const APNS_TIMEOUT_MS = 10_000;
@@ -10,27 +11,42 @@ const HTTP_OK = 200;
 const HTTP_GONE = 410;
 
 export async function pushAppleUpdate(passId: string): Promise<void> {
-  const devices = await findRegisteredDevices(passId);
+  await pushAppleUpdates([passId]);
+}
+
+export async function pushAppleUpdates(passIds: string[]): Promise<Delivery[]> {
+  const devices = await findRegisteredDevices(passIds);
   if (devices.length === 0) {
-    return;
+    return [];
   }
 
   const session = connectToApns();
   try {
-    await Promise.all(
-      devices.map(async ({ deviceId, pushToken }) => {
-        const { status, body } = await sendEmptyPush(session, pushToken);
-
-        if (status === HTTP_GONE) {
-          await unregisterDevice({ deviceId, passId });
-        } else if (status !== HTTP_OK) {
-          console.error(`Apple push failed with status ${status}:`, body);
-        }
-      }),
-    );
+    return await Promise.all(devices.map((device) => pushToDevice(session, device)));
   } finally {
     session.close();
   }
+}
+
+async function pushToDevice(
+  session: ClientHttp2Session,
+  { deviceId, passId, pushToken }: RegisteredDevice,
+): Promise<Delivery> {
+  try {
+    const { status, body } = await sendEmptyPush(session, pushToken);
+
+    if (status === HTTP_OK) {
+      return "accepted";
+    }
+    if (status === HTTP_GONE) {
+      await unregisterDevice({ deviceId, passId });
+      return "skipped";
+    }
+    console.error(`Apple push failed with status ${status}:`, body);
+  } catch (error) {
+    console.error("Apple push failed:", error);
+  }
+  return "rejected";
 }
 
 function connectToApns(): ClientHttp2Session {

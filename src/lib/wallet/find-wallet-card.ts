@@ -1,3 +1,4 @@
+import type { News } from "@/domain/news";
 import type { WalletCard } from "@/domain/wallet-card";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -7,7 +8,7 @@ type PassRow = {
   id: string;
   stamp_count: number;
   updated_at: string;
-  customer: { name: string };
+  customer: { name: string; marketing_consent_at: string | null };
   program: {
     id: string;
     name: string;
@@ -17,7 +18,7 @@ type PassRow = {
     stamp_images_url: string | null;
     background_color: string;
     foreground_color: string;
-    business: { name: string; slug: string };
+    business: { name: string; slug: string; notification: News[] };
     reward: [{ description: string }];
   };
 };
@@ -26,12 +27,14 @@ export async function findWalletCard(passId: string): Promise<WalletCard | null>
   const { data, error } = await createAdminClient()
     .from("pass")
     .select(
-      `id, stamp_count, updated_at, customer(name),
-      program(id, name, stamps_required, earn_rule, logo_url, stamp_images_url, background_color, foreground_color, business(name, slug), reward(description))`,
+      `id, stamp_count, updated_at, customer(name, marketing_consent_at),
+      program(id, name, stamps_required, earn_rule, logo_url, stamp_images_url, background_color, foreground_color, business(name, slug, notification(message, sentOn:sent_on)), reward(description))`,
     )
     .eq("id", passId)
     .order("created_at", { referencedTable: "program.reward" })
     .limit(1, { referencedTable: "program.reward" })
+    .order("sent_on", { referencedTable: "program.business.notification", ascending: false })
+    .limit(1, { referencedTable: "program.business.notification" })
     .maybeSingle<PassRow>();
 
   if (error && error.code !== INVALID_UUID) {
@@ -57,6 +60,8 @@ function toWalletCard({ id, stamp_count, updated_at, customer, program }: PassRo
     rewardDescription: program.reward[0].description,
     earnRule: program.earn_rule,
     customerName: customer.name,
+    acceptsPromotions: customer.marketing_consent_at !== null,
+    latestNews: program.business.notification[0] ?? null,
     updatedAt: new Date(updated_at),
   };
 }
