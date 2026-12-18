@@ -178,7 +178,8 @@ un detalle debajo:
 - Una tabla con los sellos, los canjes y las altas de hoy, mezclados, del más
   reciente al más antiguo. Columnas: Hora, Acción y Cliente.
   - Sello: icono gris, "Sello", `customer.name` y debajo
-    "Tarjeta {stamp_count}/{N}" con los sellos actuales de su pase.
+    "Tarjeta {stamp_count}/{N}" con los sellos que tenía su pase justo después
+    de ese sello (`stamp.stamp_count`), no los actuales.
   - Canje: icono azul, "Canje", `customer.name` y debajo `reward.description`.
   - Alta: icono verde, "Alta", `customer.name` y debajo `customer.email`.
 - Tocar una fila abre `/dashboard/pass/{pass_id}`.

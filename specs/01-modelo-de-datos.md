@@ -73,10 +73,11 @@
 | | | unique (`customer_id`, `program_id`) → R5 |
 
 ### `stamp`
-| Campo     | Tipo | Notas |
-|-----------|------|-------|
-| `id`      | uuid | PK |
-| `pass_id` | uuid | FK → `pass`, not null |
+| Campo         | Tipo | Notas |
+|---------------|------|-------|
+| `id`          | uuid | PK |
+| `pass_id`     | uuid | FK → `pass`, not null |
+| `stamp_count` | int  | not null, `> 0`. Sellos con los que quedó el pase tras este sello; no cambia después |
 
 ### `redemption`
 | Campo       | Tipo | Notas |
