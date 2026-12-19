@@ -26,7 +26,7 @@ async function CustomersList() {
 
   return (
     <>
-      <p className="mt-1 text-sm text-text-muted">
+      <p className="mt-1 h-5 text-sm text-text-muted">
         <span className="font-mono">{customers.length}</span> {customers.length === 1 ? "cliente" : "clientes"}
       </p>
       <div className="mt-6">
