@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { TrialNote } from "./trial-note";
 import { WhatsAppButton } from "./whatsapp-button";
 
 export function Contact() {
@@ -11,7 +12,10 @@ export function Contact() {
         </h2>
         <p className="text-base text-pretty text-text-muted lg:text-lg">Escríbenos y en 1 hora tu tarjeta puede estar lista.</p>
       </div>
-      <WhatsAppButton fitOnDesktop />
+      <div className="flex flex-col gap-3 lg:items-center">
+        <WhatsAppButton fitOnDesktop />
+        <TrialNote />
+      </div>
       <p className="self-center text-base text-text-muted">
         o escribe a{" "}
         <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary underline underline-offset-4">

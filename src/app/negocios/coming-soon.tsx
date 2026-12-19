@@ -4,9 +4,8 @@ import { CustomersPreview } from "./customers-preview";
 const FEATURES = [
   { title: "Frecuencia:", detail: "cada cuánto viene cada cliente y quién lleva tiempo sin volver." },
   { title: "Tus mejores clientes:", detail: "qué peso tiene cada uno en tu negocio." },
-  { title: "Campañas a quien importa:", detail: "promociones para grupos concretos, como quien no viene desde hace un mes." },
+  { title: "Campañas por grupos:", detail: "promociones para clientes concretos, como quien no viene desde hace un mes." },
   { title: "Premia la fidelidad:", detail: "recompensas recurrentes para tus clientes más fieles." },
-  { title: "Más cerca de tu cliente:", detail: "mensajes de tu marca directos a su teléfono." },
 ];
 
 export function ComingSoon() {

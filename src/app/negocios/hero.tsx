@@ -1,6 +1,7 @@
 import { Badge } from "@/components/badge";
 import { PassScreen } from "./pass-screen";
 import { PhoneFrame } from "./phone-frame";
+import { TrialNote } from "./trial-note";
 import { WhatsAppButton } from "./whatsapp-button";
 
 export function Hero() {
@@ -12,10 +13,14 @@ export function Hero() {
             Tus clientes vuelven más. <span className="text-primary lg:block">Y ahora sabes quiénes son.</span>
           </h1>
           <p className="text-base text-pretty text-text-muted lg:w-[440px] lg:text-lg lg:leading-7">
-            Tarjetas de sellos en el teléfono de tus clientes, con Apple Wallet y Google Wallet.
+            Tarjetas de sellos en el teléfono de tus clientes, con Apple Wallet y Google Wallet. Y avísales de tus
+            novedades con una notificación.
           </p>
         </div>
-        <WhatsAppButton fitOnDesktop />
+        <div className="flex flex-col gap-3 lg:items-start">
+          <WhatsAppButton fitOnDesktop />
+          <TrialNote />
+        </div>
       </div>
       <figure className="relative flex justify-center pt-12 pb-2 lg:w-[380px] lg:pt-0">
         <PhoneFrame size="large" label="La tarjeta de Casa Lisa lista para añadir a Apple Wallet o Google Wallet">

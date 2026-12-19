@@ -36,8 +36,8 @@ tienen que verse nítidas a cualquier tamaño.
 - Titular: "Tus clientes vuelven más. Y ahora sabes quiénes son." (la segunda
   frase en `primary`).
 - Subtítulo: "Tarjetas de sellos en el teléfono de tus clientes, con Apple
-  Wallet y Google Wallet."
-- Botón de WhatsApp (ver Contacto).
+  Wallet y Google Wallet. Y avísales de tus novedades con una notificación."
+- Botón de WhatsApp (ver Contacto) y, debajo, la frase de la prueba (ver Precio).
 - Imagen: la página del pase de Casa Lisa dentro de un teléfono, con la
   etiqueta "Ejemplo".
 
@@ -74,6 +74,10 @@ tienen que verse nítidas a cualquier tamaño.
 Lista de icono + frase (en escritorio, dos columnas):
 - "**No se pierde:** tu tarjeta va siempre en su teléfono."
 - "**Tus clientes, tus contactos:** cada registro te deja su nombre y su email."
+- "**Avisa a tus clientes más fieles:** tus novedades llegan al teléfono de
+  quienes aceptaron recibirlas." (Las notificaciones de
+  `09-notificaciones.md`: hoy llegan a todos los que aceptan promociones, sin
+  filtrar por visitas.)
 - "**Sin aparatos:** sellas con la cámara de tu teléfono."
 - "**Un panel sencillo:** clientes, sellos y canjes del día."
 - "**Lista en 1 hora:** diseñamos tu tarjeta por ti."
@@ -86,10 +90,9 @@ visitas al mes y, en una columna alineada, las marcas "Fiel" y "Sin venir
 30 días") y:
 - **Frecuencia:** cada cuánto viene cada cliente y quién lleva tiempo sin volver.
 - **Tus mejores clientes:** qué peso tiene cada uno en tu negocio.
-- **Campañas a quien importa:** promociones para grupos concretos, como quien
-  no viene desde hace un mes.
+- **Campañas por grupos:** promociones para clientes concretos, como quien no
+  viene desde hace un mes.
 - **Premia la fidelidad:** recompensas recurrentes para tus clientes más fieles.
-- **Más cerca de tu cliente:** mensajes de tu marca directos a su teléfono.
 
 Nada de esto existe hoy (está en "Fuera de alcance" de `00-producto.md`): la
 página lo presenta siempre como "Próximamente" y sin fechas. Los nombres del
@@ -101,18 +104,21 @@ boceto son inventados.
 - Tarjeta de precio (el verde solo vive aquí):
   - Etiqueta: "Precio fundador · 10 primeros negocios".
   - **$20** "/mes por local" y "Precio normal ~~$30~~".
+  - "Prueba gratis de 14 días. Sin pagar nada para empezar."
   - "Sin pago de alta y sin permanencia."
   - "Tu precio de fundador, para siempre."
   - "Todo lo que viene, incluido el primer año." (Las novedades que requieran
     un pago a terceros quedan fuera.)
   - "¿Más locales? $10 al mes por cada uno."
   - Botón de WhatsApp.
+- La prueba es para los negocios nuevos, también los fundadores. El producto no
+  la controla: el admin lleva los 14 días a mano.
 
 ### 7. Contacto
 - Título: "¿Hablamos?" y "Escríbenos y en 1 hora tu tarjeta puede estar lista."
 - Botón "Escríbenos por WhatsApp" (fondo `success-text`, logo oficial de
   WhatsApp) → `https://wa.me/34678353913`. Es el mismo botón en la portada,
-  el precio y aquí.
+  el precio y aquí. Debajo, la frase de la prueba.
 - "o escribe a contacto@punteko.com" (`mailto:`).
 - Pie: "Aviso legal y privacidad" → `/legal`.
 
