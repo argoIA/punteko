@@ -3,7 +3,7 @@ import { CheckIcon } from "@/components/check-icon";
 import { WhatsAppButton } from "./whatsapp-button";
 
 const CONDITIONS = [
-  "Prueba gratis de 14 días. Sin pagar nada para empezar.",
+  "14 días gratis desde tu primer cliente. Sin pagar nada para empezar.",
   "Sin pago de alta y sin permanencia.",
   "Tu precio de fundador, para siempre.",
   "Todo lo que viene, incluido el primer año.",
