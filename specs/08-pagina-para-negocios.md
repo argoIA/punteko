@@ -104,15 +104,17 @@ boceto son inventados.
 - Tarjeta de precio (el verde solo vive aquí):
   - Etiqueta: "Precio fundador · 10 primeros negocios".
   - **$20** "/mes por local" y "Precio normal ~~$30~~".
-  - "Prueba gratis de 14 días. Sin pagar nada para empezar."
+  - "14 días gratis desde tu primer cliente. Sin pagar nada para empezar."
   - "Sin pago de alta y sin permanencia."
   - "Tu precio de fundador, para siempre."
   - "Todo lo que viene, incluido el primer año." (Las novedades que requieran
     un pago a terceros quedan fuera.)
   - "¿Más locales? $10 al mes por cada uno."
   - Botón de WhatsApp.
-- La prueba es para los negocios nuevos, también los fundadores. El producto no
-  la controla: el admin lleva los 14 días a mano.
+- La prueba es para los negocios nuevos, también los fundadores. Tienen
+  14 días desde el alta para registrar a su primer cliente y, desde ese día,
+  otros 14 gratis. El producto no lo controla: el admin lo lleva a mano
+  (`10-suscripcion.md`, aplazada).
 
 ### 7. Contacto
 - Título: "¿Hablamos?" y "Escríbenos y en 1 hora tu tarjeta puede estar lista."
