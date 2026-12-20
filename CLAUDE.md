@@ -30,15 +30,22 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 7. Nunca escribas comentarios en el código, bajo ningún concepto. El código debe explicarse solo con buenos nombres.
 8. KISS: la solución más simple que funcione. Nada de abstracciones, capas ni generalizaciones que la tarea no necesite.
 9. Tell, don't ask: dile al objeto qué hacer en vez de pedirle su estado y decidir fuera. Las reglas de negocio viven en la entidad que tiene los datos (p. ej. `pass.addStamp(now)`, no `if (pass.lastStampAt …) pass.stamps++`).
-10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella. Los componentes de UI reutilizables van en `src/components/`; los de una sola ruta, junto a su `page.tsx`.
-11. Nunca cambies los estilos de focus por defecto del navegador (nada de `outline-*`, `focus:*` ni `focus-visible:*` para rediseñarlo).
-12. Colores: usa siempre los tokens que ya existen en Paper (`--color-success-*`, `--color-danger-*`, `--color-primary`, etc.). No los cambies ni crees colores nuevos sin preguntarme. Radix Colors (https://www.radix-ui.com/colors) solo como referencia si hace falta un color que aún no tenga token.
+10. Archivos pequeños: máximo 150 líneas (los tests no cuentan) y un componente por archivo. Única excepción: el componente que una `page.tsx` envuelve en `<Suspense>` puede vivir en ella.
+11. Carpetas de componentes:
+    - Cada componente tiene su carpeta en PascalCase con un `index.tsx` (`Button/index.tsx`). Los helpers que solo usa ese componente van dentro de su carpeta (`Button/button-class.ts`).
+    - Los reutilizables van en `src/components/`, agrupados por familia en carpetas en minúsculas cuando las hay (`icons/`, `pass/`, `stamp/`, `form/`, `tabs/`).
+    - Los de una sola ruta van en `ui/` dentro de la ruta. Si forman un subgrupo, en su subcarpeta en minúsculas (`ui/preview/IphonePreview/index.tsx`).
+    - Los hooks, estados y helpers `.ts` de una ruta van en `lib/` dentro de la ruta.
+    - Los archivos de Next (`page.tsx`, `layout.tsx`, `actions.ts`, `route.ts`, `not-found.tsx`) se quedan en la raíz de la ruta.
+12. Cada spec termina con una sección `## Código` (tabla regla → archivos que la implementan). Si mueves, renombras o borras un archivo, busca su ruta en `specs/` y corrígela en el mismo commit; si implementas algo nuevo, añádelo a la tabla.
+13. Nunca cambies los estilos de focus por defecto del navegador (nada de `outline-*`, `focus:*` ni `focus-visible:*` para rediseñarlo).
+14. Colores: usa siempre los tokens que ya existen en Paper (`--color-success-*`, `--color-danger-*`, `--color-primary`, etc.). No los cambies ni crees colores nuevos sin preguntarme. Radix Colors (https://www.radix-ui.com/colors) solo como referencia si hace falta un color que aún no tenga token.
 
 ## Rediseño (UI/UX)
 - El sistema de diseño vive en Paper, en el archivo "Punteko — Sistema de diseño" (páginas Fundamentos, Componentes y una por pantalla). Usa siempre sus tokens.
 - Mobile first: cada componente y cada pantalla se diseña primero a 390 px.
 - En Paper, cada componente va en su propio artboard de la página Componentes, con el nombre del componente.
-- Los estados de los componentes usan los nombres estándar de CSS/HTML, en Paper y en código: `default`, `hover`, `active` (pulsado), `focus-visible` (sin rediseñar, ver regla 11), `disabled`, y además `loading` y `invalid` cuando apliquen. Nada de nombres propios como «pulsado» o «enviando».
+- Los estados de los componentes usan los nombres estándar de CSS/HTML, en Paper y en código: `default`, `hover`, `active` (pulsado), `focus-visible` (sin rediseñar, ver regla 13), `disabled`, y además `loading` y `invalid` cuando apliquen. Nada de nombres propios como «pulsado» o «enviando».
 - Flujo por página, en este orden y esperando mi OK en cada paso:
   1. Análisis: lista los componentes que necesita la página, cuáles ya existen en Paper y en `src/components/`, y cuáles faltan o hay que cambiar.
   2. Componentes: diseña en Paper un componente a la vez, con sus estados. No pases al siguiente hasta que lo apruebe.
@@ -49,7 +56,9 @@ Next.js (App Router, última versión) · TypeScript estricto · Tailwind · Sup
 ```
 specs/        specs del producto (fuente de verdad)
 src/app/      rutas Next.js
-src/components/  componentes de UI reutilizables
+src/components/  componentes de UI reutilizables (Componente/index.tsx)
+src/app/**/ui/   componentes de una sola ruta
+src/app/**/lib/  hooks y helpers de una sola ruta
 src/domain/   reglas de negocio puras (testeadas)
 src/lib/      clientes: supabase, wallet, email
 supabase/     migraciones

@@ -141,3 +141,9 @@ siempre aplica las reglas.
 Las reglas de negocio (R2, R3, R4, N1, N2, N4) no viven en RLS: las aplica el
 dominio (`src/domain/`) y se detallan en `03` y `09`. RLS solo garantiza que cada
 dueño ve únicamente los datos de su `business`.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| Tablas | `supabase/migrations/20261201111829_create_model_tables.sql` · `supabase/migrations/20261218171842_create_notification.sql` |
+| Acceso y RLS | `supabase/migrations/20261203142027_add_owner_rls_policies.sql` · `supabase/migrations/20261207174628_revoke_anon_table_privileges.sql` · `supabase/migrations/20261207180105_restrict_program_image_urls.sql` · `supabase/migrations/20261207180935_make_owner_role_read_only.sql` |

@@ -85,3 +85,10 @@ pnpm admin:create-stamp-images vacio.svg sellado.svg 6 carpeta/de/salida
 - El script no envía ningún email. El dueño entra en `/login` y pide su
   código (caduca, así que mandarlo al crear la cuenta no sirve si el
   onboarding es otro día).
+
+## Código
+| Regla | Archivos |
+|---|---|
+| Uso y qué hace | `scripts/create-business.mts` · `scripts/business.example.json` |
+| Imágenes de los sellos | `scripts/create-stamp-images.mts` |
+| Skill de onboarding | `.claude/skills/onboard-business/SKILL.md` |

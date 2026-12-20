@@ -94,3 +94,9 @@ Todas las rutas responden con:
 | `X-Content-Type-Options` | `nosniff` | El navegador no adivina el tipo de los archivos |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Al salir a otra web solo se envía el dominio, no la URL con el `pass.id` |
 | `Permissions-Policy` | `camera=(self), microphone=(), geolocation=()` | Cámara solo para el escáner del panel; micrófono y ubicación desactivados |
+
+## Código
+| Regla | Archivos |
+|---|---|
+| R1–R5 | ver `03-reglas-de-negocio.md` |
+| Cabeceras de seguridad | `next.config.ts` |

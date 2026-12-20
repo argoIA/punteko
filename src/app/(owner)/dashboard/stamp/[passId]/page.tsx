@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Header } from "@/components/header";
-import { PassActionForm } from "@/components/pass-action-form";
-import { PassHeading } from "@/components/pass-heading";
-import { PassLoading } from "@/components/pass-loading";
-import { ResetOnVisit } from "@/components/reset-on-visit";
-import { StampProgress } from "@/components/stamp-progress";
+import { Header } from "@/components/Header";
+import { PassActionForm } from "@/components/pass/PassActionForm";
+import { PassHeading } from "@/components/pass/PassHeading";
+import { PassLoading } from "@/components/pass/PassLoading";
+import { ResetOnVisit } from "@/components/ResetOnVisit";
+import { StampProgress } from "@/components/stamp/StampProgress";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";
 import { stampPass } from "./actions";
 

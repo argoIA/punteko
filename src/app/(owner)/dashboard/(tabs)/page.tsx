@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ActivityTableSkeleton } from "./activity-table-skeleton";
-import { TodayActivityTable } from "./today-activity-table";
-import { TodayDate } from "./today-date";
-import { TodaySummaryCards } from "./today-summary-cards";
-import { TodaySummarySkeleton } from "./today-summary-skeleton";
+import { ActivityTableSkeleton } from "./ui/activity/ActivityTableSkeleton";
+import { TodayActivityTable } from "./ui/activity/TodayActivityTable";
+import { TodayDate } from "./ui/summary/TodayDate";
+import { TodaySummaryCards } from "./ui/summary/TodaySummaryCards";
+import { TodaySummarySkeleton } from "./ui/summary/TodaySummarySkeleton";
 
 export const metadata: Metadata = {
   title: "Resumen | Punteko",

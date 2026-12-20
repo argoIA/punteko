@@ -98,3 +98,10 @@ solo cambian estos datos.
 ## Uso en la consola de Google Pay & Wallet
 - Web y URL de ayuda: `https://www.punteko.com`.
 - Email de soporte: `contacto@punteko.com`.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| Contenido | `src/app/page.tsx` |
+| Icono y SEO | `src/app/layout.tsx` · `src/app/icon.svg` · `src/app/apple-icon.png` · `src/app/opengraph-image.png` · `src/app/robots.ts` · `src/app/sitemap.ts` |
+| Aviso legal y privacidad | `src/app/legal/page.tsx` · `src/app/legal/lib/holder.ts` · `src/app/legal/ui/LegalNoticeSection/index.tsx` · `src/app/legal/ui/PrivacySections/index.tsx` |

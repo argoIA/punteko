@@ -71,3 +71,13 @@ operación se rechaza y el dashboard pide reintentar.
 - Caducidad de sellos o de pases.
 - Deshacer un sello o un canje (el histórico es inmutable).
 - Límites diarios distintos de R2, varios premios por canje.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| R1 | `src/domain/wallet-card.ts` |
+| R2 | `src/domain/pass.ts` |
+| R3 | `src/domain/pass.ts` · `supabase/migrations/20261204205540_create_save_redemption.sql` |
+| R4 | `src/domain/pass.ts` · `supabase/migrations/20261204205540_create_save_redemption.sql` |
+| R5 | `src/domain/customer.ts` · `supabase/migrations/20261203161010_add_register_customer_function.sql` |
+| Concurrencia | `supabase/migrations/20261204205538_create_save_stamp.sql` · `supabase/migrations/20261204205540_create_save_redemption.sql` |

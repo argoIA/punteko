@@ -130,3 +130,15 @@ boceto son inventados.
   script, `06-alta-de-negocio.md`).
 - Varios locales en el producto: la página anuncia el precio por local
   adicional, pero hoy cada local es una cuenta aparte.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| 1. Cabecera y portada | `src/app/negocios/ui/sections/Hero/index.tsx` |
+| 2. Tu tarjeta, con tu marca | `src/app/negocios/ui/sections/BrandedCard/index.tsx` |
+| 3. Cómo funciona | `src/app/negocios/ui/sections/HowItWorks/index.tsx` · `src/app/negocios/ui/sections/StepCard/index.tsx` |
+| 4. Por qué Punteko | `src/app/negocios/ui/sections/Benefits/index.tsx` |
+| 5. Lo que viene | `src/app/negocios/ui/sections/ComingSoon/index.tsx` |
+| 6. Precio | `src/app/negocios/ui/sections/Pricing/index.tsx` · `src/app/negocios/ui/sections/PriceCard/index.tsx` · `src/app/negocios/ui/TrialNote/index.tsx` |
+| 7. Contacto | `src/app/negocios/ui/sections/Contact/index.tsx` · `src/app/negocios/ui/WhatsAppButton/index.tsx` |
+| Maquetas de ejemplo (Casa Lisa) | `src/app/negocios/lib/casa-lisa.ts` |

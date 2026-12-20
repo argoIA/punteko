@@ -143,3 +143,8 @@ existen, para que ninguno se borre al desplegar.
 - Cobros, facturas y contratar desde la web.
 - Ampliar una prueba.
 - Exportar los datos de un negocio en prueba o contratado.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| S1–S9 | pendiente (spec aplazada) |

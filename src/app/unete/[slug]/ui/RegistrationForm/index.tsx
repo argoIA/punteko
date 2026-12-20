@@ -1,0 +1,107 @@
+"use client";
+
+import { useActionState } from "react";
+import { CheckboxField } from "@/components/form/CheckboxField";
+import { Field } from "@/components/form/Field";
+import { register, type RegistrationFormState } from "../../actions";
+import { Button } from "@/components/Button";
+
+const initialState: RegistrationFormState = {
+  values: {
+    firstName: "",
+    lastName: "",
+    email: "",
+    acceptsPrivacyPolicy: false,
+    acceptsMarketing: false,
+  },
+  errors: {},
+  notice: null,
+};
+
+type RegistrationFormProps = {
+  slug: string;
+  businessName: string;
+  buttonColor: string;
+};
+
+export function RegistrationForm({ slug, businessName, buttonColor }: RegistrationFormProps) {
+  const [state, formAction, isPending] = useActionState(
+    register.bind(null, slug),
+    initialState,
+  );
+
+  return (
+    <form action={formAction} className="flex flex-col gap-4">
+      <Field
+        label="Nombre"
+        name="firstName"
+        type="text"
+        autoComplete="given-name"
+        required
+        maxLength={50}
+        defaultValue={state.values.firstName}
+        error={state.errors.firstName}
+      />
+      <Field
+        label="Apellido(s)"
+        name="lastName"
+        type="text"
+        autoComplete="family-name"
+        required
+        maxLength={50}
+        defaultValue={state.values.lastName}
+        error={state.errors.lastName}
+      />
+      <Field
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="tu@email.com"
+        required
+        defaultValue={state.values.email}
+        error={state.errors.email}
+      />
+      <div className="flex flex-col">
+        <CheckboxField
+          name="acceptsPrivacyPolicy"
+          required
+          checkedColor={buttonColor}
+          defaultChecked={state.values.acceptsPrivacyPolicy}
+          error={state.errors.acceptsPrivacyPolicy}
+        >
+          He leído y acepto la{" "}
+          <a href={`/unete/${slug}/privacidad`} target="_blank" className="underline">
+            política de privacidad
+          </a>
+        </CheckboxField>
+        <CheckboxField
+          name="acceptsMarketing"
+          checkedColor={buttonColor}
+          defaultChecked={state.values.acceptsMarketing}
+        >
+          Quiero recibir promociones de {businessName}
+        </CheckboxField>
+      </div>
+
+      {state.notice && (
+        <p
+          role="alert"
+          className="rounded-md border border-red-300/60 bg-linear-to-b from-red-500/5 to-red-500/15 px-4 py-3 text-sm font-medium text-balance text-red-900 shadow-sm inset-shadow-sm inset-shadow-white"
+        >
+          {state.notice}
+        </p>
+      )}
+
+      <Button
+        type="submit"
+        pendingLabel="Uniéndote…"
+        variant="primary"
+        isPending={isPending}
+        style={{ backgroundColor: buttonColor }}
+      >
+        Unirme
+      </Button>
+    </form>
+  );
+}

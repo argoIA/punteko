@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoLink } from "@/components/logo-link";
+import { LogoLink } from "@/components/LogoLink";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 const SUPPORT_EMAIL = "contacto@punteko.com";

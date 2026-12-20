@@ -321,3 +321,20 @@ dice el propio texto, p. ej. "Café con leche o con leche vegetal".
 - Escanear sin cámara (introducir el código a mano): la alternativa es
   buscar al cliente en el listado.
 - Sellar más de 1 sello a la vez (lo impide R2).
+
+## Código
+| Regla | Archivos |
+|---|---|
+| Rutas: sesión y redirecciones | `src/proxy.ts` · `src/lib/auth/require-owner-session.ts` · `next.config.ts` · `src/app/(owner)/dashboard/not-found.tsx` |
+| Login | `src/app/(owner)/login/actions.ts` · `src/app/(owner)/login/page.tsx` · `src/app/(owner)/login/code/page.tsx` · `src/app/(owner)/login/ui/EmailForm/index.tsx` · `src/app/(owner)/login/ui/CodeForm/index.tsx` · `src/app/(owner)/login/ui/ResendButton/index.tsx` · `src/domain/email.ts` · `src/domain/resend-countdown.ts` · `src/lib/auth/login-code-cookie.ts` · `supabase/templates/login-code.html` |
+| App instalable | `public/punteko.webmanifest` · `src/app/(owner)/layout.tsx` |
+| Cámara en la app instalada | `src/app/(owner)/dashboard/scan/lib/use-qr-scanner.ts` · `src/app/(owner)/dashboard/scan/lib/use-wake-lock.ts` |
+| Panel: cabecera y pestañas | `src/app/(owner)/dashboard/(tabs)/layout.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/navigation/PanelTabs/index.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/navigation/ScanFab/index.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/profile/OwnerProfile/index.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/profile/ProfileMenu/index.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/profile/LogoutDialog/index.tsx` · `src/app/(owner)/dashboard/actions.ts` |
+| Pestaña "Resumen": resumen | `src/app/(owner)/dashboard/(tabs)/page.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/summary/TodaySummaryCards/index.tsx` · `src/lib/today/today-summary.ts` · `src/domain/today.ts` |
+| Pestaña "Resumen": actividad | `src/app/(owner)/dashboard/(tabs)/ui/activity/TodayActivityTable/index.tsx` · `src/app/(owner)/dashboard/(tabs)/ui/activity/ActivityRow/index.tsx` · `src/lib/today/today-activity.ts` |
+| Pestaña "Clientes" | `src/app/(owner)/dashboard/(tabs)/customers/page.tsx` · `src/app/(owner)/dashboard/(tabs)/customers/ui/CustomersTable/index.tsx` · `src/app/(owner)/dashboard/(tabs)/customers/ui/CustomerRow/index.tsx` · `src/lib/customers/list-customers.ts` |
+| Escanear | `src/app/(owner)/dashboard/scan/page.tsx` · `src/app/(owner)/dashboard/scan/actions.ts` · `src/app/(owner)/dashboard/scan/ui/Scanner/index.tsx` · `src/app/(owner)/dashboard/scan/lib/scan-state.ts` |
+| Sellar | `src/app/(owner)/dashboard/stamp/[passId]/page.tsx` · `src/app/(owner)/dashboard/stamp/[passId]/actions.ts` · `src/lib/passes/find-owner-pass.ts` |
+| Canjear | `src/app/(owner)/dashboard/redeem/[passId]/page.tsx` · `src/app/(owner)/dashboard/redeem/[passId]/actions.ts` · `src/lib/passes/find-owner-pass.ts` |
+| Tras sellar o canjear | `src/components/pass/PassResultMessage/index.tsx` · `src/components/pass/PassResultActions/index.tsx` · `src/components/pass/pass-result.ts` |
+| Pase desde el listado | pendiente |
