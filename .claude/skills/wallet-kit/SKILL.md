@@ -70,7 +70,8 @@ python3 .claude/skills/wallet-kit/scripts/build_mockup.py clients/{slug}/wallet-
 - La tarjeta de la marca va abierta en Apple Wallet, con los sellos de `demoStamps`.
 - Abajo asoman solo dos tarjetas reales, con su nombre y nada más (sin chips, números ni iconos): dejan claro que es el Wallet y sitúan a la marca. Elige el juego en `kit.json` con `"mockupCards"` según el dueño y su público (paso 2):
   - `"premium"` (por defecto): J.P. Morgan Reserve y American Express Centurion. Para marcas aspiracionales y dueños a los que les gustan las tarjetas premium, como en México.
-  - `"joven"`: Revolut Metal y N26 Metal. Para público joven y marcas más desenfadadas.
+  - `"joven"`: Revolut Metal y N26 Metal. Para público joven y marcas más desenfadadas, solo en Europa.
+  - `"venezuela"`: Banesco y Mercantil, con el diseño de sus tarjetas reales. Para negocios de Venezuela.
 - Son marcas reales: la imagen es solo para el DM o el correo privado al negocio, nunca para anuncios, web o redes.
 - Léela con `Read` y mándala con `SendUserFile`.
 
