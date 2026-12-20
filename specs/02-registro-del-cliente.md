@@ -114,3 +114,12 @@ trata como un cliente que ya existe (paso 3).
 - Que el cliente edite o borre sus datos desde la web.
 - Captcha y límites de envíos en la propia app (más allá de la regla de Vercel).
 - Otros idiomas.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| Página `/unete/{slug}` y formulario | `src/app/unete/[slug]/page.tsx` · `src/app/unete/[slug]/ui/RegistrationForm/index.tsx` |
+| Al enviar | `src/app/unete/[slug]/actions.ts` · `src/domain/registration.ts` · `src/domain/customer.ts` · `supabase/migrations/20261203161010_add_register_customer_function.sql` |
+| Email "Tu tarjeta de…" | pendiente |
+| Página `/unete/{slug}/pase/{pass_id}` | `src/app/unete/[slug]/pase/[passId]/page.tsx` · `src/app/unete/[slug]/pase/[passId]/ui/PassWallet/index.tsx` · `src/app/unete/[slug]/pase/[passId]/ui/WalletButtons/index.tsx` · `src/app/unete/[slug]/pase/[passId]/lib/use-wallet-pass-status.ts` · `src/lib/wallet/wallet-pass-ready-cookie.ts` |
+| RGPD | `src/app/unete/[slug]/privacidad/page.tsx` · `src/app/unete/[slug]/privacidad/ui/PrivacyPolicy/index.tsx` |

@@ -204,3 +204,13 @@ máximo de 3 avisos por pase cada 24 horas.
 - Reintentos o cola si Apple o Google fallan al actualizar.
 - Caducidad del pase y geolocalización (avisos al pasar cerca del local).
 - Pases para otros wallets (Samsung, etc.).
+
+## Código
+| Regla | Archivos |
+|---|---|
+| W1 | `src/domain/wallet-card.ts` · `src/lib/wallet/find-wallet-card.ts` |
+| W2 | `src/domain/apple-wallet.ts` · `src/lib/wallet/apple-pkpass.ts` · `src/app/api/wallet/apple/[passId]/route.ts` |
+| W3 | `src/domain/apple-authentication.ts` · `src/domain/apple-device.ts` · `src/domain/apple-updates.ts` · `src/domain/apple-logs.ts` · `src/lib/wallet/apple-authorization.ts` · `src/lib/wallet/apple-auth-token.ts` · `src/lib/wallet/apple-registrations.ts` · `src/lib/wallet/apple-push.ts` · `src/app/api/wallet/apple/v1/devices/[deviceId]/registrations/[passTypeId]/[serial]/route.ts` · `src/app/api/wallet/apple/v1/devices/[deviceId]/registrations/[passTypeId]/route.ts` · `src/app/api/wallet/apple/v1/passes/[passTypeId]/[serial]/route.ts` · `src/app/api/wallet/apple/v1/log/route.ts` |
+| W4 | `src/domain/google-wallet.ts` · `src/lib/wallet/google-api.ts` · `src/lib/wallet/google-jwt.ts` · `src/lib/wallet/google-save-url.ts` · `src/lib/wallet/google-update.ts` · `src/app/api/wallet/google/[passId]/route.ts` |
+| W5 | `src/lib/wallet/update-wallet-pass.ts` |
+| Variables de entorno | `src/lib/env.ts` · `.env.example` |

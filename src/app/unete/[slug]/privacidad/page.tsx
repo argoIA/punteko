@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { PrivacyPolicy } from "./privacy-policy";
+import { PrivacyPolicy } from "./ui/PrivacyPolicy";
 
 type BusinessLegalDetails = {
   name: string;

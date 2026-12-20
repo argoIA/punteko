@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { PassWallet } from "./pass-wallet";
+import { PassWallet } from "./ui/PassWallet";
 
 const INVALID_UUID = "22P02";
 

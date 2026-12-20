@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ResetOnVisit } from "@/components/reset-on-visit";
-import { Scanner } from "./scanner";
+import { ResetOnVisit } from "@/components/ResetOnVisit";
+import { Scanner } from "./ui/Scanner";
 
 export const metadata: Metadata = {
   title: "Escanear | Punteko",

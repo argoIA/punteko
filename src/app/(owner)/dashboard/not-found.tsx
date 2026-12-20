@@ -1,7 +1,7 @@
-import { AlertIcon } from "@/components/alert-icon";
-import { ButtonLink } from "@/components/button-link";
-import { Header } from "@/components/header";
-import { Notice } from "@/components/notice";
+import { AlertIcon } from "@/components/icons/AlertIcon";
+import { ButtonLink } from "@/components/ButtonLink";
+import { Header } from "@/components/Header";
+import { Notice } from "@/components/Notice";
 
 export default function PassNotFound() {
   return (

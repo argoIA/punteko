@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { RegistrationForm } from "./registration-form";
+import { RegistrationForm } from "./ui/RegistrationForm";
 
 type JoinProgram = {
   name: string;

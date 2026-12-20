@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { NotificationHistory } from "./notification-history";
-import { NotificationHistorySkeleton } from "./notification-history-skeleton";
-import { SendAction } from "./send-action";
+import { NotificationHistory } from "./ui/NotificationHistory";
+import { NotificationHistorySkeleton } from "./ui/NotificationHistorySkeleton";
+import { SendAction } from "./ui/SendAction";
 
 export const metadata: Metadata = {
   title: "Notificaciones | Punteko",

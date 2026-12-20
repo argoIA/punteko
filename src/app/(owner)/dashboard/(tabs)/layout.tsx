@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { Header } from "@/components/header";
-import { OwnerProfile } from "./owner-profile";
-import { PanelGrid } from "./panel-grid";
-import { PanelTabs } from "./panel-tabs";
-import { ScanFab } from "./scan-fab";
-import { ScanLink } from "./scan-link";
+import { Header } from "@/components/Header";
+import { OwnerProfile } from "./ui/profile/OwnerProfile";
+import { PanelGrid } from "./ui/navigation/PanelGrid";
+import { PanelTabs } from "./ui/navigation/PanelTabs";
+import { ScanFab } from "./ui/navigation/ScanFab";
+import { ScanLink } from "./ui/navigation/ScanLink";
 
 export default function TabsLayout({ children }: LayoutProps<"/dashboard">) {
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { LegalNoticeSection } from "./legal-notice-section";
-import { PrivacySections } from "./privacy-sections";
+import { LegalNoticeSection } from "./ui/LegalNoticeSection";
+import { PrivacySections } from "./ui/PrivacySections";
 
 export const metadata: Metadata = {
   title: "Aviso legal y privacidad | Punteko",

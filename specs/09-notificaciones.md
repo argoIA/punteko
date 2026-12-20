@@ -154,3 +154,17 @@ Si ya no se puede enviar (N2 o N4), la ruta redirige a la pestaña.
 - Saber quién la recibió o la leyó.
 - Imágenes y enlaces en el mensaje.
 - Avisos al pasar cerca del local.
+
+## Código
+| Regla | Archivos |
+|---|---|
+| N1 | `src/domain/notification.ts` |
+| N2 | `src/domain/notification.ts` · `src/lib/notifications/find-notification-outbox.ts` |
+| N3 | `src/lib/notifications/find-notification-outbox.ts` |
+| N4 | `src/domain/notification.ts` |
+| Pestaña "Notificaciones" | `src/app/(owner)/dashboard/(tabs)/notifications/page.tsx` · `src/app/(owner)/dashboard/(tabs)/notifications/ui/SendAction/index.tsx` · `src/app/(owner)/dashboard/(tabs)/notifications/ui/NotificationHistory/index.tsx` · `src/lib/notifications/list-notifications.ts` |
+| Nueva notificación | `src/app/(owner)/dashboard/notifications/new/page.tsx` · `src/app/(owner)/dashboard/notifications/new/ui/form/NotificationForm/index.tsx` · `src/app/(owner)/dashboard/notifications/new/ui/preview/NotificationPreview/index.tsx` |
+| Confirmación y resultado | `src/app/(owner)/dashboard/notifications/new/ui/form/SendDialog/index.tsx` · `src/app/(owner)/dashboard/notifications/new/actions.ts` |
+| Envío | `src/lib/notifications/deliver-notification.ts` · `src/lib/wallet/send-news.ts` · `src/domain/delivery.ts` |
+| En la tarjeta: Apple Wallet | `src/domain/apple-wallet.ts` · `src/domain/news.ts` |
+| En la tarjeta: Google Wallet | `src/domain/google-wallet.ts` · `src/lib/wallet/google-news.ts` |

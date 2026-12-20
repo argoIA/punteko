@@ -1,7 +1,7 @@
 "use server";
 
 import { after } from "next/server";
-import { changedPassResult, type PassResult } from "@/components/pass-result";
+import { changedPassResult, type PassResult } from "@/components/pass/pass-result";
 import { NotEnoughStampsError } from "@/domain/pass";
 import { requireOwnerSession } from "@/lib/auth/require-owner-session";
 import { findOwnerPass } from "@/lib/passes/find-owner-pass";

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Header } from "@/components/header";
-import { ResetOnVisit } from "@/components/reset-on-visit";
+import { Header } from "@/components/Header";
+import { ResetOnVisit } from "@/components/ResetOnVisit";
 import { todayInMadrid } from "@/domain/today";
 import { findNotificationOutbox } from "@/lib/notifications/find-notification-outbox";
-import { OwnerProfile } from "../../(tabs)/owner-profile";
-import { PanelGrid } from "../../(tabs)/panel-grid";
-import { NotificationForm } from "./notification-form";
-import { NotificationFormSkeleton } from "./notification-form-skeleton";
+import { OwnerProfile } from "../../(tabs)/ui/profile/OwnerProfile";
+import { PanelGrid } from "../../(tabs)/ui/navigation/PanelGrid";
+import { NotificationForm } from "./ui/form/NotificationForm";
+import { NotificationFormSkeleton } from "./ui/form/NotificationFormSkeleton";
 
 export const metadata: Metadata = {
   title: "Nueva notificación | Punteko",

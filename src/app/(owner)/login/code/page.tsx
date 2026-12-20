@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { readLoginCode } from "@/lib/auth/login-code-cookie";
-import { CodeForm } from "../code-form";
+import { CodeForm } from "../ui/CodeForm";
 
 export const metadata: Metadata = {
   title: "Ingresa el código | Punteko",

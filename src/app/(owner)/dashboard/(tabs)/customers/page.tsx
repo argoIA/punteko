@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { listCustomers } from "@/lib/customers/list-customers";
-import { CustomerRow } from "./customer-row";
-import { CustomersEmptyRow } from "./customers-empty-row";
-import { CustomersTable } from "./customers-table";
-import { CustomersTableSkeleton } from "./customers-table-skeleton";
+import { CustomerRow } from "./ui/CustomerRow";
+import { CustomersEmptyRow } from "./ui/CustomersEmptyRow";
+import { CustomersTable } from "./ui/CustomersTable";
+import { CustomersTableSkeleton } from "./ui/CustomersTableSkeleton";
 
 export const metadata: Metadata = {
   title: "Clientes | Punteko",

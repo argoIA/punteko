@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EmailForm } from "./email-form";
+import { EmailForm } from "./ui/EmailForm";
 
 export const metadata: Metadata = {
   title: "Entra en tu panel | Punteko",
