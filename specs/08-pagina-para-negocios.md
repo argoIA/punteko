@@ -121,6 +121,9 @@ boceto son inventados.
 - Botón "Escríbenos por WhatsApp" (fondo `success-text`, logo oficial de
   WhatsApp) → `https://wa.me/34678353913`. Es el mismo botón en la portada,
   el precio y aquí. Debajo, la frase de la prueba.
+- El chat se abre con este mensaje ya escrito, que se puede editar antes de
+  enviarlo: "Hola, me interesa Punteko para mi negocio. ¿Me puedes dar más
+  información?"
 - "o escribe a contacto@punteko.com" (`mailto:`).
 - Pie: "Aviso legal y privacidad" → `/legal`.
 
@@ -140,5 +143,5 @@ boceto son inventados.
 | 4. Por qué Punteko | `src/app/negocios/ui/sections/Benefits/index.tsx` |
 | 5. Lo que viene | `src/app/negocios/ui/sections/ComingSoon/index.tsx` |
 | 6. Precio | `src/app/negocios/ui/sections/Pricing/index.tsx` · `src/app/negocios/ui/sections/PriceCard/index.tsx` · `src/app/negocios/ui/TrialNote/index.tsx` |
-| 7. Contacto | `src/app/negocios/ui/sections/Contact/index.tsx` · `src/app/negocios/ui/WhatsAppButton/index.tsx` |
+| 7. Contacto | `src/app/negocios/ui/sections/Contact/index.tsx` · `src/app/negocios/ui/WhatsAppButton/index.tsx` · `src/lib/site.ts` |
 | Maquetas de ejemplo (Casa Lisa) | `src/app/negocios/lib/casa-lisa.ts` |

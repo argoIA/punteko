@@ -5,7 +5,10 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT_EMAIL = "contacto@punteko.com";
 
-export const CONTACT_WHATSAPP_URL = "https://wa.me/34678353913";
+const CONTACT_WHATSAPP_MESSAGE =
+  "Hola, me interesa Punteko para mi negocio. ¿Me puedes dar más información?";
+
+export const CONTACT_WHATSAPP_URL = `https://wa.me/34678353913?text=${encodeURIComponent(CONTACT_WHATSAPP_MESSAGE)}`;
 
 export function siteUrl(): string {
   return requireEnv("APP_URL");
